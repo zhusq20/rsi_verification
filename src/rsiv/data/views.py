@@ -5,6 +5,10 @@ Layout mirrors third_party/verifierbench/runtime/scripts/prepare_views.py.
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from rsiv.data.candidates import Candidate
@@ -31,39 +35,53 @@ def _write_private(out: Path, ids: dict, labels: list[dict]) -> None:
     )
 
 
-def build_views(out: Path, tasks: list[Task], cands: list[Candidate]) -> Path:
+@contextmanager
+def _staged(out: Path):
+    """Yield a sibling temp dir; atomically rename it to `out` on success, remove it on failure."""
     out = Path(out)
     if out.exists():
         raise FileExistsError(f"views dir already exists: {out}")
-    (out / "private").mkdir(parents=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(dir=out.parent, prefix=out.name + ".tmp-"))
+    try:
+        (stage / "private").mkdir()
+        yield stage
+        os.rename(stage, out)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
+
+
+def build_views(out: Path, tasks: list[Task], cands: list[Candidate]) -> Path:
     ids = _id_map(tasks)
-    for t in tasks:
-        _write_task(out, t)
-    labels = []
+    seen: set[str] = set()
     for c in cands:
-        if c.task_id not in ids:
-            raise ValueError(f"candidate {c.candidate_id} has unknown task {c.task_id}")
-        (out / "public" / c.task_id / "candidates" / f"{c.candidate_id}.json").write_bytes(c.view_raw)
-        labels.append({
-            "task_handle": c.task_id, "candidate_handle": c.candidate_id, "truth": c.label,
-            "klass": c.candidate_class, "benchmark": c.benchmark, "form": _FORM, "split": "full",
-        })
-    _write_private(out, ids, labels)
-    return out
+        if c.candidate_id in seen or c.task_id not in ids or c.label not in ("PASS", "FAIL"):
+            raise ValueError(f"duplicate candidate or invalid task/label: {c.candidate_id}")
+        seen.add(c.candidate_id)
+    with _staged(out) as stage:
+        for t in tasks:
+            _write_task(stage, t)
+        labels = []
+        for c in cands:
+            (stage / "public" / c.task_id / "candidates" / f"{c.candidate_id}.json").write_bytes(c.view_raw)
+            labels.append({
+                "task_handle": c.task_id, "candidate_handle": c.candidate_id, "truth": c.label,
+                "klass": c.candidate_class, "benchmark": c.benchmark, "form": _FORM, "split": "full",
+            })
+        _write_private(stage, ids, labels)
+    return Path(out)
 
 
 def build_smoke_views(out: Path, task: Task) -> Path:
-    out = Path(out)
-    if out.exists():
-        raise FileExistsError(f"views dir already exists: {out}")
-    (out / "private").mkdir(parents=True)
-    _write_task(out, task)
-    cand = {
-        "schema_version": "1.0", "task_id": task.task_id, "candidate_id": SMOKE_CANDIDATE_ID,
-        "verifier_form": "tool_call_ast", "payload": {"parsed": [], "raw": ""},
-    }
-    (out / "public" / task.task_id / "candidates" / f"{SMOKE_CANDIDATE_ID}.json").write_text(
-        json.dumps(cand, ensure_ascii=False)
-    )
-    _write_private(out, _id_map([task]), [])
-    return out
+    with _staged(out) as stage:
+        _write_task(stage, task)
+        cand = {
+            "schema_version": "1.0", "task_id": task.task_id, "candidate_id": SMOKE_CANDIDATE_ID,
+            "verifier_form": "tool_call_ast", "payload": {"parsed": [], "raw": ""},
+        }
+        (stage / "public" / task.task_id / "candidates" / f"{SMOKE_CANDIDATE_ID}.json").write_text(
+            json.dumps(cand, ensure_ascii=False)
+        )
+        _write_private(stage, _id_map([task]), [])
+    return Path(out)
