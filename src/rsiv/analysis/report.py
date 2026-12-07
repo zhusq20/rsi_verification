@@ -32,6 +32,7 @@ from rsiv.data.candidates import load_candidates
 from rsiv.data.split import load_split, stage_tasks
 from rsiv.data.vb_dataset import load_tasks, verify_dataset
 from rsiv.generation.run import verifier_id
+from rsiv.review.outcomes import review_summary
 from rsiv.store import RunStore, atomic_write
 
 CFG_PATH = paths.REPO / "configs/exp_a.yaml"
@@ -675,8 +676,13 @@ def main(argv: list[str] | None = None) -> int:
     if not args.run_dir.is_dir():
         print(f"no run dir at {args.run_dir}", file=sys.stderr)
         return 2
+    store = RunStore(args.run_dir)
+    kwargs = {}
+    if store.rows("reviews"):  # the label-review panel has run: repeat the analysis without its exclusions
+        labels = {c.candidate_id: (c.label, c.candidate_class) for c in load_candidates(paths.DATA_DIR / "hf")}
+        kwargs["exclusions"] = review_summary(store.rows("review_items"), store.rows("reviews"), labels)["exclusions"]
     try:
-        path = write_report(args.run_dir, args.stage)
+        path = write_report(args.run_dir, args.stage, **kwargs)
     except UnknownStage as e:
         print(e, file=sys.stderr)
         return 2

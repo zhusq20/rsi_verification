@@ -1,0 +1,366 @@
+import hashlib
+import json
+import threading
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+from rsiv import paths
+from rsiv.analysis import report
+from rsiv.data.vb_dataset import Task
+from rsiv.llm.client import ChatError
+from rsiv.review import panel
+from rsiv.review.outcomes import classify, review_summary
+from rsiv.review.panel import REVIEW_TEMPLATE, build_review_messages, parse_review, run_panel
+from rsiv.review.select import select_items
+from rsiv.store import RunStore
+
+SEED = 20261206
+REVIEWERS = ["r-a", "r-b", "r-c"]
+
+
+@pytest.mark.parametrize("label,answers,out", [
+    ("PASS", [False, False, False], "label_wrong"), ("PASS", [False, False, True], "disputed"),
+    ("FAIL", [False, False, True], "upheld"), ("FAIL", [True, True, True], "label_wrong"),
+    ("PASS", [True, None, True], "incomplete"), ("PASS", [False, False], "incomplete")])
+def test_classify(label, answers, out):
+    assert classify(label, answers) == out
+
+
+# ---------------------------------------------------------------------------------------------- select
+
+def verifiers(n=3):
+    return [{"verifier_id": f"v{i}", "delivered": True} for i in range(n)] + [{"verifier_id": "vx", "delivered": False}]
+
+
+def dec(vid, cid, verdict, task="t1"):
+    return {"verifier_id": vid, "task_id": task, "candidate_id": cid, "verdict": verdict, "execution_status": "completed"}
+
+
+def test_select_rule_and_controls():
+    labels = {c: ("PASS", "gold") for c in ("a", "b", "c", "d", "e", "f", "g")}
+    # a: 2 of 3 disagree (flagged), b: 1 of 3, c: 3 of 3, d: undelivered verifier's FAIL and an ABSTAIN only,
+    # e: other task, f: 1 of 1 disagree, g: 2 of 4 (not flagged: 6 < 8)
+    ds = [dec("v0", "a", "FAIL"), dec("v1", "a", "FAIL"), dec("v2", "a", "PASS"),
+          dec("v0", "b", "FAIL"), dec("v1", "b", "PASS"), dec("v2", "b", "PASS"),
+          *[dec(f"v{i}", "c", "FAIL") for i in range(3)],
+          dec("vx", "d", "FAIL"), dec("v0", "d", "ABSTAIN"), dec("v1", "d", None),
+          dec("v0", "e", "FAIL", task="t2"),
+          dec("v0", "f", "FAIL"),
+          dec("v0", "g", "FAIL"), dec("v1", "g", "FAIL"), dec("v2", "g", "PASS"), dec("v2", "g", "PASS")]
+    items = select_items(ds, labels, verifiers(), {"t1"}, n_controls=2)
+    flagged = {i["candidate_id"] for i in items if i["kind"] == "flagged"}
+    controls = [i["candidate_id"] for i in items if i["kind"] == "control"]
+    assert flagged == {"a", "c", "f"}
+    assert len(controls) == 2 and set(controls) <= {"b", "g"}
+    assert controls == sorted(["b", "g"], key=lambda c: hashlib.sha256(f"{SEED}:{c}".encode()).hexdigest())
+    a = next(i for i in items if i["candidate_id"] == "a")
+    assert a == {"candidate_id": "a", "task_id": "t1", "kind": "flagged", "klass": "gold",
+                 "n_usable": 3, "n_disagree": 2, "sampled": False}
+    assert select_items(ds, labels, verifiers(), {"t1"}, n_controls=2) == items
+
+
+def test_select_cap_stratified():
+    sizes = {"k1": 200, "k2": 150, "k3": 50}
+    labels, ds = {}, []
+    for k, n in sizes.items():
+        for i in range(n):
+            labels[f"{k}-{i}"] = ("PASS", k)
+            ds.append(dec("v0", f"{k}-{i}", "FAIL"))
+    for i in range(40):
+        labels[f"ok-{i}"] = ("PASS", "k1")
+        ds.append(dec("v0", f"ok-{i}", "PASS"))
+    items = select_items(ds, labels, verifiers(), {"t1"}, with_unreviewed=True)
+    flagged = [i for i in items if i["kind"] == "flagged"]
+    assert len(flagged) == 150 and all(i["sampled"] for i in flagged)
+    by = {k: sum(i["klass"] == k for i in flagged) for k in sizes}
+    assert by == {"k1": 75, "k2": 56, "k3": 19}  # 75, 56.25, 18.75: remainder to k3
+    assert sum(i["kind"] == "unreviewed" for i in items) == 250
+    assert sum(i["kind"] == "control" for i in items) == 30
+    assert len({i["candidate_id"] for i in items}) == len(items)
+    first = [i["candidate_id"] for i in flagged if i["klass"] == "k3"]
+    assert first == sorted(first, key=lambda c: hashlib.sha256(f"{SEED}:{c}".encode()).hexdigest())
+    assert not any(i["kind"] == "unreviewed" for i in select_items(ds, labels, verifiers(), {"t1"}))
+
+
+def test_select_allot_tie_goes_to_klass_name():
+    labels = {f"{k}{i}": ("PASS", k) for k in "ab" for i in range(3)}
+    ds = [dec("v0", c, "FAIL") for c in labels]
+    flagged = [i for i in select_items(ds, labels, verifiers(), {"t1"}, cap=3, n_controls=0)]
+    assert sum(i["klass"] == "a" for i in flagged) == 2 and sum(i["klass"] == "b" for i in flagged) == 1
+
+
+# ---------------------------------------------------------------------------------------------- prompt
+
+SPEC = {"tools": [{"name": "get_weather"}], "problem_statement": "Call get_weather for Zürich."}
+RAW = json.dumps(SPEC).encode()
+TASK = Task("t1", "src-1", "BFCL v4", "tool_call", RAW, hashlib.sha256(RAW).hexdigest())
+VIEW = json.dumps({"schema_version": "1", "task_id": "t1", "candidate_id": "cand-secret-1", "verifier_form": "x",
+                   "payload": {"raw": "get_weather(city='Zürich') {braces}", "b": 1}}).encode()
+
+
+def test_template_pinned():
+    assert REVIEW_TEMPLATE.startswith("你是标签复核员。") and REVIEW_TEMPLATE.endswith("CANDIDATE:\n{payload}")
+    assert REVIEW_TEMPLATE.count("{spec}") == 1 and REVIEW_TEMPLATE.count("{payload}") == 1
+
+
+def test_review_prompt_shape():
+    msgs = build_review_messages(TASK, VIEW)
+    assert [m["role"] for m in msgs] == ["user"]
+    text = msgs[0]["content"]
+    assert text.endswith('{"b": 1, "raw": "get_weather(city=\'Zürich\') {braces}"}')
+    assert "cand-secret-1" not in text and "schema_version" not in text and "Call get_weather for Zürich." in text
+    assert '{"permitted": true 或 false' in text
+
+
+@pytest.mark.needs_data
+def test_review_prompt_hides_label_and_ids(tasks, cands):
+    by_id = {t.task_id: t for t in tasks}
+    for c in cands[:200]:
+        text = build_review_messages(by_id[c.task_id], c.view_raw)[0]["content"]
+        assert c.candidate_id not in text and '"label"' not in text and "candidate_class" not in text
+        assert '"verdict"' not in text
+
+
+# ---------------------------------------------------------------------------------------------- parse
+
+def test_parse_review():
+    ok = '{"permitted": false, "quote": "q", "reason": "r"}'
+    assert parse_review(f"text\n```json\n{ok}\n```\n") == (False, "q", "r", None)
+    assert parse_review(ok) == (False, "q", "r", None)
+    assert parse_review('```json\n{"permitted": false}\n```\nno wait\n```json\n{"permitted": true, "quote": "z"}\n```') \
+        == (True, "z", "", None)  # the last block; missing reason is ""
+    for bad in ("garbage", "", '{"permitted": "true"}', '{"permitted": 1}', '{"quote": "x"}', "[true]",
+                '{"permitted": true, "quote": 3}', '{"permitted": true, "reason": null}', "```json\nnot json\n```"):
+        permitted, quote, reason, err = parse_review(bad)
+        assert (permitted, quote, reason) == (None, "", "") and isinstance(err, str) and err, bad
+
+
+# ---------------------------------------------------------------------------------------------- summary
+
+def test_worst_case_only_when_sampled():
+    labels = {f"{k}{i}": ("PASS", k) for k in "xy" for i in range(10)}
+
+    def item(c, kind="flagged", sampled=False):
+        return {"candidate_id": c, "task_id": "t1", "kind": kind, "klass": labels[c][1], "n_usable": 3,
+                "n_disagree": 3, "sampled": sampled}
+
+    # x: 5 flagged reviewed, 2 label_wrong (40% > 20%); y: 5 reviewed, 1 label_wrong (20%, not above)
+    wrong = {"x0", "x1", "y0"}
+    rows = [{"candidate_id": c, "reviewer": r, "permitted": c not in wrong, "parse_error": None}
+            for c in [f"x{i}" for i in range(5)] + [f"y{i}" for i in range(5)] for r in REVIEWERS]
+    unsampled = [item(c) for c in [f"x{i}" for i in range(5)] + [f"y{i}" for i in range(5)]]
+    out = review_summary(unsampled, rows, labels)
+    assert "worst_case" not in out["exclusions"]
+    assert out["exclusions"]["label_wrong"] == {"x0", "x1", "y0"}
+    sampled = [item(c, sampled=True) for c in [f"x{i}" for i in range(5)] + [f"y{i}" for i in range(5)]]
+    sampled += [item(f"x{i}", "unreviewed", True) for i in range(5, 10)] + [item(f"y{i}", "unreviewed", True) for i in range(5, 10)]
+    out = review_summary(sampled, rows, labels)
+    assert out["exclusions"]["worst_case"] == {f"x{i}" for i in range(10)}
+    assert out["counts"]["flagged"] == {"label_wrong": 3, "upheld": 7}
+
+
+def test_summary_controls_and_disputed():
+    labels = {"f1": ("PASS", "k"), "f2": ("PASS", "k"), "c1": ("FAIL", "k"), "c2": ("FAIL", "k"), "c3": ("FAIL", "k")}
+
+    def rows(cid, answers, err_first=False):
+        out = [{"candidate_id": cid, "reviewer": r, "permitted": a, "parse_error": None}
+               for r, a in zip(REVIEWERS, answers)]
+        if err_first:  # an earlier unparsable row of r-a is superseded by the later one
+            out.insert(0, {"candidate_id": cid, "reviewer": "r-a", "permitted": None, "parse_error": "x"})
+        return out
+
+    items = [{"candidate_id": c, "task_id": "t", "kind": "flagged" if c[0] == "f" else "control", "klass": "k",
+              "n_usable": 3, "n_disagree": 3, "sampled": False} for c in labels]
+    reviews = (rows("f1", [False] * 3, True) + rows("f2", [False, False, True])
+               + rows("c1", [True] * 3) + rows("c2", [True, True, False]) + rows("c3", [False] * 3))
+    out = review_summary(items, reviews, labels)
+    assert out["counts"] == {"flagged": {"disputed": 1, "label_wrong": 1}, "control": {"disputed": 1, "label_wrong": 1, "upheld": 1}}
+    assert out["control_overturn_rate"] == pytest.approx(2 / 3) and out["control_unanimous_rate"] == pytest.approx(1 / 3)
+    assert out["exclusions"]["label_wrong"] == {"f1"} and out["exclusions"]["label_wrong_or_disputed"] == {"f1", "f2"}
+    assert "worst_case" not in out["exclusions"]
+    assert not ({"c1", "c2"} & out["exclusions"]["label_wrong_or_disputed"])
+    # a reviewer with no row, or only an unparsable one: incomplete
+    assert review_summary(items[:1], reviews[1:3], labels)["counts"]["flagged"] == {"incomplete": 1}
+
+
+# ---------------------------------------------------------------------------------------------- run_panel
+
+ITEMS = [{"candidate_id": f"c{i}", "task_id": "t1", "kind": "flagged" if i < 2 else "control", "klass": "k",
+          "n_usable": 3, "n_disagree": 3, "sampled": False} for i in range(3)]
+VIEWS = {f"c{i}": VIEW for i in range(3)}
+GOOD = '```json\n{"permitted": true, "quote": "q", "reason": "r"}\n```'
+
+
+@pytest.fixture
+def env(tmp_path):
+    proxies = {}
+    for name in ("pa", "pb"):
+        p = tmp_path / f"{name}-cpa.yaml"
+        p.write_text(yaml.safe_dump({"server": {"port": 9}, "access": {"api-keys": ["k"]}}))
+        proxies[name] = {"config": str(p)}
+    reg = tmp_path / "models.yaml"
+    reg.write_text(yaml.safe_dump({"proxies": proxies, "models": {
+        "r-a": {"proxy": "pa", "family": "f1"}, "r-b": {"proxy": "pa", "family": "f2"},
+        "r-c": {"proxy": "pb", "family": "f3"}}}))
+    cfg = tmp_path / "exp_a.yaml"
+    cfg.write_text(yaml.safe_dump({"concurrency": {"pa": 2, "pb": 2}}))
+    store = RunStore(tmp_path / "run")
+
+    def go(chat, items=ITEMS):
+        return run_panel(store.run_dir, items, REVIEWERS, chat, cfg_path=cfg, registry_path=reg,
+                         tasks={"t1": TASK}, views=VIEWS)
+
+    return SimpleNamespace(store=store, go=go)
+
+
+def result(content):
+    return SimpleNamespace(content=content, tokens_in=7, tokens_out=3)
+
+
+class Chat:
+    def __init__(self, script=None):
+        self.calls, self.script, self.lock = [], script or (lambda model, messages, n: GOOD), threading.Lock()
+
+    def __call__(self, proxy, model, messages):
+        with self.lock:
+            self.calls.append((model.name, messages))
+            n = sum(m == model.name for m, _ in self.calls)
+        out = self.script(model.name, messages, n)
+        if isinstance(out, Exception):
+            raise out
+        return result(out)
+
+
+def test_run_panel_records_and_resumes(env):
+    chat = Chat()
+    assert env.go(chat) == 0
+    rows = env.store.rows("reviews")
+    assert len(rows) == 9 and {(r["candidate_id"], r["reviewer"]) for r in rows} == {(i["candidate_id"], r) for i in ITEMS for r in REVIEWERS}
+    r = rows[0]
+    assert set(r) == {"candidate_id", "task_id", "kind", "reviewer", "ask", "prompt_blob", "response_blob", "permitted",
+                      "quote", "reason", "parse_error", "tokens_in", "tokens_out"}
+    assert r["permitted"] is True and r["ask"] == 0 and r["tokens_in"] == 7
+    prompt = json.loads(env.store.get_text(r["prompt_blob"]))
+    assert [m["role"] for m in prompt] == ["user"] and env.store.get_text(r["response_blob"]) == GOOD
+    for _, messages in chat.calls:  # never an id, label or klass in what a reviewer sees
+        text = json.dumps(messages, ensure_ascii=False)
+        assert "cand-secret-1" not in text and '"candidate_id"' not in text and "klass" not in text
+    n = len(chat.calls)
+    assert env.go(chat) == 0 and len(chat.calls) == n and len(env.store.rows("reviews")) == 9
+
+
+def test_reask_once_and_both_rows_kept(env):
+    def script(model, messages, n):
+        return "not json" if len(messages) == 1 and model == "r-a" else GOOD
+
+    chat = Chat(script)
+    assert env.go(chat, ITEMS[:1]) == 0
+    a = [r for r in env.store.rows("reviews") if r["reviewer"] == "r-a"]
+    assert [(r["ask"], r["permitted"], r["parse_error"] is None) for r in a] == [(0, None, False), (1, True, True)]
+    reask = next(m for model, m in chat.calls if model == "r-a" and len(m) == 3)
+    assert reask[1] == {"role": "assistant", "content": "not json"}
+    assert reask[2] == {"role": "user", "content": "只回复一个 ```json 代码块。"}
+    assert reask[0] == build_review_messages(TASK, VIEW)[0]
+    assert len([c for c in chat.calls if c[0] == "r-a"]) == 2
+    # a second unparsable answer is final and is not asked again
+    env2 = RunStore(env.store.run_dir.parent / "run2")
+    chat2 = Chat(lambda model, messages, n: "still bad")
+    assert run_panel(env2.run_dir, ITEMS[:1], ["r-a"], chat2, cfg_path=env.store.run_dir.parent / "exp_a.yaml",
+                     registry_path=env.store.run_dir.parent / "models.yaml", tasks={"t1": TASK}, views=VIEWS) == 0
+    assert [r["ask"] for r in env2.rows("reviews")] == [0, 1] and len(chat2.calls) == 2
+
+
+def test_stopped_reviewer_leaves_items_open(env):
+    def script(model, messages, n):
+        return ChatError("model_unavailable", 404) if model == "r-b" else GOOD
+
+    chat = Chat(script)
+    assert env.go(chat) == 2
+    rows = env.store.rows("reviews")
+    assert {r["reviewer"] for r in rows} == {"r-a", "r-c"} and len(rows) == 6  # a chat failure writes no row
+    # rerun with the reviewer back: only its items are asked
+    chat2 = Chat()
+    assert env.go(chat2) == 0
+    assert {c[0] for c in chat2.calls} == {"r-b"} and len(chat2.calls) == 3 and len(env.store.rows("reviews")) == 9
+
+
+def test_exhausted_leaves_item_open(env, capsys):
+    chat = Chat(lambda model, messages, n: ChatError("exhausted", 503) if model == "r-c" else GOOD)
+    assert env.go(chat) == 3
+    assert "rerun to resume" in capsys.readouterr().out
+    assert {r["reviewer"] for r in env.store.rows("reviews")} == {"r-a", "r-b"}
+
+
+def test_reask_chat_failure_is_not_final(env):
+    def script(model, messages, n):
+        return "bad" if len(messages) == 1 else ChatError("exhausted", 503)
+
+    assert env.go(Chat(script), ITEMS[:1]) == 3
+    assert [r["ask"] for r in env.store.rows("reviews")] == [0, 0, 0]
+    chat = Chat()
+    assert env.go(chat, ITEMS[:1]) == 0  # not final: asked afresh, the good answer is the later row
+    assert len(env.store.rows("reviews")) == 6
+
+
+def test_unreviewed_items_never_asked(env):
+    items = [*ITEMS[:1], {**ITEMS[1], "kind": "unreviewed", "sampled": True}]
+    chat = Chat()
+    assert env.go(chat, items) == 0 and len(chat.calls) == 3
+
+
+# ---------------------------------------------------------------------------------------------- CLI / report
+
+def test_cli_refuses_run_dir_outside_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
+    (tmp_path / "other").mkdir()
+    assert panel.main(["--run-dir", str(tmp_path / "other")]) == 2
+
+
+def test_cli_lock_held(tmp_path, monkeypatch):
+    import fcntl
+    monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
+    rd = tmp_path / "runs" / "x"
+    rd.mkdir(parents=True)
+    with open(rd / ".review.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert panel.main(["--run-dir", str(rd)]) == 4
+
+
+def test_report_cli_passes_review_exclusions(tmp_path, monkeypatch):
+    store = RunStore(tmp_path / "run")
+    labels = {"c1": ("PASS", "k"), "c2": ("PASS", "k")}
+    store.append_many("review_items", [{"candidate_id": c, "task_id": "t", "kind": "flagged", "klass": "k",
+                                        "n_usable": 3, "n_disagree": 3, "sampled": False} for c in labels])
+    store.append_many("reviews", [{"candidate_id": c, "reviewer": r, "permitted": c == "c2", "parse_error": None}
+                                  for c in labels for r in REVIEWERS])
+    monkeypatch.setattr(report, "load_candidates",
+                        lambda hf: [SimpleNamespace(candidate_id=c, label=lab, candidate_class=k)
+                                    for c, (lab, k) in labels.items()])
+    seen = {}
+
+    def fake(run_dir, stage, exclusions=None):
+        seen["ex"] = exclusions
+        out = tmp_path / "r.json"
+        out.write_text("{}")
+        return out
+
+    monkeypatch.setattr(report, "write_report", fake)
+    assert report.main(["--run-dir", str(store.run_dir), "--stage", "dev"]) == 0
+    assert seen["ex"] == {"label_wrong": {"c1"}, "label_wrong_or_disputed": {"c1"}}
+
+
+def test_report_cli_without_reviews_passes_none(tmp_path, monkeypatch):
+    (tmp_path / "run").mkdir()
+    seen = {}
+
+    def fake(run_dir, stage, exclusions=None):
+        seen["ex"] = exclusions
+        out = tmp_path / "r.json"
+        out.write_text("{}")
+        return out
+
+    monkeypatch.setattr(report, "write_report", fake)
+    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "dev"]) == 0
+    assert seen["ex"] is None
