@@ -1,0 +1,13 @@
+proxies:
+  claude:      {config: /mnt/disk2_from_server2/siqizhu4/offpolicy-exp/config/claude-cpa.yaml}
+  codex:       {config: /mnt/disk2_from_server2/siqizhu4/offpolicy-exp/config/codex-cpa.yaml}
+  antigravity: {config: ~/.apiopt/rsi-verification/antigravity-cpa.yaml}
+models:
+  gpt-6.2-sol:             {proxy: codex,       family: openai,    params: {reasoning_effort: high}}
+  gpt-6.2-astra:           {proxy: codex,       family: openai,    params: {reasoning_effort: high}}
+  gpt-6-astra:             {proxy: codex,       family: openai,    params: {reasoning_effort: high}}
+  claude-sonnet-5-5:       {proxy: claude,      family: anthropic, params: {reasoning_effort: high}}
+  claude-opus-5-5:         {proxy: claude,      family: anthropic, params: {reasoning_effort: high}}
+  gemini-4-hydrogen-high:  {proxy: antigravity, family: google,    params: {}}
+  gemini-4-hydrogen-xhigh: {proxy: antigravity, family: google,    params: {}}
+  gemini-3.8-flash-tiered: {proxy: antigravity, family: google,    params: {}}
