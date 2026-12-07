@@ -78,6 +78,17 @@ def _replay_status(ix: RunIndex, vid: str) -> str:
     return "replay error" if vid in ix.replay_errors else "not replayed yet"
 
 
+def _raw(ix: RunIndex, sha: str | None) -> str | None:
+    """The stored raw response body, pretty-printed when it parses; None for rows that predate it."""
+    if not sha:
+        return None
+    text = _blob(ix, sha)
+    try:
+        return _pretty(json.loads(text))
+    except ValueError:
+        return text
+
+
 def _checks(ix: RunIndex, sha: str | None):
     if not sha:
         return None
@@ -147,7 +158,7 @@ def create_app(run_dir: Path, data_dir: Path = DATA_DIR) -> FastAPI:
         for g in sorted(gens, key=lambda g: (order[g.get("attempt_id")], g["draw"], g["turn"])):
             sections.append({**g, "aborted": v.get("attempt_id") is not None and g.get("attempt_id") != v["attempt_id"],
                              "prompt": _blob(ix, g.get("prompt_blob")), "response": _blob(ix, g.get("response_blob")),
-                             "reasoning": _blob(ix, g.get("reasoning_blob")),
+                             "reasoning": _blob(ix, g.get("reasoning_blob")), "raw": _raw(ix, g.get("raw_blob")),
                              "smoke_error": _blob(ix, g["smoke_error_blob"]) if g.get("smoke_error_blob") else None})
         rows = _decision_rows(ix, ix.decisions.get(verifier_id, []))
         return page("verifier.html", ix=ix, v=v, sections=sections, checker=_checker(ix, v.get("bundle_path")),

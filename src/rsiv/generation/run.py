@@ -111,6 +111,8 @@ def generate_slot(model: ModelSpec, task: Task, split: str, slot: int, store: Ru
     def turn(d: int, t: int, messages: list[dict]):
         """One chat call, plus a smoke run if it yielded a checker. Appends its GenerationRow."""
         reply = _chat(chat_fn, proxy, model, messages)
+        # The raw body goes to disk first: whatever fails after this paid call, the response is kept.
+        raw_blob = None if reply.raw is None else store.put_text(json.dumps(reply.raw, ensure_ascii=False))
         row = {
             "run_id": store.run_dir.name, "verifier_id": vid, "task_id": task.task_id, "split": split,
             "model": model.name, "family": model.family, "request_model_id": model.request_id,
@@ -118,6 +120,7 @@ def generate_slot(model: ModelSpec, task: Task, split: str, slot: int, store: Ru
             "prompt_blob": store.put_text(json.dumps(messages, ensure_ascii=False)),
             "response_blob": store.put_text(reply.content),
             "reasoning_blob": store.put_text(reply.reasoning_text) if reply.reasoning_text else None,
+            "raw_blob": raw_blob,
             "finish_reason": reply.finish_reason, "tokens_in": reply.tokens_in, "tokens_out": reply.tokens_out,
             "reasoning_tokens": reply.reasoning_tokens, "cached_tokens": reply.cached_tokens,
             "wall_ms": reply.wall_ms, "http_status": reply.http_status, "http_attempts": reply.attempts,

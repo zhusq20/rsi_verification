@@ -216,7 +216,7 @@ def env(tmp_path):
 
 
 def result(content):
-    return SimpleNamespace(content=content, tokens_in=7, tokens_out=3)
+    return SimpleNamespace(content=content, tokens_in=7, tokens_out=3, raw={"id": "rev-1", "content": content})
 
 
 class Chat:
@@ -239,9 +239,10 @@ def test_run_panel_records_and_resumes(env):
     rows = env.store.rows("reviews")
     assert len(rows) == 9 and {(r["candidate_id"], r["reviewer"]) for r in rows} == {(i["candidate_id"], r) for i in ITEMS for r in REVIEWERS}
     r = rows[0]
-    assert set(r) == {"candidate_id", "task_id", "kind", "reviewer", "ask", "prompt_blob", "response_blob", "permitted",
-                      "quote", "reason", "parse_error", "tokens_in", "tokens_out"}
+    assert set(r) == {"candidate_id", "task_id", "kind", "reviewer", "ask", "prompt_blob", "response_blob", "raw_blob",
+                      "permitted", "quote", "reason", "parse_error", "tokens_in", "tokens_out"}
     assert r["permitted"] is True and r["ask"] == 0 and r["tokens_in"] == 7
+    assert json.loads(env.store.get_text(r["raw_blob"])) == {"id": "rev-1", "content": GOOD}
     prompt = json.loads(env.store.get_text(r["prompt_blob"]))
     assert [m["role"] for m in prompt] == ["user"] and env.store.get_text(r["response_blob"]) == GOOD
     for _, messages in chat.calls:  # never an id, label or klass in what a reviewer sees

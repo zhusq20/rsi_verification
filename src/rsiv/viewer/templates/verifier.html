@@ -15,6 +15,7 @@ tokens in {{ g.tokens_in }} out {{ g.tokens_out }} reasoning {{ g.reasoning_toke
 <details><summary>prompt</summary><pre>{{ g.prompt }}</pre></details>
 <details><summary>response</summary><pre>{{ g.response }}</pre></details>
 <details><summary>reasoning</summary><pre>{{ g.reasoning }}</pre></details>
+{% if g.raw is not none %}<details><summary>raw response body</summary><pre>{{ g.raw }}</pre></details>{% endif %}
 </section>
 {% else %}<p class="muted">no generations recorded</p>{% endfor %}
 <h2>Final checker.py</h2>

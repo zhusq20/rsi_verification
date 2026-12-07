@@ -10,9 +10,14 @@ import httpx
 
 from rsiv.llm.registry import ModelSpec, Proxy
 
-RETRY_STATUS = {429, 500, 502, 503, 504}
 _KIND_BY_STATUS = {404: "model_unavailable", 403: "forbidden", 400: "bad_request",
                    401: "bad_request", 422: "bad_request"}
+SNIPPET_CHARS = 300  # of an unparseable 200 body, kept in the attempts log
+
+
+def retryable(status: int) -> bool:
+    """429 and every 5xx are retried with backoff; any other non-200 status is final."""
+    return status == 429 or 500 <= status < 600
 
 
 @dataclass
@@ -28,6 +33,7 @@ class ChatResult:
     http_status: int
     attempts: list[dict]
     wall_ms: int
+    raw: dict | None = None  # the parsed response body as the proxy sent it
 
 
 class ChatError(Exception):
@@ -96,6 +102,7 @@ def chat(proxy: Proxy, model: ModelSpec, messages: list[dict], *, timeout_s: flo
             kind: str | None = None
             wait: float | None = None
             body = None
+            snippet = None
             try:
                 resp = http.post(url, json=payload, headers=headers)
                 status = resp.status_code
@@ -103,21 +110,24 @@ def chat(proxy: Proxy, model: ModelSpec, messages: list[dict], *, timeout_s: flo
                     body = _parse(resp)
                     if body is None:
                         kind = "bad_response"
-                elif status in RETRY_STATUS:
+                        snippet = resp.text[:SNIPPET_CHARS]
+                elif retryable(status):
                     kind = f"http_{status}"
                     wait = _retry_after(resp.headers)
                 else:
                     kind = _KIND_BY_STATUS.get(status, "bad_request")
             except httpx.TimeoutException:
                 kind = "timeout"
-            except httpx.TransportError:
+            except httpx.RequestError:  # transport failures, and a body that fails to decode (DecodingError)
                 kind = "transport"
             last_status = status
-            attempts.append({"status": status, "error_kind": kind,
-                             "wall_ms": int((time.monotonic() - t0) * 1000)})
+            attempt = {"status": status, "error_kind": kind, "wall_ms": int((time.monotonic() - t0) * 1000)}
+            if snippet is not None:
+                attempt["body_snippet"] = snippet
+            attempts.append(attempt)
             if kind is None:
                 break
-            if status is not None and status != 200 and status not in RETRY_STATUS:
+            if status is not None and status != 200 and not retryable(status):
                 raise ChatError(kind, status, attempts)
             if n < max_tries - 1:
                 sleep(wait if wait is not None else min(600, 10 * 2 ** n))
@@ -137,4 +147,5 @@ def chat(proxy: Proxy, model: ModelSpec, messages: list[dict], *, timeout_s: flo
         http_status=200,
         attempts=attempts,
         wall_ms=int((time.monotonic() - t_start) * 1000),
+        raw=body,
     )

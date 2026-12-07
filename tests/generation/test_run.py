@@ -38,7 +38,7 @@ PASSED = SmokeResult(True, "FAIL", None)
 
 GENERATION_FIELDS = [
     "run_id", "verifier_id", "task_id", "split", "model", "family", "request_model_id", "served_model",
-    "slot", "draw", "turn", "prompt_blob", "response_blob", "reasoning_blob", "finish_reason", "tokens_in",
+    "slot", "draw", "turn", "prompt_blob", "response_blob", "reasoning_blob", "raw_blob", "finish_reason", "tokens_in",
     "tokens_out", "reasoning_tokens", "cached_tokens", "wall_ms", "http_status", "http_attempts", "proxy",
     "checker_sha", "smoke_ok", "smoke_error_blob", "outcome", "ts", "attempt_id"]
 VERIFIER_FIELDS = [
@@ -50,11 +50,19 @@ def block(code=CODE):
     return f"Here is the checker.\n```python\n{code}```\n"
 
 
+def raw_body(content, finish="stop"):
+    return {"id": "chatcmpl-fake", "created": 1765000000, "model": "served-x",
+            "choices": [{"message": {"role": "assistant", "content": content}, "finish_reason": finish}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150}}
+
+
 def reply(content=None, finish="stop"):
-    return ChatResult(content=block() if content is None else content, reasoning_text="thinking...",
+    content = block() if content is None else content
+    return ChatResult(content=content, reasoning_text="thinking...",
                       finish_reason=finish, served_model="served-x", tokens_in=100, tokens_out=50,
                       reasoning_tokens=20, cached_tokens=0, http_status=200,
-                      attempts=[{"status": 200, "error_kind": None, "wall_ms": 7}], wall_ms=7)
+                      attempts=[{"status": 200, "error_kind": None, "wall_ms": 7}], wall_ms=7,
+                      raw=raw_body(content, finish))
 
 
 def failed(error="NONZERO_EXIT: Traceback (most recent call last): KeyError: 'calls'"):
@@ -156,7 +164,23 @@ def test_first_draw_delivered(store):
     assert json.loads(store.get_text(g["prompt_blob"])) == build_generation_messages(TASK) == chat.calls[0][1]
     assert store.get_text(g["response_blob"]) == block()
     assert store.get_text(g["reasoning_blob"]) == "thinking..."
+    assert json.loads(store.get_text(g["raw_blob"])) == raw_body(block())
     assert g["smoke_error_blob"] is None
+
+
+def test_raw_body_is_kept_when_a_later_step_crashes(store):
+    # A bug after the paid call (here in the smoke step) must not lose the response body.
+    with pytest.raises(RuntimeError, match="smoke bug"):
+        gen(store, Chat(), Smoke(RuntimeError("smoke bug")))
+    sha = hashlib.sha256(json.dumps(raw_body(block()), ensure_ascii=False).encode()).hexdigest()
+    assert json.loads(store.get_text(sha))["id"] == "chatcmpl-fake"
+
+
+def test_old_style_reply_without_raw_body(store):
+    r = reply()
+    r.raw = None
+    row = gen(store, Chat({"m-a1": [r]}), Smoke())
+    assert row["delivered"] and store.rows("generations")[0]["raw_blob"] is None
 
 
 def test_repair_success(store):

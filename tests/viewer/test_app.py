@@ -149,6 +149,20 @@ def test_no_review_yet(tmp_path):
     assert "no label review yet" in _client(run, tmp_path / "nodata").get("/review").text
 
 
+def test_raw_response_shown_escaped_and_optional(tmp_path):
+    run = tmp_path / "run"
+    store = RunStore(run)
+    store.init({})
+    raw = json.dumps({"id": "chatcmpl-raw-marker", "choices": [{"message": {"content": SCRIPT}}]})
+    _gen(store, "m__t1__s0", "t1", "a1", 0, 0, "delivered", raw_blob=store.put_text(raw))
+    _gen(store, "m__t2__s0", "t2", "a2", 0, 0, "delivered")   # an old row: no raw_blob field at all
+    c = _client(run, tmp_path / "nodata")
+    t = c.get("/verifier/m__t1__s0").text
+    assert "raw response body" in t and "chatcmpl-raw-marker" in t and SCRIPT not in t
+    old = c.get("/verifier/m__t2__s0")
+    assert old.status_code == 200 and "raw response body" not in old.text
+
+
 def test_escaping(client, mini_run):
     t = client.get(f"/verifier/{mini_run.delivered_id}").text
     assert SCRIPT not in t and "&lt;script&gt;alert(1)&lt;/script&gt;" in t

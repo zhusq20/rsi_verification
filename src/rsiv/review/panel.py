@@ -128,12 +128,15 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
                 if e.kind in STOPPING:
                     stopped.setdefault(reviewer, f"{e.kind} (HTTP {e.status}) via proxy {model.proxy}")
                 return None
+        # The raw body goes to disk first: whatever fails after this paid call, the response is kept.
+        raw = getattr(reply, "raw", None)
+        raw_blob = None if raw is None else store.put_text(json.dumps(raw, ensure_ascii=False))
         permitted, quote, reason, error = parse_review(reply.content)
         store.append("reviews", {
             "candidate_id": item["candidate_id"], "task_id": item["task_id"], "kind": item["kind"],
             "reviewer": reviewer, "ask": n,
             "prompt_blob": store.put_text(json.dumps(messages, ensure_ascii=False)),
-            "response_blob": store.put_text(reply.content),
+            "response_blob": store.put_text(reply.content), "raw_blob": raw_blob,
             "permitted": permitted, "quote": quote, "reason": reason, "parse_error": error,
             "tokens_in": reply.tokens_in, "tokens_out": reply.tokens_out})
         return reply.content, error

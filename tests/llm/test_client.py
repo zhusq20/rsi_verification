@@ -126,6 +126,46 @@ def test_bad_response_retried_and_bounded(fake_proxy, bad):
     assert e.value.kind == "exhausted" and len(q.bodies) == 3
 
 
+@pytest.mark.parametrize("status", [500, 507, 520, 524, 529, 599])
+def test_every_5xx_is_retried(fake_proxy, status):
+    p = fake_proxy([(status, {}, ERR), (200, {}, OK_GPT)]); sleeps = []
+    r = chat(p.proxy, GPT, MSGS, sleep=sleeps.append)
+    assert r.content == "OK" and [a["error_kind"] for a in r.attempts] == [f"http_{status}", None]
+    assert sleeps == [10] and len(p.bodies) == 2
+
+
+def test_529_exhausts_rather_than_stopping(fake_proxy):
+    p = fake_proxy([(529, {}, ERR)])
+    with pytest.raises(ChatError) as e:
+        chat(p.proxy, GPT, MSGS, max_tries=3, sleep=lambda s: None)
+    assert e.value.kind == "exhausted" and e.value.status == 529 and len(p.bodies) == 3
+
+
+def test_decoding_error_is_a_retryable_transport_error(fake_proxy):
+    # A body that claims gzip but is not: httpx raises DecodingError (a RequestError, not a TransportError).
+    p = fake_proxy([(200, {"Content-Encoding": "gzip"}, b"definitely not gzip"), (200, {}, OK_GPT)])
+    r = chat(p.proxy, GPT, MSGS, sleep=lambda s: None)
+    assert r.content == "OK" and [a["error_kind"] for a in r.attempts] == ["transport", None]
+
+
+def test_unparseable_200_body_snippet_is_kept(fake_proxy):
+    long = b"<html>" + b"x" * 1000
+    p = fake_proxy([(200, {}, b"not json at all"), (200, {}, long), (200, {}, OK_GPT)])
+    r = chat(p.proxy, GPT, MSGS, sleep=lambda s: None)
+    first, second, third = r.attempts
+    assert first["error_kind"] == "bad_response" and first["body_snippet"] == "not json at all"
+    assert len(second["body_snippet"]) == 300 and second["body_snippet"].startswith("<html>xxx")
+    assert "body_snippet" not in third
+
+
+def test_raw_body_is_returned(fake_proxy):
+    body = {**ok(reasoning_extra="kept"), "id": "chatcmpl-123", "created": 1765000000,
+            "usage": {"prompt_tokens": 1, "completion_tokens": 2, "total_tokens": 3}}
+    p = fake_proxy([(200, {}, body)])
+    r = chat(p.proxy, GPT, MSGS)
+    assert r.raw == body and r.raw["id"] == "chatcmpl-123" and r.raw["usage"]["total_tokens"] == 3
+
+
 def test_transport_error_retried():
     p = Proxy("codex", "http://127.0.0.1:1", "x.yaml", KEY)
     with pytest.raises(ChatError) as e:
