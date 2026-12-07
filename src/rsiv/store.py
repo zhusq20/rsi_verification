@@ -43,6 +43,18 @@ def atomic_write(path: Path, data: bytes) -> None:
         raise
 
 
+class ConfigMismatch(ValueError):
+    """run.json was written for another run identity; `keys` names the identity keys that differ."""
+
+    def __init__(self, path: Path, keys: list[str]):
+        self.keys = keys
+        super().__init__(f"{path} was written for another run identity; differing keys: {', '.join(keys)}")
+
+
+def _sha(doc: dict) -> str:
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 class RunStore:
     def __init__(self, run_dir: Path):
         self.run_dir = Path(run_dir)
@@ -54,19 +66,27 @@ class RunStore:
         with self._locks_guard:
             return self._locks.setdefault(table, threading.Lock())
 
-    def init(self, config: dict) -> None:
-        sha = hashlib.sha256(
-            json.dumps(config, sort_keys=True, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
+    def init(self, config: dict, identity: dict | None = None) -> None:
+        """Write run.json once: `config` for the record, and `identity` (default: `config`) with its sha256.
+
+        Only the identity is compared when run.json exists: ConfigMismatch names the top-level identity
+        keys that differ (a run.json without an identity record matches nothing).
+        """
+        ident = config if identity is None else identity
+        sha = _sha(ident)
         path = self.run_dir / "run.json"
         if path.exists():
-            old = json.loads(path.read_text("utf-8")).get("config_sha256")
-            if old == sha:
+            doc = json.loads(path.read_text("utf-8"))
+            if doc.get("identity_sha256") == sha:
                 return
-            raise ValueError(f"run.json exists with different config_sha256 ({old} != {sha})")
+            old = doc.get("identity")
+            if not isinstance(old, dict):
+                raise ConfigMismatch(path, ["(run.json has no identity record)"])
+            raise ConfigMismatch(path, sorted(k for k in set(old) | set(ident) if old.get(k) != ident.get(k)))
         doc = {
             "config": config,
-            "config_sha256": sha,
+            "identity": ident,
+            "identity_sha256": sha,
             "created": datetime.now(timezone.utc).isoformat(),
         }
         atomic_write(path, json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from rsiv.llm.client import ChatError, ProxyGates, chat
-from rsiv.llm.registry import ModelSpec, Proxy, load_registry
+from rsiv.llm.registry import ModelSpec, Proxy, load_models, load_registry, proxy_record
 
 KEY = "sk-test-SECRET"
 ERR = {"error": {"message": "boom"}}
@@ -234,6 +234,28 @@ def test_load_registry_error_hides_key(tmp_path):
 def test_production_registry_loads():
     models, proxies = load_registry()
     assert len(models) == 8 and set(proxies) == {"claude", "codex", "antigravity"}
+    assert {n: p.version for n, p in proxies.items()} == {"claude": "v8.0.23", "codex": "v8.1.17",
+                                                         "antigravity": "v8.1.17"}
+    assert load_models() == models
+
+
+def test_load_models_reads_no_proxy_yaml(tmp_path):
+    (tmp_path / "m.yaml").write_text(
+        f"proxies:\n  codex: {{config: {tmp_path}/missing.yaml, version: v1}}\n"
+        "models:\n  m1: {proxy: codex, family: openai}\n  m2: {proxy: nope, family: x}\n")
+    with pytest.raises(ValueError, match="unknown proxy 'nope'"):
+        load_models(tmp_path / "m.yaml")
+    (tmp_path / "m.yaml").write_text(
+        f"proxies:\n  codex: {{config: {tmp_path}/missing.yaml}}\nmodels:\n  m1: {{proxy: codex, family: openai}}\n")
+    assert load_models(tmp_path / "m.yaml")["m1"].proxy == "codex"
+
+
+def test_proxy_record():
+    proxies = {"a": Proxy("a", "http://127.0.0.1:8792", "x.yaml", KEY, "v8.0.23"),
+               "b": Proxy("b", "http://127.0.0.1:8794", "y.yaml", KEY)}
+    assert proxy_record(proxies, {"b", "a"}) == {"a": {"port": 8792, "version": "v8.0.23"},
+                                                "b": {"port": 8794, "version": None}}
+    assert KEY not in json.dumps(proxy_record(proxies, proxies))
 
 
 @pytest.mark.live

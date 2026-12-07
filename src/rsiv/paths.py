@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib
 import os
+import subprocess
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -25,3 +26,13 @@ def vendor_module(name: str) -> ModuleType:
             sys.path.remove(p)
         sys.path.insert(0, p)
     return importlib.import_module(name)
+
+
+def git_head() -> str | None:
+    """The repository's HEAD commit, or None outside a git checkout."""
+    try:
+        out = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True,
+                             check=False)
+    except OSError:
+        return None
+    return out.stdout.strip() if out.returncode == 0 else None

@@ -18,13 +18,13 @@ from rsiv.data.split import load_split, stage_tasks
 from rsiv.data.vb_dataset import Task
 from rsiv.generation import run
 from rsiv.generation.prompt import PROMPT_TEMPLATE_SHA, build_generation_messages, build_repair_messages
-from rsiv.generation.run import InfraPause, StopModel, generate_slot
+from rsiv.generation.run import BadRequest, InfraPause, StopModel, generate_slot
 from rsiv.llm.client import ChatError, ChatResult
 from rsiv.llm.registry import ModelSpec
 from rsiv.replay import bridge
 from rsiv.replay.bridge import ReplayInfraError, SmokeResult
 from rsiv.replay.sentinels import SOURCES
-from rsiv.store import RunStore
+from rsiv.store import ConfigMismatch, RunStore
 
 CODE = "import json\nprint('v1')\n"
 CODE2 = "import json\nprint('v2')\n"
@@ -40,7 +40,7 @@ GENERATION_FIELDS = [
     "run_id", "verifier_id", "task_id", "split", "model", "family", "request_model_id", "served_model",
     "slot", "draw", "turn", "prompt_blob", "response_blob", "reasoning_blob", "raw_blob", "finish_reason", "tokens_in",
     "tokens_out", "reasoning_tokens", "cached_tokens", "wall_ms", "http_status", "http_attempts", "proxy",
-    "checker_sha", "smoke_ok", "smoke_error_blob", "outcome", "ts", "attempt_id"]
+    "checker_sha", "smoke_ok", "smoke_error_blob", "outcome", "error", "ts", "attempt_id"]
 VERIFIER_FIELDS = [
     "verifier_id", "model", "family", "task_id", "split", "slot", "delivered", "failure_reason",
     "draws_used", "repaired", "bundle_path", "checker_sha", "attempt_id"]
@@ -160,7 +160,8 @@ def test_first_draw_delivered(store):
         "turn": 0, "finish_reason": "stop", "tokens_in": 100, "tokens_out": 50, "reasoning_tokens": 20,
         "cached_tokens": 0, "wall_ms": 7, "http_status": 200,
         "http_attempts": [{"status": 200, "error_kind": None, "wall_ms": 7}], "proxy": "pa",
-        "checker_sha": sha, "smoke_ok": True, "outcome": "delivered", "attempt_id": row["attempt_id"]}
+        "checker_sha": sha, "smoke_ok": True, "outcome": "delivered", "error": None,
+        "attempt_id": row["attempt_id"]}
     assert json.loads(store.get_text(g["prompt_blob"])) == build_generation_messages(TASK) == chat.calls[0][1]
     assert store.get_text(g["response_blob"]) == block()
     assert store.get_text(g["reasoning_blob"]) == "thinking..."
@@ -256,7 +257,7 @@ def test_smoke_failed_on_every_draw(store):
 
 
 @pytest.mark.parametrize("kind,status,exc", [
-    ("model_unavailable", 404, StopModel), ("forbidden", 403, StopModel), ("bad_request", 400, StopModel),
+    ("model_unavailable", 404, StopModel), ("forbidden", 403, StopModel), ("bad_request", 400, BadRequest),
     ("exhausted", 503, InfraPause)])
 def test_chat_errors_leave_no_verifier_row(store, kind, status, exc):
     chat = Chat({"m-a1": [reply("no code here"), ChatError(kind, status)]})
@@ -266,6 +267,76 @@ def test_chat_errors_leave_no_verifier_row(store, kind, status, exc):
         assert raised.value.model == "m-a1" and kind in raised.value.reason
     assert store.rows("verifiers") == []
     assert outcomes(store) == [(0, 0, "no_code_block")]  # the completed call stays on record
+
+
+def test_unterminated_fence_without_length_is_truncated(store):
+    # The reply was cut off but the route did not say "length": the earlier closed block is never mined.
+    cut = f"Draft:\n```python\n{CODE2}```\nFinal:\n```python\nimport json\nprint('par"
+    chat, smoke = Chat({"m-a1": [reply(cut), reply()]}), Smoke()
+    row = gen(store, chat, smoke)
+    assert outcomes(store) == [(0, 0, "truncated"), (1, 0, "delivered")]
+    assert store.rows("generations")[0]["checker_sha"] is None
+    assert (row["draws_used"], [src for _, src in smoke.seen]) == (2, [CODE])
+
+
+def test_unexpected_error_after_the_call_is_recorded(store):
+    # Non-string content from a route: the paid call is recorded (outcome "error"), the slot stays open.
+    bad = reply()
+    bad.content = {"parts": ["not a string"]}
+    with pytest.raises(AttributeError):
+        gen(store, Chat({"m-a1": [bad]}), Smoke())
+    [g] = store.rows("generations")
+    assert (g["outcome"], g["response_blob"]) == ("error", None) and g["error"].startswith("AttributeError")
+    assert json.loads(store.get_text(g["raw_blob"]))["id"] == "chatcmpl-fake"
+    assert store.rows("verifiers") == []
+
+
+def test_resume_counts_completed_draws(store):
+    # Draw 0 ends for a model-caused reason; draw 1 is cut off by a pause. A rerun goes on at draw 1.
+    with pytest.raises(InfraPause):
+        gen(store, Chat({"m-a1": [reply("no code"), ChatError("exhausted", 503)]}), Smoke())
+    chat = Chat()
+    row = gen(store, chat, Smoke())
+    assert len(chat.calls) == 1
+    assert (row["delivered"], row["draws_used"]) == (True, 2)
+    assert outcomes(store) == [(0, 0, "no_code_block"), (1, 0, "delivered")]
+    assert (store.bundle_dir(VID) / "draw1").is_dir() and not (store.bundle_dir(VID) / "draw0").exists()
+
+
+def test_draw_cut_mid_repair_does_not_count(store):
+    with pytest.raises(InfraPause):
+        gen(store, Chat({"m-a1": [reply(), ChatError("exhausted", 503)]}), Smoke(failed()))
+    row = gen(store, Chat(), Smoke())
+    assert (row["delivered"], row["draws_used"], row["repaired"]) == (True, 1, False)
+    assert outcomes(store) == [(0, 0, "repair_needed"), (0, 0, "delivered")]
+
+
+def test_spent_budget_is_recorded_without_a_new_call(store, monkeypatch):
+    # All three draws ended without code, then the process died before the VerifierRow was written.
+    real = store.append
+
+    def dies_on_record(table, row):
+        if table == "verifiers":
+            raise OSError(5, "killed before the VerifierRow")
+        real(table, row)
+
+    monkeypatch.setattr(store, "append", dies_on_record)
+    with pytest.raises(OSError):
+        gen(store, Chat({"m-a1": [reply("no code")]}), Smoke())
+    monkeypatch.undo()
+    chat = Chat()
+    row = gen(store, chat, Smoke())
+    assert chat.calls == []
+    assert (row["delivered"], row["failure_reason"], row["draws_used"]) == (False, "no_code_block", 3)
+    assert outcomes(store) == [(d, 0, "no_code_block") for d in range(3)]
+
+
+def test_prior_rows_can_be_passed_in(store):
+    with pytest.raises(InfraPause):
+        gen(store, Chat({"m-a1": [reply("no code"), ChatError("exhausted", 503)]}), Smoke())
+    prior = store.rows("generations")
+    row = gen(store, Chat(), Smoke(), prior=prior + [{**prior[0], "verifier_id": "other__t-1__s0"}])
+    assert row["draws_used"] == 2
 
 
 def test_smoke_infra_error_pauses_then_retry_sets_orphan_aside(store):
@@ -318,10 +389,11 @@ def test_recorded_slot_is_refused(store):
 def env(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
     proxies = {}
-    for name in ("pa", "pb"):
+    for name, port in (("pa", 9), ("pb", 10)):
         p = tmp_path / f"{name}-cpa.yaml"
-        p.write_text(yaml.safe_dump({"server": {"port": 9}, "access": {"api-keys": [FAKE_KEY]}}))
+        p.write_text(yaml.safe_dump({"server": {"port": port}, "access": {"api-keys": [FAKE_KEY]}}))
         proxies[name] = {"config": str(p)}
+    proxies["pa"]["version"] = "v9.9.9"
     registry = tmp_path / "models.yaml"
     registry.write_text(yaml.safe_dump({"proxies": proxies, "models": {
         "m-a1": {"proxy": "pa", "family": "fam-a", "params": {"reasoning_effort": "high"}},
@@ -345,7 +417,11 @@ def env(tmp_path, monkeypatch):
                              smoke_fn=smoke or Smoke(), registry_path=registry)
 
     return SimpleNamespace(configure=configure, run=go, run_dir=run_dir, store=RunStore(run_dir),
-                           runs=tmp_path / "runs")
+                           runs=tmp_path / "runs", registry=registry)
+
+
+def pilot_task_ids(env, tasks):
+    return [t.task_id for t in stage_tasks("pilot", yaml.safe_load(env.configure().read_text()), tasks, load_split())]
 
 
 @pytest.mark.needs_data
@@ -430,7 +506,8 @@ def test_smoke_infra_pause_stops_new_slots_across_models(env):
     failed("NONZERO_EXIT(1): python3: not found"),
     SmokeResult(True, "PASS", None),
     ReplayInfraError("runner exited 1: bwrap: No permissions to create new namespace"),
-], ids=["not-ok", "wrong-verdict", "infra-error"])
+    OSError(28, "No space left on device"),
+], ids=["not-ok", "wrong-verdict", "infra-error", "unexpected-error"])
 def test_failing_startup_smoke_makes_no_chat_calls(env, tasks, result):
     chat, smoke = Chat(), Smoke(result)
     with pytest.raises(run.SandboxPreflightError, match="preflight"):
@@ -441,11 +518,25 @@ def test_failing_startup_smoke_makes_no_chat_calls(env, tasks, result):
     assert env.store.rows("verifiers") == [] and env.store.rows("generations") == []
 
 
+class TaskChat(Chat):
+    """Chat whose model `name` writes no code for task `task_id`."""
+
+    def __init__(self, name, task_id, **kw):
+        super().__init__(**kw)
+        self.name, self.task_id = name, task_id
+
+    def __call__(self, proxy, model, messages):
+        out = super().__call__(proxy, model, messages)
+        hit = model.name == self.name and self.task_id in messages[0]["content"]
+        return reply("no code, sorry") if hit else out
+
+
 @pytest.mark.needs_data
-def test_resume_makes_no_calls(env):
-    env.run(chat=Chat({"m-b1": [reply("no code, sorry")]}))
+def test_resume_makes_no_calls(env, tasks):
+    first = pilot_task_ids(env, tasks)[0]
+    env.run(chat=TaskChat("m-b1", first))
     rows = env.store.rows("verifiers")
-    assert len(rows) == 8 and sum(not r["delivered"] for r in rows) == 4  # undelivered slots are final too
+    assert len(rows) == 8 and sum(not r["delivered"] for r in rows) == 2  # undelivered slots are final too
     chat, smoke = Chat(), Smoke()
     summary = env.run(chat=chat, smoke=smoke)
     assert chat.calls == [] and smoke.calls == []
@@ -470,9 +561,18 @@ def test_run_json_stages_and_plumbing(env, tasks):
             "m-a1": {"request_id": "m-a1", "family": "fam-a", "proxy": "pa", "params": {"reasoning_effort": "high"}},
             "m-a2": {"request_id": "m-a2", "family": "fam-a", "proxy": "pa", "params": {}},
             "m-b1": {"request_id": "m-b1", "family": "fam-b", "proxy": "pb", "params": {}}}}
+    doc = json.loads((env.run_dir / "run.json").read_text())
+    assert doc["identity"] == run.run_identity(cfg, {
+        n: ModelSpec(n, n, m["family"], m["proxy"], m["params"])
+        for n, m in yaml.safe_load(env.registry.read_text())["models"].items()})
+    assert set(doc["identity"]) == {*run.IDENTITY_KEYS, "prompt_template_sha", "models"}
+    assert set(doc["identity"]["models"]) == {"m-a1", "m-a2", "m-b1"}
+    assert len(doc["identity_sha256"]) == 64
     [st] = env.store.rows("stages")
-    assert list(st) == ["stage", "git_head", "prompt_template_sha", "started_at"]
+    assert list(st) == ["stage", "git_head", "prompt_template_sha", "started_at", "proxies"]
     assert (st["stage"], st["prompt_template_sha"]) == ("pilot", PROMPT_TEMPLATE_SHA)
+    # declared, not probed: the port from the registry's base URL, the version from models.yaml
+    assert st["proxies"] == {"pa": {"port": 9, "version": "v9.9.9"}, "pb": {"port": 10, "version": None}}
     assert re.fullmatch(r"[0-9a-f]{40}", st["git_head"])
     gens = env.store.rows("generations")
     assert {(g["run_id"], g["split"]) for g in gens} == {("run-x", "dev")}
@@ -515,12 +615,140 @@ def test_frozen_test_stage_runs(env):
     assert summary["delivered"] == len(rows) == 2 and {r["split"] for r in rows} == {"test"}
 
 
+@pytest.mark.needs_data
+def test_unexpected_error_aborts_the_stage(env):
+    # m-a1's first reply has non-string content (a failure after a paid call that is no one slot's
+    # doing); m-b1's first call is in flight meanwhile. It may finish, but no repair turn and no
+    # further slot is started.
+    bad = reply()
+    bad.content = {"parts": ["not a string"]}
+    chat = Chat({"m-a1": [bad]}, delays={"m-b1": 0.3})
+    smoke = Smoke(PASSED, failed())  # the startup check passes, then every slot would need a repair
+    summary = env.run(chat=chat, smoke=smoke, cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    assert "AttributeError" in summary["aborted"]
+    assert (chat.count("m-a1"), chat.count("m-b1")) == (1, 1)
+    assert env.store.rows("verifiers") == []
+    assert sorted((g["model"], g["turn"], g["outcome"]) for g in env.store.rows("generations")) == [
+        ("m-a1", 0, "error"), ("m-b1", 0, "repair_needed")]
+    assert len(summary["open_slots"]) == 8
+    assert any("call not sent, aborted" in r for r in summary["open_slots"].values())
+    assert run.exit_code(summary) == 6
+
+
+@pytest.mark.needs_data
+def test_keyboard_interrupt_starts_no_new_draw_or_repair(env, monkeypatch):
+    def interrupted(fs):  # Ctrl-C while the main thread waits for the first slot
+        time.sleep(0.1)
+        raise KeyboardInterrupt
+        yield
+
+    monkeypatch.setattr(run, "as_completed", interrupted)
+    chat = Chat(delay=0.3)
+    with pytest.raises(KeyboardInterrupt):
+        env.run(chat=chat, smoke=Smoke(PASSED, failed()), cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    # the two slots in flight finish their first call; neither sends its repair turn, nothing else starts
+    assert len(chat.calls) == 2
+    assert all(g["turn"] == 0 for g in env.store.rows("generations"))
+    assert env.store.rows("verifiers") == []
+
+
+@pytest.mark.needs_data
+def test_bad_request_leaves_only_that_slot_open(env, tasks):
+    first = pilot_task_ids(env, tasks)[0]
+
+    class OneTaskRejected(Chat):
+        def __call__(self, proxy, model, messages):
+            out = super().__call__(proxy, model, messages)
+            if model.name == "m-a1" and first in messages[0]["content"]:
+                raise ChatError("bad_request", 400)
+            return out
+
+    summary = env.run(chat=OneTaskRejected(), cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    assert sorted(summary["open_slots"]) == [f"m-a1__{first}__s0", f"m-a1__{first}__s1"]
+    assert all("bad_request (HTTP 400)" in r for r in summary["open_slots"].values())
+    assert summary["stopped_models"] == {} and summary["delivered"] == 6
+    assert run.exit_code(summary) == 3
+
+
+@pytest.mark.needs_data
+def test_three_consecutive_bad_requests_stop_the_model(env):
+    chat = Chat({"m-a1": [ChatError("bad_request", 400)]})
+    summary = env.run(chat=chat, cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    assert chat.count("m-a1") == 3
+    assert "3 consecutive bad_request" in summary["stopped_models"]["m-a1"]
+    assert len(summary["open_slots"]) == 3 and len(summary["cancelled"]) == 1
+    assert all(v.startswith("m-a1__") for v in [*summary["open_slots"], *summary["cancelled"]])
+    assert sorted(r["model"] for r in env.store.rows("verifiers")) == ["m-b1"] * 4
+    assert run.exit_code(summary) == 2
+
+
+@pytest.mark.needs_data
+def test_systematic_undelivered_stops_the_model(env):
+    # m-a1's route answers 200 with no code every time; m-b1 is slower, so m-a1's slots finish in order.
+    chat = Chat({"m-a1": [reply("")]}, delays={"m-b1": 0.2})
+    summary = env.run(chat=chat, cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    rows = env.store.rows("verifiers")
+    assert sum(r["model"] == "m-a1" and not r["delivered"] for r in rows) == 3
+    assert chat.count("m-a1") == 9
+    assert summary["stopped_models"]["m-a1"].startswith("systematic_undelivered")
+    assert len(summary["cancelled"]) == 1 and summary["cancelled"][0].startswith("m-a1__")
+    assert run.exit_code(summary) == 2
+    # the recorded slots stay recorded: a rerun only retries the cancelled one
+    again = Chat()
+    env.run(chat=again, cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    assert [n for n, _ in again.calls] == ["m-a1"]
+
+
+@pytest.mark.needs_data
+def test_tuning_concurrency_resumes_but_identity_changes_are_refused(env):
+    env.run(cfg=env.configure(stages={"pilot": {"split": "dev", "n_tasks": 1, "k": 1, "models": ["main"]}}))
+    stages = {"pilot": {"split": "dev", "n_tasks": 1, "k": 1, "models": ["main"]}}
+    chat = Chat()
+    env.run(chat=chat, cfg=env.configure(stages=stages, concurrency={"pa": 1, "pb": 1}, replay_workers=2,
+                                         reviewers=["m-a2"], review={"cap": 5, "n_controls": 1}))
+    assert chat.calls == []  # resumed: nothing left to do
+    with pytest.raises(ConfigMismatch) as e:
+        env.run(chat=chat, cfg=env.configure(stages=stages, max_redraws=5))
+    assert e.value.keys == ["max_redraws"] and "max_redraws" in str(e.value)
+    with pytest.raises(ConfigMismatch) as e:
+        env.run(chat=chat, cfg=env.configure(stages=stages, second_models=["m-a1"]))
+    assert e.value.keys == ["models", "second_models"]
+    assert chat.calls == []
+
+
+@pytest.mark.needs_data
+def test_split_file_must_match_make_split(env, monkeypatch):
+    split = dict(load_split())
+    flipped = next(t for t, s in split.items() if s == "test")
+    split[flipped] = "dev"
+    monkeypatch.setattr(run, "load_split", lambda: split)
+    chat, smoke = Chat(), Smoke()
+    with pytest.raises(run.ConfigError, match=flipped):
+        env.run(chat=chat, smoke=smoke)
+    assert chat.calls == [] and smoke.calls == [] and not (env.run_dir / "run.json").exists()
+
+
 # ---------------------------------------------------------------- CLI
 
 
-def test_cli_exits_4_while_the_lock_is_held(tmp_path, capsys):
-    run_dir = tmp_path / "run"
-    run_dir.mkdir()
+@pytest.fixture
+def runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
+    return tmp_path / "runs"
+
+
+@pytest.mark.parametrize("where", ["outside", "runs-itself"])
+def test_cli_refuses_a_run_dir_outside_runs(runs, tmp_path, monkeypatch, capsys, where):
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: pytest.fail("must not start"))
+    run_dir = {"outside": tmp_path / "elsewhere" / "run", "runs-itself": runs}[where]
+    assert run.main(["--stage", "pilot", "--run-dir", str(run_dir)]) == 2
+    assert "inside" in capsys.readouterr().err
+    assert not (tmp_path / "elsewhere").exists() and not (run_dir / run.LOCK_NAME).exists()
+
+
+def test_cli_exits_4_while_the_lock_is_held(runs, capsys):
+    run_dir = runs / "run"
+    run_dir.mkdir(parents=True)
     with open(run_dir / ".generation.lock", "a") as held:
         fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert run.main(["--stage", "pilot", "--run-dir", str(run_dir)]) == 4
@@ -528,9 +756,9 @@ def test_cli_exits_4_while_the_lock_is_held(tmp_path, capsys):
     assert [p.name for p in run_dir.iterdir()] == [".generation.lock"]
 
 
-def test_cli_verifies_dataset_then_runs_stage_under_lock(tmp_path, monkeypatch):
+def test_cli_verifies_dataset_then_runs_stage_under_lock(runs, monkeypatch):
     calls = []
-    run_dir = tmp_path / "run"
+    run_dir = runs / "run"
 
     def fake_stage(stage, rd):
         with open(rd / ".generation.lock", "a") as probe, pytest.raises(BlockingIOError):
@@ -541,18 +769,48 @@ def test_cli_verifies_dataset_then_runs_stage_under_lock(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "verify_dataset", lambda hf: calls.append(("verify", hf)))
     monkeypatch.setattr(run, "run_stage", fake_stage)
     assert run.main(["--stage", "dev", "--run-dir", str(run_dir)]) == 3
-    assert calls == [("verify", paths.DATA_DIR / "hf"), ("stage", "dev", run_dir)]
+    assert calls == [("verify", paths.DATA_DIR / "hf"), ("stage", "dev", run_dir.resolve())]
 
 
-def test_cli_exits_5_when_the_sandbox_preflight_fails(tmp_path, monkeypatch, capsys):
+def test_cli_exits_5_when_the_sandbox_preflight_fails(runs, monkeypatch, capsys):
     def broken_sandbox(stage, rd):
         raise run.SandboxPreflightError("sandbox preflight on t-1: bwrap: No permissions")
 
     monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
     monkeypatch.setattr(run, "run_stage", broken_sandbox)
-    assert run.main(["--stage", "pilot", "--run-dir", str(tmp_path / "run")]) == 5
+    assert run.main(["--stage", "pilot", "--run-dir", str(runs / "run")]) == 5
     err = capsys.readouterr().err
     assert "bwrap: No permissions" in err and "no model was called" in err
+
+
+@pytest.mark.parametrize("exc,code,message", [
+    (KeyboardInterrupt(), 130, "interrupted"),
+    (run.ConfigError("stage 'test' generates on the test split, but configs prompt_freeze_sha"), 2,
+     "prompt_freeze_sha"),
+    (ConfigMismatch(Path("run.json"), ["max_redraws", "stages"]), 7, "max_redraws, stages"),
+], ids=["interrupt", "config", "identity"])
+def test_cli_exit_codes_for_refusals(runs, monkeypatch, capsys, exc, code, message):
+    def refuse(stage, rd):
+        raise exc
+
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(run, "run_stage", refuse)
+    assert run.main(["--stage", "pilot", "--run-dir", str(runs / "run")]) == code
+    assert message in capsys.readouterr().err
+
+
+@pytest.mark.needs_data
+def test_cli_exits_7_on_another_run_identity(env, monkeypatch, capsys):
+    run_dir = env.runs / "r7"
+    RunStore(run_dir).init({"exp_a": {}}, identity={"seed": 1})
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(run, "CFG_PATH", env.configure())
+    monkeypatch.setattr(run, "REGISTRY_PATH", env.registry)
+    monkeypatch.setattr(run.client, "chat", lambda *a: pytest.fail("no model call"))
+    monkeypatch.setattr(run.bridge, "smoke", lambda *a: pytest.fail("no smoke"))
+    assert run.main(["--stage", "pilot", "--run-dir", str(run_dir)]) == 7
+    err = capsys.readouterr().err
+    assert "differing keys" in err and "seed" in err and "new run dir" in err
 
 
 @pytest.mark.parametrize("summary,code,message", [
@@ -564,6 +822,8 @@ def test_cli_exits_5_when_the_sandbox_preflight_fails(tmp_path, monkeypatch, cap
      "sandbox paused: bwrap: x"),
     ({"open_slots": {"a": "x"}, "stopped_models": {"m-a1": "model_unavailable (HTTP 404)"}}, 2,
      "m-a1: model_unavailable (HTTP 404)"),
+    ({"open_slots": {"a": "x"}, "stopped_models": {"m-a1": "x"}, "aborted": "m-b1__t__s0: OSError: disk"}, 6,
+     "aborted on an unexpected error: m-b1__t__s0: OSError: disk"),
 ])
 def test_exit_codes(summary, code, message, capsys):
     assert run.exit_code(summary) == code

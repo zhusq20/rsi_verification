@@ -12,6 +12,7 @@ delivered: {{ v.delivered }}; failure_reason: {{ v.failure_reason or "none" }}; 
 <p>requested {{ g.request_model_id }} / served {{ g.served_model }}; proxy {{ g.proxy }}; finish {{ g.finish_reason }};
 tokens in {{ g.tokens_in }} out {{ g.tokens_out }} reasoning {{ g.reasoning_tokens }} cached {{ g.cached_tokens }}; wall {{ g.wall_ms }} ms; http {{ g.http_status }} ({{ g.http_attempts }} attempts)</p>
 {% if g.smoke_error %}<p>smoke error:</p><pre>{{ g.smoke_error }}</pre>{% endif %}
+{% if g.error %}<p>error after the call:</p><pre>{{ g.error }}</pre>{% endif %}
 <details><summary>prompt</summary><pre>{{ g.prompt }}</pre></details>
 <details><summary>response</summary><pre>{{ g.response }}</pre></details>
 <details><summary>reasoning</summary><pre>{{ g.reasoning }}</pre></details>

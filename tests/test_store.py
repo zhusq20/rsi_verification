@@ -4,7 +4,7 @@ import threading
 
 import pytest
 
-from rsiv.store import RunStore
+from rsiv.store import ConfigMismatch, RunStore
 
 
 def test_roundtrip(tmp_path):
@@ -135,8 +135,25 @@ def test_init_conflict(tmp_path):
     with pytest.raises(ValueError):
         s.init({"a": 2})
     d = json.loads((tmp_path / "r" / "run.json").read_text())
-    assert d["config"] == {"a": 1} and len(d["config_sha256"]) == 64 and d["created"]
+    assert d["config"] == {"a": 1} and d["identity"] == {"a": 1} and len(d["identity_sha256"]) == 64
+    assert d["created"]
     assert not list((tmp_path / "r").glob("*.tmp*"))
+
+
+def test_init_hashes_only_the_identity(tmp_path):
+    s = RunStore(tmp_path / "r")
+    s.init({"a": 1, "workers": 4}, identity={"a": 1, "b": [1, 2]})
+    s.init({"a": 1, "workers": 2}, identity={"b": [1, 2], "a": 1})   # the record may differ: resumes
+    assert json.loads((tmp_path / "r" / "run.json").read_text())["config"] == {"a": 1, "workers": 4}
+    with pytest.raises(ConfigMismatch) as e:
+        s.init({"a": 1}, identity={"a": 2, "b": [1, 2], "c": 0})
+    assert e.value.keys == ["a", "c"] and "differing keys: a, c" in str(e.value)
+
+
+def test_init_refuses_a_run_json_without_identity(tmp_path):
+    (tmp_path / "run.json").write_text(json.dumps({"config": {"a": 1}, "config_sha256": "0" * 64}))
+    with pytest.raises(ConfigMismatch, match="no identity record"):
+        RunStore(tmp_path).init({"a": 1})
 
 
 def test_bundle_dir(tmp_path):
