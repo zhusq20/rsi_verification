@@ -21,6 +21,9 @@ packages = ["src/rsiv"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-m 'not live'"
+filterwarnings = [
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated:starlette.exceptions.StarletteDeprecationWarning",
+]
 markers = [
   "needs_data: requires the downloaded VerifierBench dataset",
   "needs_bwrap: requires bubblewrap (bwrap) on PATH",

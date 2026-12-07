@@ -8,11 +8,12 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from rsiv.paths import DATA_DIR
 from rsiv.review.outcomes import classify
-from rsiv.viewer.loader import RunIndex, load_index
+from rsiv.viewer.loader import RunIndex, load_index, reviewer_answers
 
 HERE = Path(__file__).parent
 MISSING = "(blob missing)"
@@ -51,7 +52,8 @@ def _checker(ix: RunIndex, bundle_path: str | None) -> str | None:
         return None
     root = ix.run_dir.resolve()
     p = Path(bundle_path)
-    p = ((root / p) if not p.is_absolute() else p).resolve() / "checker.py"
+    p = ((root / p) if not p.is_absolute() else p) / "checker.py"
+    p = p.resolve()   # follows a symlinked checker.py, so the check below sees where it really points
     if not p.is_relative_to(root):
         return "(not shown)"
     try:
@@ -68,6 +70,12 @@ def _row_class(d: dict, label: str | None) -> str:
     if (label == "PASS" and d["verdict"] != "PASS") or (label == "FAIL" and d["verdict"] == "PASS"):
         return "wrong"
     return ""
+
+
+def _replay_status(ix: RunIndex, vid: str) -> str:
+    if vid in ix.decisions:
+        return "replayed"
+    return "replay error" if vid in ix.replay_errors else "not replayed yet"
 
 
 def _checks(ix: RunIndex, sha: str | None):
@@ -91,6 +99,7 @@ def create_app(run_dir: Path, data_dir: Path = DATA_DIR) -> FastAPI:
     env = _env()
     app = FastAPI(title="rsiv run viewer", docs_url=None, redoc_url=None, openapi_url=None)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     lock = threading.Lock()
     state = {"ix": load_index(run_dir, data_dir)}
 
@@ -122,7 +131,7 @@ def create_app(run_dir: Path, data_dir: Path = DATA_DIR) -> FastAPI:
         spec = json.loads(t.spec_raw)
         vids = sorted(ix.verifiers_by_task.get(task_id, []), key=lambda v: (ix.verifiers[v]["model"], ix.verifiers[v].get("slot") or 0, v))
         return page("task.html", ix=ix, task=t, spec=spec, cands=ix.cands_by_task.get(task_id, []),
-                    verifiers=[(ix.verifiers[v], ix.scores.get(v), v in ix.decisions) for v in vids])
+                    verifiers=[(ix.verifiers[v], ix.scores.get(v), _replay_status(ix, v)) for v in vids])
 
     @app.get("/verifier/{verifier_id}", response_class=HTMLResponse)
     def verifier(verifier_id: str):
@@ -153,10 +162,7 @@ def create_app(run_dir: Path, data_dir: Path = DATA_DIR) -> FastAPI:
         payload = json.loads(c.view_raw).get("payload")
         rows = _decision_rows(ix, ix.decisions_by_cand.get(candidate_id, []))
         reviews = ix.reviews.get(candidate_id, [])
-        answers = {}
-        for r in reviews:
-            answers[r["reviewer"]] = r["permitted"] if r.get("parse_error") is None else None
-        outcome = classify(c.label, list(answers.values())) if reviews else None
+        outcome = classify(c.label, list(reviewer_answers(reviews).values())) if reviews else None
         return page("candidate.html", ix=ix, c=c, payload=payload, decisions=rows, reviews=reviews, outcome=outcome)
 
     @app.get("/review", response_class=HTMLResponse)

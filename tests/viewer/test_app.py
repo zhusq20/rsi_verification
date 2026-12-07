@@ -23,6 +23,10 @@ CANDS = [  # id, task, label, class
 ]
 
 
+def _client(run_dir, data_dir):
+    return TestClient(create_app(run_dir, data_dir), base_url="http://localhost")
+
+
 def _write_dataset(data_dir):
     d = data_dir / "hf" / "data"
     d.mkdir(parents=True)
@@ -97,7 +101,7 @@ def mini_run(tmp_path):
 
 @pytest.fixture
 def client(mini_run):
-    return TestClient(create_app(mini_run.run_dir, mini_run.data_dir))
+    return _client(mini_run.run_dir, mini_run.data_dir)
 
 
 def test_overview(client):
@@ -142,7 +146,7 @@ def test_review_page(client):
 def test_no_review_yet(tmp_path):
     run = tmp_path / "run"
     RunStore(run).init({})
-    assert "no label review yet" in TestClient(create_app(run, tmp_path / "nodata")).get("/review").text
+    assert "no label review yet" in _client(run, tmp_path / "nodata").get("/review").text
 
 
 def test_escaping(client, mini_run):
@@ -157,7 +161,7 @@ def test_partial_run_renders(tmp_path):
     _gen(store, "m__t1__s0", "t1", "a1", 1, 0, "delivered")
     with open(run / "generations.jsonl", "ab") as f:
         f.write(b'{"torn": ')  # killed mid-append
-    c = TestClient(create_app(run, tmp_path / "nodata"))
+    c = _client(run, tmp_path / "nodata")
     assert c.get("/").status_code == 200
     r = c.get("/verifier/m__t1__s0")
     assert r.status_code == 200 and "not replayed yet" in r.text
@@ -177,7 +181,7 @@ def test_checker_outside_run_dir_not_shown(mini_run, tmp_path):
     rows = RunStore(mini_run.run_dir).rows("verifiers")
     rows[0]["bundle_path"] = str(outside)
     (mini_run.run_dir / "verifiers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    t = TestClient(create_app(mini_run.run_dir, mini_run.data_dir)).get(f"/verifier/{mini_run.delivered_id}").text
+    t = _client(mini_run.run_dir, mini_run.data_dir).get(f"/verifier/{mini_run.delivered_id}").text
     assert "SECRET-OUTSIDE" not in t and "(not shown)" in t
 
 
@@ -188,7 +192,7 @@ def test_reload_and_stale_analysis(mini_run):
         "delta": 0.25, "ci95": [0.1, 0.4], "decision": None, "decision_note": "undefined-note"}}}))
     old = (mini_run.run_dir / "decisions.jsonl").stat().st_mtime - 100
     os.utime(res, (old, old))
-    c = TestClient(create_app(mini_run.run_dir, mini_run.data_dir))
+    c = _client(mini_run.run_dir, mini_run.data_dir)
     t = c.get("/").text
     assert "stale" in t and "undefined-note" in t and "a__b__s0" in t and "0.25" in t
     (mini_run.run_dir / "analysis" / "pilot" / "results.json").write_text("{not json")
@@ -202,3 +206,84 @@ def test_binds_localhost():
     assert a.host == "127.0.0.1" and a.port == 8765
     with pytest.raises(SystemExit):
         serve_args(["--host", "0.0.0.0"])
+
+
+def _put_results(mini_run, doc, name="results.json", stage="pilot"):
+    p = mini_run.run_dir / "analysis" / stage / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(doc) if not isinstance(doc, str) else doc)
+
+
+@pytest.mark.parametrize("doc", [
+    {"results": "x"}, {"results": {"primary": []}}, {"results": {"primary": {"ci95": [0.1]}}},
+    {"results": {"model_table": {"paper": {"m": {}}}}}, {"results": {"model_table": {"paper": [1, 2]}}},
+    {"results": {"model_table": "x", "primary": {"permutation_null": 5}}},
+    {"results": {"primary": {"delta": "bad", "ci95": "xy", "permutation_null": {"observed": [1], "null_lo": 3}}}},
+    {"missing_slots": "oops", "complete": 3}, [1, 2], "not json",
+])
+def test_malformed_results_render(mini_run, doc):
+    _put_results(mini_run, doc)
+    c = _client(mini_run.run_dir, mini_run.data_dir)
+    assert c.get("/").status_code == 200
+    assert c.post("/reload", follow_redirects=False).status_code == 303
+    assert c.get("/").status_code == 200
+
+
+@pytest.mark.parametrize("doc", [{"checks": "x"}, {"checks": [1, {"name": 2}]}, [1], {"passed": True}])
+def test_malformed_e0_renders(mini_run, doc):
+    _put_results(mini_run, doc, name="e0_report.json", stage="e0")
+    assert _client(mini_run.run_dir, mini_run.data_dir).get("/").status_code == 200
+
+
+def test_permutation_null_rendered(mini_run):
+    null = {"observed": {"R0": 0.111, "delta": 0.222}, "null_mean": {"R0": 0.333, "delta": 0.444},
+            "null_lo": {"R0": 0.555, "delta": 0.666}, "null_hi": {"R0": 0.777, "delta": 0.888}}
+    _put_results(mini_run, {"results": {"primary": {"permutation_null": null},
+                                        "pool_main_second": {"permutation_null": null}}})
+    t = _client(mini_run.run_dir, mini_run.data_dir).get("/").text
+    assert "permutation null" in t and "0.111" in t and "0.888" in t and "main + second" in t
+
+
+def test_corrupt_table_line_shows_banner(mini_run):
+    p = mini_run.run_dir / "decisions.jsonl"
+    p.write_text("{garbage\n" + p.read_text())
+    c = _client(mini_run.run_dir, mini_run.data_dir)
+    r = c.get("/")
+    assert r.status_code == 200 and "table decisions is unreadable" in r.text
+    assert "not replayed yet" in c.get(f"/verifier/{mini_run.delivered_id}").text
+    assert c.post("/reload", follow_redirects=False).status_code == 303
+
+
+def test_in_progress_not_counted_as_undelivered(tmp_path):
+    run = tmp_path / "run"
+    store = RunStore(run)
+    store.init({})
+    _gen(store, "m__t1__s0", "t1", "a1", 1, 0, "delivered")
+    from rsiv.viewer.loader import load_index
+    m = load_index(run, tmp_path / "nodata").overview["models"][MODEL]
+    assert (m["in_progress"], m["delivered"], m["undelivered"], m["failures"]) == (1, 0, 0, {})
+    assert "in progress" in _client(run, tmp_path / "nodata").get("/").text
+
+
+def test_task_page_replay_error_status(mini_run):
+    RunStore(mini_run.run_dir).append("replay_errors", {"verifier_id": mini_run.undelivered_id, "task_id": "t2",
+                                                         "error": "bad", "attempt": 0, "sentinel_ok": False})
+    c = _client(mini_run.run_dir, mini_run.data_dir)
+    assert "replay error" in c.get("/task/t2").text
+    assert "not replayed yet" not in c.get(f"/verifier/{mini_run.undelivered_id}").text
+
+
+def test_symlinked_checker_outside_run_dir_not_shown(mini_run, tmp_path):
+    outside = tmp_path / "outside.py"
+    outside.write_text("SECRET-SYMLINK")
+    link = mini_run.run_dir / "bundles" / mini_run.delivered_id / "final" / "checker.py"
+    link.unlink()
+    link.symlink_to(outside)
+    t = _client(mini_run.run_dir, mini_run.data_dir).get(f"/verifier/{mini_run.delivered_id}").text
+    assert "SECRET-SYMLINK" not in t and "(not shown)" in t
+
+
+def test_foreign_host_rejected(client):
+    assert client.get("/", headers={"host": "evil.example.com"}).status_code == 400
+    assert client.get("/", headers={"host": "localhost:8765"}).status_code == 200
+    assert client.get("/", headers={"host": "127.0.0.1:8765"}).status_code == 200

@@ -12,6 +12,6 @@
 <table><tr><th>verifier</th><th>model</th><th>delivered</th><th>failure</th><th>replayed</th><th>TPR</th><th>TNR</th></tr>
 {% for v, s, replayed in verifiers %}
 <tr><td><a href="/verifier/{{ v.verifier_id|urlencode }}">{{ v.verifier_id }}</a></td><td>{{ v.model }}</td><td>{{ v.delivered }}</td><td>{{ v.failure_reason or "" }}</td>
-<td>{{ "yes" if replayed else "not replayed yet" }}</td><td>{{ (100 * s.tpr)|num if s else "-" }}</td><td>{{ (100 * s.tnr)|num if s else "-" }}</td></tr>
+<td>{{ replayed }}</td><td>{{ (100 * s.tpr)|num if s else "-" }}</td><td>{{ (100 * s.tnr)|num if s else "-" }}</td></tr>
 {% else %}<tr><td colspan="7">no verifiers for this task</td></tr>{% endfor %}</table>
 {% endblock %}
