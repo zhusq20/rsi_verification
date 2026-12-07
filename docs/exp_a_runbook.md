@@ -27,7 +27,7 @@ After the panel, rerun the test report: it adds the label review and the decisio
 |---|---|---|
 | ping | 0 / 1 | all OK / a model failed (kind, status printed) → fix that proxy before generating |
 | generation | 0 | every slot recorded → replay |
-| | 2 | a model was stopped (see below), or the run dir / config was refused (nothing generated) → read stderr; rerunning retries a stopped model |
+| | 2 | a model was stopped (see below) → the stop streaks are per invocation, so a rerun on a still-broken route records up to 3 more undelivered slots: fix the route first (check with ping) or start a new run dir. Or refused, nothing generated: run dir, config, unreadable registry or proxy YAML, failed dataset check → read stderr |
 | | 3 | open slots remain (paused proxy, paused sandbox, bad_request slot) → rerun the same command |
 | | 4 | another generation process holds `R/.generation.lock` → wait for it |
 | | 5 | sandbox preflight failed, no model called → fix bwrap/host, rerun |
@@ -35,14 +35,18 @@ After the panel, rerun the test report: it adds the label review and the decisio
 | | 7 | the live configs differ from `R/run.json` (differing keys named) → restore them, or use a new run dir |
 | | 130 | Ctrl-C → rerun (resumes) |
 | replay | 0 / 3 | all replayed / some delivered verifiers have no decisions (`replay_errors`; `sentinel_ok: true` = the checker, not the host) → rerun |
-| | 2 / 4 / 5 | run dir refused / another replay or E0 holds `R/.replay.lock` / host preflight failed, nothing replayed |
+| | 2 / 4 / 5 | run dir refused or dataset check failed / another replay or E0 holds `R/.replay.lock` / host preflight failed, nothing replayed |
 | report | 0 / 1 | written (gate passes) / `--gate` failed anchor or execution errors → stop and investigate (§9) |
-| | 2 / 3 | usage, no run dir, unknown stage / `--gate` on an incomplete run → finish generation and replay (or `--allow-incomplete`) |
-| panel | 0 / 3 | complete / items open (rerun) or incomplete (an answer unparseable after the re-ask: final, enters no exclusion set) |
-| | 2 | a reviewer stopped, or refused: run dir, or test stage incomplete / unreplayed → finish test generation and replay |
+| | 2 / 3 | usage, no run dir, unknown stage, failed dataset check / `--gate` on an incomplete run → finish generation and replay (or `--allow-incomplete`) |
+| panel | 0 / 3 | complete / pairs open (exhausted retries, a bad_request: rerun) or incomplete (an answer unparseable after the re-ask: final, enters no exclusion set) |
+| | 2 | a reviewer stopped (404/403 at once, 3 bad_requests in a row), or refused, nothing asked: run dir, test stage incomplete / unreplayed, failed dataset check, unusable registry → fix and rerun |
 | | 4 / 6 / 130 | `R/.review.lock` held / aborted on a bug / Ctrl-C → rerun resumes |
 | e0 | 0 / 1 | passed / a check failed (printed) |
 | | 2 / 4 / 5 | refused (outside `runs/`, has a `run.json`, empty `--tasks`) / lock held / host preflight failed |
+
+"Not replayed" (report `--gate` 3, panel 2) means: no full decision batch and no latest replay error that is the
+checker's own (`sentinel_ok: true`). A torn batch (see below) and a host-side replay error (`sentinel_ok: false`) count
+as not replayed; a checker's own replay error makes that verifier UNDELIVERED and counts as done.
 
 Report warnings on stderr (also in `results.md`): `config mismatch` (live configs ≠ run.json identity; the report
 follows the live configs), `served-model check` (a model answered under more than one served id: suspect a proxy
@@ -62,21 +66,42 @@ fallback), `conclusion not robust to labels`.
   abort or Ctrl-C.
 - **Systematic stops (#9).** 404 (model unavailable) and 403 stop the model at once. A bad_request leaves its slot open;
   3 in a row on one model stop it. 3 undelivered slots in a row (completion order) stop it with
-  `systematic_undelivered`. All exit 2. Recorded slots stay recorded: there is no reopen tool.
+  `systematic_undelivered`. All exit 2. Recorded slots stay recorded: there is no reopen tool. The streaks count
+  within one invocation only, so a rerun against a route that is still broken records up to 3 more undelivered
+  slots: fix the route first (check it with ping), or start a new run dir. The panel applies the same bad_request rule
+  to reviewers (a bad_request leaves that pair open).
 - **A stranded or polluted run → start a new run dir** (fix the cause first): wrong config, a broken route that recorded
   undelivered slots, rows from a fallback model.
 
 ## Manual recovery: torn decision batch (#16)
 
 A verifier killed mid-way through its decision write keeps fewer rows than candidates; replay never redoes it, and the
-report lists it as `torn: N rows for M candidates`. With no replay or E0 running on `R`:
+report lists it as `torn: N rows for M candidates` (and the gate and panel count it as not replayed). With no
+replay or E0 running on `R`:
 
 ```sh
 cp R/decisions.jsonl R/decisions.jsonl.bak
-unset VIRTUAL_ENV; UV_LINK_MODE=copy /home/siqizhu4/.local/bin/uv run python -c 'import json,sys; p=sys.argv[1]+"/decisions.jsonl"; rows=[l for l in open(p, encoding="utf-8").read().split("\n") if l and json.loads(l)["verifier_id"]!=sys.argv[2]]; open(p,"w",encoding="utf-8").write("".join(l+"\n" for l in rows))' R VERIFIER_ID
+unset VIRTUAL_ENV; UV_LINK_MODE=copy /home/siqizhu4/.local/bin/uv run python -c '
+import json, sys
+p, vid = sys.argv[1] + "/decisions.jsonl", sys.argv[2]
+*lines, tail = open(p, encoding="utf-8").read().split("\n")
+def parses(line):
+    try:
+        json.loads(line)
+        return True
+    except ValueError:
+        return False
+dropped = [tail] if tail else []
+if lines and not parses(lines[-1]):
+    dropped.append(lines.pop())
+keep = [line for line in lines if json.loads(line)["verifier_id"] != vid]
+open(p, "w", encoding="utf-8").write("".join(line + "\n" for line in keep))
+print(f"removed {len(lines) - len(keep)} rows of {vid}; dropped {len(dropped)} unparseable last line(s)")
+' R VERIFIER_ID
 ```
 
-Then rerun replay (it replays that verifier) and the report.
+The script also drops an unparseable last line (the partial tail a killed write leaves; the store ignores it anyway)
+and says how many it dropped. Then rerun replay (it replays that verifier) and the report.
 
 ## Proxy versions (#12)
 
