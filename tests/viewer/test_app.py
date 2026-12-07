@@ -218,6 +218,22 @@ def test_reload_and_stale_analysis(mini_run):
     assert c.get("/").status_code == 200
 
 
+def test_checker_of_a_moved_run_dir_is_found_in_the_store(mini_run, tmp_path):
+    # bundle_path still names the old absolute place: the viewer looks where replay and report look
+    moved = tmp_path / "moved"
+    mini_run.run_dir.rename(moved)
+    t = _client(moved, mini_run.data_dir).get(f"/verifier/{mini_run.delivered_id}").text
+    assert "marker-checker" in t and "(blob missing)" not in t.split("Final checker.py")[1]
+
+
+def test_relative_bundle_path_resolves_inside_the_run_dir(mini_run):
+    rows = RunStore(mini_run.run_dir).rows("verifiers")
+    rows[0]["bundle_path"] = f"bundles/{mini_run.delivered_id}/final"
+    (mini_run.run_dir / "verifiers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    t = _client(mini_run.run_dir, mini_run.data_dir).get(f"/verifier/{mini_run.delivered_id}").text
+    assert "marker-checker" in t
+
+
 @pytest.mark.parametrize("stage,label", [("dev", "decision rule (binding only for the test stage): yes"),
                                          ("test", "decision: yes")])
 def test_overview_labels_the_decision_outside_test(mini_run, stage, label):

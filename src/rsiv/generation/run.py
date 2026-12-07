@@ -6,10 +6,11 @@ Only model-caused outcomes (no code block, a truncated reply, a smoke failure th
 repair turn) can make a slot undelivered. When the model's account or the infrastructure fails
 instead, the slot gets no VerifierRow, so a later run retries it.
 
-Exit codes: 0 every slot recorded; 2 a model was stopped, or the run dir or configuration was
-refused (nothing generated); 3 open slots remain (rerun to resume); 4 another generation process
-holds the run dir; 5 the sandbox preflight failed (no model was called); 6 aborted on an
-unexpected error; 7 run.json was written for another run identity; 130 interrupted.
+Exit codes: 0 every slot recorded; 2 a model was stopped, or the run dir, the configuration (an
+unreadable model registry or proxy YAML included) or the dataset check was refused (nothing
+generated); 3 open slots remain (rerun to resume); 4 another generation process holds the run dir;
+5 the sandbox preflight failed (no model was called); 6 aborted on an unexpected error; 7 run.json
+was written for another run identity; 130 interrupted.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ import yaml
 
 from rsiv import paths
 from rsiv.data.split import SPLIT_PATH, load_split, make_split, stage_tasks
-from rsiv.data.vb_dataset import Task, load_tasks, verify_dataset
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task, load_tasks, verify_dataset
 from rsiv.generation.extract import extract_checker, is_cut_off
 from rsiv.generation.prompt import PROMPT_TEMPLATE_SHA, build_generation_messages, build_repair_messages
 from rsiv.llm import client
@@ -298,7 +299,10 @@ def run_stage(stage: str, run_dir: Path, cfg_path: Path | None = None, chat_fn=N
             f"stage {stage!r} generates on the test split, but configs prompt_freeze_sha "
             f"({cfg.get('prompt_freeze_sha')}) != PROMPT_TEMPLATE_SHA ({PROMPT_TEMPLATE_SHA}); "
             "freeze the prompt first")
-    registry, proxies = load_registry(registry_path or REGISTRY_PATH)
+    try:  # an unreadable proxy YAML raises a key-free ValueError (registry._load_proxy)
+        registry, proxies = load_registry(registry_path or REGISTRY_PATH)
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as e:
+        raise ConfigError(f"model registry {registry_path or REGISTRY_PATH}: {type(e).__name__}: {e}") from None
     models = _stage_models(cfg, spec, registry)
     unlimited = sorted({m.proxy for m in models} - set(cfg["concurrency"]))
     if unlimited:
@@ -498,7 +502,11 @@ def main(argv: list[str] | None = None) -> int:
         except BlockingIOError:
             print(f"another generation process holds {lock_path}; not starting", file=sys.stderr)
             return 4
-        verify_dataset(paths.DATA_DIR / "hf")
+        try:
+            verify_dataset(paths.DATA_DIR / "hf")
+        except (DatasetIntegrityError, OSError, ValueError) as e:
+            print(f"dataset check failed: {e}; nothing was generated", file=sys.stderr)
+            return 2
         try:
             summary = run_stage(args.stage, run_dir)
         except SandboxPreflightError as e:

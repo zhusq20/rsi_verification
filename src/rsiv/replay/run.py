@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 from rsiv import paths
-from rsiv.data.vb_dataset import Task, load_tasks, verify_dataset
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task, load_tasks, verify_dataset
 from rsiv.replay.bridge import Decision, ReplayInfraError, default_deny_roots, replay
 from rsiv.replay.bundle import write_bundle
 from rsiv.replay.sentinels import SOURCES
@@ -204,7 +204,11 @@ def main(argv: list[str] | None = None) -> int:
         if not held:
             print(f"another replay process holds {run_dir / LOCK_NAME}; not starting", file=sys.stderr)
             return 4
-        verify_dataset(paths.DATA_DIR / "hf")
+        try:
+            verify_dataset(paths.DATA_DIR / "hf")
+        except (DatasetIntegrityError, OSError, ValueError) as e:
+            print(f"dataset check failed: {e}; no verifier was replayed", file=sys.stderr)
+            return 2
         try:
             n = replay_all(run_dir, workers=replay_workers())
         except ReplayInfraError as e:  # only the preflight raises it: per-verifier errors are recorded

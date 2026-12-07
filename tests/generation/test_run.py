@@ -15,7 +15,7 @@ import yaml
 
 from rsiv import paths
 from rsiv.data.split import load_split, stage_tasks
-from rsiv.data.vb_dataset import Task
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task
 from rsiv.generation import run
 from rsiv.generation.prompt import PROMPT_TEMPLATE_SHA, build_generation_messages, build_repair_messages
 from rsiv.generation.run import BadRequest, InfraPause, StopModel, generate_slot
@@ -797,6 +797,37 @@ def test_cli_exit_codes_for_refusals(runs, monkeypatch, capsys, exc, code, messa
     monkeypatch.setattr(run, "run_stage", refuse)
     assert run.main(["--stage", "pilot", "--run-dir", str(runs / "run")]) == code
     assert message in capsys.readouterr().err
+
+
+def test_cli_dataset_failure_exits_2_without_a_traceback(runs, monkeypatch, capsys):
+    def corrupt(hf):
+        raise DatasetIntegrityError("sha256 mismatch: data/tasks.parquet")
+
+    monkeypatch.setattr(run, "verify_dataset", corrupt)
+    monkeypatch.setattr(run, "run_stage", lambda *a: pytest.fail("no stage"))
+    assert run.main(["--stage", "pilot", "--run-dir", str(runs / "run")]) == 2
+    err = capsys.readouterr().err
+    assert "sha256 mismatch" in err and "nothing was generated" in err and "Traceback" not in err
+
+
+@pytest.mark.parametrize("proxy_yaml", [None, "server: {port: 9}\naccess: {api-keys: [" + FAKE_KEY + "]\n  bad: ["])
+def test_cli_unreadable_proxy_yaml_exits_2(env, monkeypatch, capsys, proxy_yaml):
+    # a missing or malformed proxy YAML: one key-free line, exit 2, nothing called
+    bad = env.registry.parent / "bad-cpa.yaml"
+    if proxy_yaml is not None:
+        bad.write_text(proxy_yaml)
+    doc = yaml.safe_load(env.registry.read_text())
+    doc["proxies"]["pb"]["config"] = str(bad)
+    env.registry.write_text(yaml.safe_dump(doc))
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(run, "CFG_PATH", env.configure())
+    monkeypatch.setattr(run, "REGISTRY_PATH", env.registry)
+    monkeypatch.setattr(run.client, "chat", lambda *a: pytest.fail("no model call"))
+    monkeypatch.setattr(run.bridge, "smoke", lambda *a: pytest.fail("no smoke"))
+    assert run.main(["--stage", "pilot", "--run-dir", str(env.runs / "r2")]) == 2
+    err = capsys.readouterr().err
+    assert "'pb'" in err and "nothing was generated" in err and "Traceback" not in err and FAKE_KEY not in err
+    assert not (env.runs / "r2" / "run.json").exists()
 
 
 @pytest.mark.needs_data

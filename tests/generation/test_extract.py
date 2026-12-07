@@ -42,3 +42,32 @@ def test_language_tag_is_case_insensitive():
 ])
 def test_odd_fence_count_is_cut_off(text, cut):
     assert is_cut_off(text) is cut
+
+
+def test_inline_fence_in_prose_is_not_a_fence():
+    text = "As asked, one ```python block:\n```python\nx = 1\n```\n"
+    assert is_cut_off(text) is False and extract_checker(text) == "x = 1\n"
+
+
+def test_fence_inside_a_string_is_not_a_fence():
+    code = 'FENCE = "```"\nprint(FENCE + "x")\n'
+    text = f"```python\n{code}```\nDone."
+    assert is_cut_off(text) is False and extract_checker(text) == code
+
+
+def test_last_fence_opened_and_never_closed_is_cut_off():
+    text = "```python\nx = 1\n```\nFixed:\n```python\nx = 2"
+    assert is_cut_off(text) is True and extract_checker(text) == "x = 1\n"
+
+
+@pytest.mark.parametrize("text", [
+    "```python\nx = 1\n```\n", "Draft:\n```python\nprint(1)\n```\nFixed:\n```python\nprint(2)",
+    "```python\nprint(1)", "As asked, one ```python block:\n```python\nx = 1\n```\n",
+    "```python\nx = 1\n```\n  ```", "```json\n{}\n```\n```python\nx = 1\n```",
+])
+def test_cut_off_iff_an_odd_number_of_fence_lines(text):
+    # a fence is a line whose stripped text starts with ```; extract_checker pairs the same lines
+    lines = [line.strip() for line in text.split("\n")]
+    assert is_cut_off(text) is (sum(s.startswith("```") for s in lines) % 2 == 1)
+    if not is_cut_off(text) and extract_checker(text) is not None:
+        assert is_cut_off(text + "\n```python\npartial") and extract_checker(text + "\n```python\nx = 9\n```") == "x = 9\n"

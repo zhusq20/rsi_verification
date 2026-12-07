@@ -5,8 +5,8 @@
 Each reviewer sees only the public task spec and the candidate payload: never an id, the label, the
 class or a verdict. Resumable: a (candidate, reviewer) pair with a final ReviewRow is not asked again.
 The items are selected once, from the test stage as the report scopes it, and kept in review_items.
-Exit 0: complete; 2: a reviewer was stopped, or the run dir or an incomplete test stage was
-refused; 3: items are left open (rerun to resume) or incomplete (an answer unparseable after the
+Exit 0: complete; 2: a reviewer was stopped, or refused: the run dir, an incomplete test stage, a
+failed dataset check or an unusable registry (nothing asked); 3: items are left open (rerun to resume) or incomplete (an answer unparseable after the
 re-ask); 4: another review process holds the run dir; 6: aborted on an unexpected error;
 130: interrupted.
 """
@@ -28,7 +28,7 @@ import yaml
 from rsiv import paths
 from rsiv.analysis import report
 from rsiv.data.candidates import load_candidates
-from rsiv.data.vb_dataset import Task, load_tasks, verify_dataset
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task, load_tasks, verify_dataset
 from rsiv.llm import client
 from rsiv.llm.client import ChatError, ProxyGates
 from rsiv.llm.registry import load_registry, proxy_record
@@ -55,7 +55,8 @@ CANDIDATE:
 {payload}"""
 
 REASK = "只回复一个 ```json 代码块。"
-STOPPING = ("model_unavailable", "forbidden", "bad_request")
+STOPPING = ("model_unavailable", "forbidden")   # stop the reviewer at once
+BAD_REQUEST_STOP = 3   # as in generation: consecutive bad_request results (any items) that stop a reviewer
 
 # Imported once here: vendor_module edits sys.path, which is not safe to do from worker threads.
 _render = vendor_module("runner_spec").render
@@ -63,7 +64,7 @@ _FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)```", re.DOTALL)
 
 
 class ReviewRefused(RuntimeError):
-    """The items cannot be selected yet: nothing was selected or asked."""
+    """The items cannot be selected yet, or the reviewers cannot be asked: nothing was selected or asked."""
 
 
 def build_review_messages(task: Task, candidate_view_raw: bytes) -> list[dict]:
@@ -106,13 +107,16 @@ def _final_keys(store: RunStore) -> set[tuple[str, str]]:
 def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_path: Path, registry_path: Path,
          tasks: dict[str, Task] | None, views: dict[str, bytes] | None) -> dict:
     cfg = yaml.safe_load(Path(cfg_path).read_text())
-    models, proxies = load_registry(registry_path)
+    try:  # an unreadable proxy YAML raises a key-free ValueError (registry._load_proxy)
+        models, proxies = load_registry(registry_path)
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as e:
+        raise ReviewRefused(f"model registry {registry_path}: {type(e).__name__}: {e}; nothing was asked") from None
     unknown = [r for r in reviewers if r not in models]
     if unknown:
-        raise ValueError(f"reviewers not in the registry: {unknown}")
+        raise ReviewRefused(f"reviewers not in the registry: {unknown}; nothing was asked")
     unlimited = sorted({models[r].proxy for r in reviewers} - set(cfg["concurrency"]))
     if unlimited:
-        raise ValueError(f"no concurrency limit configured for proxies {unlimited}")
+        raise ReviewRefused(f"no concurrency limit configured for proxies {unlimited}; nothing was asked")
     items = [i for i in items if i["kind"] in ("flagged", "control")]
     if tasks is None:
         tasks = {t.task_id: t for t in load_tasks(paths.DATA_DIR / "hf")}
@@ -132,6 +136,7 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
     stopped: dict[str, str] = {}  # reviewer -> reason
     paused: dict[str, str] = {}   # proxy -> reason: retries exhausted there, nothing more goes through it
     aborted: dict[str, str] = {}  # "reason" -> why this invocation sends nothing more
+    bad_requests: dict[str, int] = dict.fromkeys(reviewers, 0)   # reviewer -> consecutive bad_request results
     lock = threading.Lock()
 
     def blocked(reviewer: str) -> bool:
@@ -148,9 +153,17 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
             except ChatError as e:
                 if e.kind in STOPPING:
                     stopped.setdefault(reviewer, f"{e.kind} (HTTP {e.status}) via proxy {model.proxy}")
+                elif e.kind == "bad_request":  # this pair stays open; a run of them means the route is broken
+                    with lock:
+                        bad_requests[reviewer] += 1
+                        if bad_requests[reviewer] >= BAD_REQUEST_STOP:
+                            stopped.setdefault(reviewer, f"{BAD_REQUEST_STOP} consecutive bad_request results "
+                                                         f"(last: HTTP {e.status}) via proxy {model.proxy}")
                 elif e.kind == "exhausted":  # set while the gate is held: no queued call goes out after it
                     paused.setdefault(model.proxy, f"{reviewer}: {e}")
                 return None
+        with lock:
+            bad_requests[reviewer] = 0
         # The raw body goes to disk first: whatever fails after this paid call, the response is kept.
         raw = getattr(reply, "raw", None)
         raw_blob = None if raw is None else store.put_text(json.dumps(raw, ensure_ascii=False))
@@ -220,8 +233,9 @@ def run_panel(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn=No
     """Ask every reviewer about every item that has no final ReviewRow yet; return the exit code.
 
     0: every item has a parsed final answer from every reviewer; 2: a reviewer was stopped
-    (model_unavailable, forbidden, bad_request: its remaining items stay open); 3: items are open
-    (retries exhausted: that proxy is skipped for the rest of the invocation) or incomplete (an answer
+    (model_unavailable, forbidden, or BAD_REQUEST_STOP consecutive bad_request results: its remaining
+    items stay open); 3: items are open (a bad_request leaves its pair open; retries exhausted: that
+    proxy is skipped for the rest of the invocation) or incomplete (an answer
     still unparseable after the re-ask, which is final: such an item enters no exclusion set);
     6: aborted on an unexpected error (pairs in flight finish, nothing else is asked). Each
     invocation appends a review_runs row (reviewers, proxies' port and declared version).
@@ -250,12 +264,14 @@ def run_panel(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn=No
 def _test_items(run_dir: Path, cfg: dict) -> list[dict]:
     """Select the items from the test stage as the report scopes it: its models, slots < k, delivered
     verifiers with a full decision set. ReviewRefused while the stage has open slots or unreplayed
-    verifiers: the selection is persisted once and never redone."""
+    verifiers (report._collect: a torn batch or a host-side replay error counts as unreplayed): the
+    selection is persisted once and never redone."""
     scope, run = report.stage_rows(run_dir, "test")
     if run.missing or run.unreplayed:
         raise ReviewRefused(f"the test stage is not complete: {len(run.missing)} slots without a VerifierRow, "
-                            f"{len(run.unreplayed)} delivered verifiers not replayed; finish generation and "
-                            "replay first, nothing was selected")
+                            f"{len(run.unreplayed)} delivered verifiers not replayed (no decisions, a torn "
+                            "batch or a host-side replay error); finish generation and replay first (a torn batch: "
+                            "see the runbook), nothing was selected")
     usable = run.usable()
     labels = {c: lab for cands in scope.task_cands.values() for c, lab in cands.items()}
     return select_items([d for v in usable for d in run.decisions[v["verifier_id"]]], labels, usable,
@@ -282,7 +298,11 @@ def main(argv: list[str] | None = None) -> int:
         except BlockingIOError:
             print(f"another review process holds {run_dir / LOCK_NAME}; not starting", file=sys.stderr)
             return 4
-        verify_dataset(paths.DATA_DIR / "hf")
+        try:
+            verify_dataset(paths.DATA_DIR / "hf")
+        except (DatasetIntegrityError, OSError, ValueError) as e:
+            print(f"dataset check failed: {e}; nothing was asked", file=sys.stderr)
+            return 2
         cfg = yaml.safe_load(CFG_PATH.read_text())
         store = RunStore(run_dir)
         if not store.rows("review_items"):
@@ -296,6 +316,9 @@ def main(argv: list[str] | None = None) -> int:
               f"{sum(i['kind'] == 'control' for i in items)} control items")
         try:
             return run_panel(run_dir, items, cfg["reviewers"], cfg_path=CFG_PATH, registry_path=REGISTRY_PATH)
+        except ReviewRefused as e:
+            print(e, file=sys.stderr)
+            return 2
         except KeyboardInterrupt:
             print("interrupted: nothing new was asked after it; unanswered pairs stay open, rerun to resume",
                   file=sys.stderr)

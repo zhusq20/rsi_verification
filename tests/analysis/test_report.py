@@ -7,6 +7,7 @@ from rsiv.analysis import report
 from rsiv.analysis.metrics import UNDELIVERED, model_table, score_task
 from rsiv.analysis.pairs import delta_primary, pair_counts
 from rsiv.analysis.report import BY_CLASS_BASELINE, Scope, checker_identity, pilot_gate, write_report
+from rsiv.data.vb_dataset import DatasetIntegrityError
 from rsiv.generation.run import run_identity
 from rsiv.llm.registry import load_models
 from rsiv.store import RunStore
@@ -196,6 +197,47 @@ def test_cli_gate_passes_a_complete_run(tmp_path, cfg, monkeypatch, capsys):
     assert "- run complete: **ok** (0 slots without a VerifierRow, 0 delivered verifiers not replayed)" in md
 
 
+@pytest.mark.parametrize("state,complete,code", [
+    ("torn", False, 3),                       # 3 rows for 4 candidates: replay never redoes it
+    ("host_error", False, 3),                 # latest replay error with sentinel_ok false: the host's fault
+    ("checker_error", True, 1),               # sentinel_ok true: the checker's fault, legitimately UNDELIVERED
+    ("checker_then_host", False, 3),          # the latest error decides
+    ("host_then_checker", True, 1),
+])
+def test_cli_gate_counts_torn_and_host_errors_as_unreplayed(tmp_path, cfg, monkeypatch, capsys, state, complete, code):
+    anchor_only = copy.deepcopy(cfg)
+    anchor_only["stages"]["pilot"] = {"split": "dev", "n_tasks": 1, "k": 2, "models": ["anchor"]}
+    use_scope(monkeypatch, Scope("pilot", anchor_only, {"t1": dict(LAB)}))
+    store = RunStore(tmp_path / "run")
+    good, other = [vrow("gpt-6-astra", "t1", s) for s in (0, 1)]
+    store.append_many("verifiers", [good, other])
+    store.append_many("decisions", [drow(good["verifier_id"], "t1", c, truth) for c, (truth, _) in LAB.items()])
+    if state == "torn":
+        store.append_many("decisions", [drow(other["verifier_id"], "t1", c, truth)
+                                        for c, (truth, _) in list(LAB.items())[:3]])
+    oks = {"host_error": [False], "checker_error": [True], "checker_then_host": [True, False],
+           "host_then_checker": [False, True]}.get(state, [])
+    for n, ok in enumerate(oks, 1):
+        store.append("replay_errors", {"verifier_id": other["verifier_id"], "task_id": "t1", "error": "boom",
+                                       "attempt": n, "sentinel_ok": ok})
+    assert report.main(["--run-dir", str(store.run_dir), "--stage", "pilot", "--gate"]) == code
+    out = capsys.readouterr()
+    gate = json.loads(out.out)
+    assert (gate["complete"], gate["unreplayed"]) == (complete, 0 if complete else 1)
+    assert ("1 delivered verifiers not replayed" in out.err) is not complete
+
+
+def test_cli_dataset_failure_exits_2(tmp_path, monkeypatch, capsys):
+    def corrupt(hf):
+        raise DatasetIntegrityError("sha256 mismatch: data/tasks.parquet")
+
+    monkeypatch.setattr(report, "verify_dataset", corrupt)
+    (tmp_path / "run").mkdir()
+    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "dev"]) == 2
+    err = capsys.readouterr().err
+    assert "sha256 mismatch" in err and "Traceback" not in err
+
+
 def test_cli_allow_incomplete_needs_gate(tmp_path):
     (tmp_path / "run").mkdir()
     assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "pilot", "--allow-incomplete"]) == 2
@@ -321,7 +363,8 @@ def test_report_calibers_and_open_slots(tmp_path, main_cfg, monkeypatch):
     res = json.loads(write_report(store.run_dir, "dev").read_text())
 
     assert res["complete"] is False
-    assert res["missing_slots"] == [missing] and res["unreplayed"] == [unreplayed]
+    # a torn batch is never redone by replay: unreplayed until recovered; the checker's own replay error is not
+    assert res["missing_slots"] == [missing] and sorted(res["unreplayed"]) == sorted([unreplayed, torn])
     assert res["delivered_without_decisions"] == {
         "gpt-6.2-sol": [{"verifier_id": torn, "reason": "torn", "replay_errors": 0, "rows": 29, "candidates": 30}],
         "claude-sonnet-5-5": [{"verifier_id": replay_failed, "reason": "replay_error", "replay_errors": 1}],

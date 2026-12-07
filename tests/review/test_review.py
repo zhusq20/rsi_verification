@@ -11,7 +11,7 @@ import yaml
 from rsiv import paths
 from rsiv.analysis import report
 from rsiv.analysis.report import Scope
-from rsiv.data.vb_dataset import Task
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task
 from rsiv.llm.client import ChatError
 from rsiv.review import panel
 from rsiv.review.outcomes import classify, review_summary
@@ -339,6 +339,44 @@ def test_stopped_reviewer_leaves_items_open(env):
     assert {c[0] for c in chat2.calls} == {"r-b"} and len(chat2.calls) == 3 and len(env.store.rows("reviews")) == 9
 
 
+def test_bad_request_leaves_only_that_pair_open(env, capsys):
+    # a candidate-specific 400 on r-c's first pair: that pair stays open, r-c answers the rest
+    chat = Chat(lambda model, messages, n: ChatError("bad_request", 400) if (model, n) == ("r-c", 1) else GOOD)
+    assert env.go(chat, concurrency={"pa": 2, "pb": 1}) == 3
+    out = capsys.readouterr().out
+    assert "stopped reviewer" not in out and "1 (candidate, reviewer) pairs left open" in out
+    assert chat.count("r-c") == 3 and sum(r["reviewer"] == "r-c" for r in env.store.rows("reviews")) == 2
+    chat2 = Chat()
+    assert env.go(chat2) == 0 and [m for m, _ in chat2.calls] == ["r-c"]
+
+
+ITEMS6 = [{**ITEMS[0], "candidate_id": f"c{i}"} for i in range(6)]
+
+
+@pytest.mark.parametrize("pattern,stopped,calls", [
+    ("BBBBBB", True, 3),     # 3 in a row stop the reviewer: nothing more is asked
+    ("BBGBBG", False, 6),    # a success resets the streak
+])
+def test_consecutive_bad_requests_stop_the_reviewer(env, capsys, pattern, stopped, calls):
+    def script(model, messages, n):
+        return (ChatError("bad_request", 400) if pattern[n - 1] == "B" else GOOD) if model == "r-c" else GOOD
+
+    chat = Chat(script)
+    env.cfg.write_text(yaml.safe_dump({"concurrency": {"pa": 2, "pb": 1}}))
+    code = run_panel(env.store.run_dir, ITEMS6, REVIEWERS, chat, cfg_path=env.cfg, registry_path=env.reg,
+                     tasks={"t1": TASK}, views={i["candidate_id"]: VIEW for i in ITEMS6})
+    out = capsys.readouterr().out
+    assert code == (2 if stopped else 3) and chat.count("r-c") == calls
+    assert ("stopped reviewer r-c: 3 consecutive bad_request" in out) is stopped
+
+
+@pytest.mark.parametrize("kind,status", [("model_unavailable", 404), ("forbidden", 403)])
+def test_404_and_403_stop_the_reviewer_at_once(env, kind, status):
+    chat = Chat(lambda model, messages, n: ChatError(kind, status) if model == "r-c" else GOOD)
+    assert env.go(chat, concurrency={"pa": 2, "pb": 1}) == 2
+    assert chat.count("r-c") == 1
+
+
 def test_exhausted_leaves_item_open(env, capsys):
     chat = Chat(lambda model, messages, n: ChatError("exhausted", 503) if model == "r-c" else GOOD)
     assert env.go(chat) == 3
@@ -451,6 +489,27 @@ def test_selection_refuses_an_incomplete_test_stage(tmp_path, test_scope, gap):
         panel._test_items(store.run_dir, {"review": {"cap": 150, "n_controls": 30}, "seed": SEED})
 
 
+@pytest.mark.parametrize("state,refused", [("torn", True), ("host_error", True), ("checker_error", False)])
+def test_selection_refuses_torn_batches_and_host_errors(tmp_path, test_scope, state, refused):
+    store = RunStore(tmp_path / "run")
+    vs = [vrow(m, s) for m in MAIN for s in (0, 1)]
+    store.append_many("verifiers", vs)
+    last = vs[-1]["verifier_id"]
+    store.append_many("decisions", [{"verifier_id": v["verifier_id"], "task_id": "t1", "candidate_id": c,
+                                     "verdict": "PASS", "execution_status": "completed"}
+                                    for v in vs for c in LAB2 if v["verifier_id"] != last or (state == "torn" and c != "c2")])
+    if state != "torn":
+        store.append("replay_errors", {"verifier_id": last, "task_id": "t1", "error": "boom", "attempt": 1,
+                                       "sentinel_ok": state == "checker_error"})
+    cfg = {"review": {"cap": 150, "n_controls": 30}, "seed": SEED}
+    if refused:
+        with pytest.raises(panel.ReviewRefused, match="1 delivered verifiers not replayed"):
+            panel._test_items(store.run_dir, cfg)
+    else:   # the checker's own replay error: that verifier is UNDELIVERED, the stage is complete
+        items = panel._test_items(store.run_dir, cfg)
+        assert {i["candidate_id"] for i in items} == set(LAB2) and all(i["n_usable"] == 5 for i in items)
+
+
 @pytest.fixture
 def cli(tmp_path, monkeypatch, env, test_scope):
     """panel.main on runs/x with fake dataset, config, registry and chat: no data, no network."""
@@ -488,6 +547,27 @@ def test_cli_exit_3_when_items_stay_open(cli, monkeypatch):
                         else GOOD)
     assert panel.main(["--run-dir", str(cli.run_dir)]) == 3
     assert len(cli.store.rows("review_items")) == 3
+
+
+def test_cli_dataset_failure_exits_2(cli, monkeypatch, capsys):
+    def corrupt(hf):
+        raise DatasetIntegrityError("sha256 mismatch: data/tasks.parquet")
+
+    monkeypatch.setattr(panel, "verify_dataset", corrupt)
+    cli.run_dir.mkdir(parents=True)
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 2
+    err = capsys.readouterr().err
+    assert "sha256 mismatch" in err and "Traceback" not in err and cli.chat.calls == []
+
+
+def test_cli_unreadable_proxy_yaml_exits_2(cli, env, capsys):
+    full_test_run(cli.store, {"c0": "FAIL", "c1": "FAIL", "c2": "FAIL"})
+    doc = yaml.safe_load(env.reg.read_text())
+    doc["proxies"]["pb"]["config"] = str(env.reg.parent / "missing-cpa.yaml")
+    env.reg.write_text(yaml.safe_dump(doc))
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 2
+    err = capsys.readouterr().err
+    assert "'pb'" in err and "nothing was asked" in err and "Traceback" not in err and cli.chat.calls == []
 
 
 def test_cli_refuses_an_incomplete_test_stage(cli, capsys):

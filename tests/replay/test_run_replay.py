@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 from rsiv import paths
-from rsiv.data.vb_dataset import Task
+from rsiv.data.vb_dataset import DatasetIntegrityError, Task
 from rsiv.data.views import build_smoke_views
 from rsiv.replay import run
 from rsiv.replay.bridge import Decision, ReplayInfraError
@@ -391,3 +391,17 @@ def test_cli_exits_5_when_the_preflight_fails(runs, monkeypatch, capsys):
     assert run.main(["--run-dir", str(run_dir)]) == 5
     err = capsys.readouterr().err
     assert "replay preflight on t-1" in err and "no verifier was replayed" in err
+
+
+def test_cli_dataset_failure_exits_2_without_a_traceback(runs, monkeypatch, capsys):
+    run_dir = runs / "r"
+    add_verifier(RunStore(run_dir), "always_pass", TASK)
+
+    def corrupt(hf):
+        raise DatasetIntegrityError("size mismatch: data/candidates.parquet")
+
+    monkeypatch.setattr(run, "verify_dataset", corrupt)
+    monkeypatch.setattr(run, "replay_all", lambda *a, **k: pytest.fail("no replay"))
+    assert run.main(["--run-dir", str(run_dir)]) == 2
+    err = capsys.readouterr().err
+    assert "size mismatch" in err and "Traceback" not in err

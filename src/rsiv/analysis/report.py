@@ -7,7 +7,7 @@ on an incomplete run: open slots make it provisional ("complete": false) and cou
 in the paper caliber. It reads, never writes, run.json: the scope comes from the live configs, and
 a mismatch with the run identity run.json was started with is warned about.
 Exit 0: written (and, with --gate, the gate passes on a complete run); 1: --gate fails; 2: usage,
-no run dir or unknown stage; 3: --gate on an incomplete run without --allow-incomplete.
+no run dir, unknown stage or a failed dataset check; 3: --gate on an incomplete run without --allow-incomplete.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from rsiv.analysis.pairs import (RELATIONS, SEED, delta_primary, dropped_share, 
                                  permutation_null, relation_means)
 from rsiv.data.candidates import load_candidates
 from rsiv.data.split import load_split, stage_tasks
-from rsiv.data.vb_dataset import load_tasks, verify_dataset
+from rsiv.data.vb_dataset import DatasetIntegrityError, load_tasks, verify_dataset
 from rsiv.generation.run import run_identity, verifier_id
 from rsiv.llm.registry import load_models
 from rsiv.review.outcomes import review_summary
@@ -111,7 +111,9 @@ class _Run:
     generations: list[dict] = field(default_factory=list)
     aborted: list[dict] = field(default_factory=list)    # GenerationRows whose attempt has no VerifierRow
     missing: list[str] = field(default_factory=list)     # planned slots without a VerifierRow
-    unreplayed: list[str] = field(default_factory=list)  # delivered, no decisions and no replay error yet
+    # delivered and not settled by replay: no full decision batch, and no latest replay error that is the
+    # checker's own (sentinel_ok true); so a torn batch or a host-side error (sentinel_ok false) counts here
+    unreplayed: list[str] = field(default_factory=list)
 
     def usable(self) -> list[dict]:
         """Delivered VerifierRows with one DecisionRow per candidate of their task."""
@@ -137,8 +139,9 @@ def _collect(store: RunStore, scope: Scope) -> _Run:
         else:
             run.torn[vid] = len(ds)
     run.replay_errors = [e for e in store.rows("replay_errors") if e["verifier_id"] in in_scope]
-    errored = {e["verifier_id"] for e in run.replay_errors}
-    run.unreplayed = [vid for vid, v in in_scope.items() if v["delivered"] and vid not in rows and vid not in errored]
+    latest = {e["verifier_id"]: e for e in run.replay_errors}   # the later row of a verifier wins
+    run.unreplayed = [vid for vid, v in in_scope.items() if v["delivered"] and vid not in run.decisions
+                      and (vid in run.torn or latest.get(vid, {}).get("sentinel_ok") is not True)]
     run.missing = [verifier_id(m, t, s) for m in scope.models for t in scope.task_cands for s in range(k)
                    if (m, t, s) not in run.verifiers]
     run.generations = [g for g in store.rows("generations")
@@ -400,7 +403,8 @@ def _tokens(scope: Scope, run: _Run) -> dict:
 def _gate(scope: Scope, run: _Run, tokens: dict) -> dict:
     """§5.7 pilot gate: anchor BA_norm (paper caliber, mean over slots) >= 58, execution errors < 10%,
     and per model the tokens projected for dev and test; `complete` with the counts of slots without
-    a VerifierRow and of delivered verifiers not replayed (the CLI refuses to pass an incomplete run)."""
+    a VerifierRow and of delivered verifiers not replayed: no full decision batch and no latest replay error
+    that is the checker's own (the CLI refuses to pass an incomplete run)."""
     cfg, anchor = scope.cfg, scope.cfg["anchor_model"]
     paper = _model_tables(scope, run, frozenset())["paper"]
     anchor_ba = paper[anchor]["mean"]["ba_norm"] if anchor in paper else None
@@ -701,8 +705,8 @@ def render_markdown(res: dict) -> str:
     out = []
     if not res["complete"]:
         out += [(f"> **PROVISIONAL**: {len(res['missing_slots'])} planned slots have no VerifierRow yet and "
-                 f"{len(res['unreplayed'])} delivered verifiers are not replayed yet; "
-                 "open slots count as UNDELIVERED."), ""]
+                 f"{len(res['unreplayed'])} delivered verifiers are not replayed yet (no decisions, a torn batch "
+                 "or a host-side replay error); open slots count as UNDELIVERED."), ""]
     if (check := res.get("config_check")) and check["differing_keys"]:
         out += [(f"> **config mismatch**: the live configs differ from this run's run.json on "
                  f"{', '.join(f'`{k}`' for k in check['differing_keys'])}; the scope below follows the live "
@@ -818,6 +822,9 @@ def main(argv: list[str] | None = None) -> int:
     except UnknownStage as e:
         print(e, file=sys.stderr)
         return 2
+    except DatasetIntegrityError as e:
+        print(f"dataset check failed: {e}; no report was written", file=sys.stderr)
+        return 2
     print(f"wrote {path} and {path.with_suffix('.md').name}", file=sys.stderr)
     res = json.loads(path.read_text())
     if (check := res.get("config_check")) and check["differing_keys"]:
@@ -834,7 +841,8 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(gate, ensure_ascii=False, indent=2))
     if not gate["complete"]:
         print(f"pilot gate: the run is incomplete: {gate['missing_slots']} slots without a VerifierRow, "
-              f"{gate['unreplayed']} delivered verifiers not replayed"
+              f"{gate['unreplayed']} delivered verifiers not replayed (no decisions, a torn batch or a host-side "
+              "replay error)"
               + ("; judged anyway (--allow-incomplete)" if args.allow_incomplete
                  else "; finish generation and replay, or pass --allow-incomplete"), file=sys.stderr)
         if not args.allow_incomplete:

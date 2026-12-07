@@ -46,13 +46,16 @@ def _blob(ix: RunIndex, sha: str | None) -> str:
         return MISSING
 
 
-def _checker(ix: RunIndex, bundle_path: str | None) -> str | None:
-    """checker.py of the final bundle; only if it resolves inside the run dir."""
-    if not bundle_path:
+def _checker(ix: RunIndex, v: dict) -> str | None:
+    """checker.py of the final bundle, found as replay and the report find it (store.final_bundle: the
+    bundle_path, else the store's own place in a moved run dir); only if it resolves inside the run dir."""
+    if not v.get("bundle_path"):
         return None
     root = ix.run_dir.resolve()
-    p = Path(bundle_path)
-    p = ((root / p) if not p.is_absolute() else p) / "checker.py"
+    try:
+        p = ix.store.final_bundle(v) / "checker.py"
+    except ValueError:   # a verifier_id the store refuses as a path
+        return MISSING
     p = p.resolve()   # follows a symlinked checker.py, so the check below sees where it really points
     if not p.is_relative_to(root):
         return "(not shown)"
@@ -161,7 +164,7 @@ def create_app(run_dir: Path, data_dir: Path = DATA_DIR) -> FastAPI:
                              "reasoning": _blob(ix, g.get("reasoning_blob")), "raw": _raw(ix, g.get("raw_blob")),
                              "smoke_error": _blob(ix, g["smoke_error_blob"]) if g.get("smoke_error_blob") else None})
         rows = _decision_rows(ix, ix.decisions.get(verifier_id, []))
-        return page("verifier.html", ix=ix, v=v, sections=sections, checker=_checker(ix, v.get("bundle_path")),
+        return page("verifier.html", ix=ix, v=v, sections=sections, checker=_checker(ix, v),
                     decisions=rows, replay_errors=ix.replay_errors.get(verifier_id, []), score=ix.scores.get(verifier_id))
 
     @app.get("/candidate/{candidate_id}", response_class=HTMLResponse)
