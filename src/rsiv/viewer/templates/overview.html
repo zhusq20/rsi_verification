@@ -39,7 +39,7 @@
 {% if a.missing_slots %}<details><summary>list</summary><pre>{{ a.missing_slots|join("\n") }}</pre></details>{% endif %}</p>
 <p>&Delta; = {{ a.delta|num(3) }}, 95% CI
 {% if a.ci95 %}[{{ a.ci95[0]|num(3) }}, {{ a.ci95[1]|num(3) }}]{% else %}-{% endif %};
-decision: {{ a.decision if a.decision else "none" }}{% if a.decision_note %} ({{ a.decision_note }}){% endif %}</p>
+{% if a.stage == "test" %}decision{% else %}decision rule (binding only for the test stage){% endif %}: {{ a.decision if a.decision else "none" }}{% if a.decision_note %} ({{ a.decision_note }}){% endif %}</p>
 <table><tr><th>model</th><th>paper TPR</th><th>TNR</th><th>FPR_h</th><th>BA_norm</th></tr>
 {% for t in a.paper %}<tr><td>{{ t.model }}</td><td>{{ t.tpr|num }}</td><td>{{ t.tnr|num }}</td><td>{{ t.fprh|num }}</td><td>{{ t.ba_norm|num }}</td></tr>
 {% else %}<tr><td colspan="5">no paper table</td></tr>{% endfor %}</table>

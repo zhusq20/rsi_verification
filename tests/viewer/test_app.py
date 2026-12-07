@@ -218,6 +218,17 @@ def test_reload_and_stale_analysis(mini_run):
     assert c.get("/").status_code == 200
 
 
+@pytest.mark.parametrize("stage,label", [("dev", "decision rule (binding only for the test stage): yes"),
+                                         ("test", "decision: yes")])
+def test_overview_labels_the_decision_outside_test(mini_run, stage, label):
+    res = mini_run.run_dir / "analysis" / stage / "results.json"
+    res.parent.mkdir(parents=True)
+    res.write_text(json.dumps({"complete": True, "missing_slots": [], "results": {"primary": {
+        "delta": 0.25, "ci95": [0.1, 0.4], "decision": "yes", "decision_note": None}}}))
+    t = _client(mini_run.run_dir, mini_run.data_dir).get("/").text
+    assert label in t and ("binding only" in t) is (stage != "test")
+
+
 def test_binds_localhost():
     a = serve_args([])
     assert a.host == "127.0.0.1" and a.port == 8765

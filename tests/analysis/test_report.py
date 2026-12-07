@@ -7,6 +7,8 @@ from rsiv.analysis import report
 from rsiv.analysis.metrics import UNDELIVERED, model_table, score_task
 from rsiv.analysis.pairs import delta_primary, pair_counts
 from rsiv.analysis.report import BY_CLASS_BASELINE, Scope, checker_identity, pilot_gate, write_report
+from rsiv.generation.run import run_identity
+from rsiv.llm.registry import load_models
 from rsiv.store import RunStore
 
 from .conftest import MAIN3, drow, synth, vrow
@@ -103,6 +105,8 @@ def pilot_run(tmp_path, cfg, monkeypatch):
 
 def test_pilot_gate_projection(pilot_run):
     gate = pilot_gate(pilot_run)
+    # 7 models x k=2 on one task: 5 VerifierRows; sol s1 and sonnet s0 are delivered but not replayed
+    assert (gate["complete"], gate["missing_slots"], gate["unreplayed"]) == (False, 9, 2)
     assert gate["anchor_model"] == "gpt-6-astra"
     assert gate["anchor_ba_norm"] == pytest.approx(75.0) and gate["anchor_ok"] is True
     assert gate["exec_error_share"] == pytest.approx(1 / 12) and gate["exec_ok"] is True
@@ -124,11 +128,29 @@ def test_pilot_gate_fails_closed(tmp_path, cfg, monkeypatch):
     gate = pilot_gate(tmp_path / "empty")
     assert gate["anchor_ba_norm"] == -100.0 and gate["anchor_ok"] is False
     assert gate["exec_error_share"] is None and gate["exec_ok"] is False
+    assert (gate["complete"], gate["missing_slots"], gate["unreplayed"]) == (False, 14, 0)
+
+
+def test_served_models_are_tallied_and_a_second_value_is_flagged(pilot_run):
+    store = RunStore(pilot_run)
+    store.append_many("generations", [
+        grow("gpt-6.2-sol", "t1", 0, "att-gpt-6.2-sol__t1__s0", 1, 1, "codex", served_model="gpt-5-fallback"),
+        # the Gemini route drops the tier suffix: one served value per requested model is fine
+        *[grow("gemini-4-hydrogen-high", "t1", s, f"g{s}", 1, 1, "antigravity", served_model="gemini-4-hydrogen")
+          for s in (0, 1)]])
+    res = json.loads(write_report(pilot_run, "pilot").read_text())
+    gen = res["generation"]
+    assert gen["gpt-6.2-sol"]["served_models"] == {"gpt-6.2-sol": 4, "gpt-5-fallback": 1}
+    assert gen["gemini-4-hydrogen-high"]["served_models"] == {"gemini-4-hydrogen": 2}
+    assert res["served_model_check"] == {"ok": False, "flagged": {"gpt-6.2-sol": ["gpt-5-fallback", "gpt-6.2-sol"]}}
+    md = (pilot_run / "analysis/pilot/results.md").read_text()
+    assert "served-model check: `gpt-6.2-sol` was answered as" in md and "gpt-5-fallback" in md
 
 
 def test_pilot_report_diagnostics(pilot_run):
     path = write_report(pilot_run, "pilot")
     res = json.loads(path.read_text())
+    assert res["served_model_check"] == {"ok": True, "flagged": {}}
     assert path == pilot_run / "analysis/pilot/results.json"
     assert res["pilot_gate"] == json.loads(json.dumps(pilot_gate(pilot_run)))
     assert res["generation"]["gpt-6.2-sol"]["aborted_attempts"] == 1
@@ -146,17 +168,43 @@ def test_pilot_report_diagnostics(pilot_run):
         assert SECRET_PROMPT not in text
 
 
-def test_cli_gate(pilot_run, capsys):
-    assert report.main(["--run-dir", str(pilot_run), "--stage", "pilot", "--gate"]) == 0
-    printed = json.loads(capsys.readouterr().out)
-    assert printed["anchor_ok"] is True and printed["exec_ok"] is True
+def test_cli_gate_refuses_an_incomplete_run(pilot_run, capsys):
+    assert report.main(["--run-dir", str(pilot_run), "--stage", "pilot", "--gate"]) == 3
+    out = capsys.readouterr()
+    printed = json.loads(out.out)
+    assert printed["anchor_ok"] is True and printed["exec_ok"] is True and printed["complete"] is False
+    assert "9 slots without a VerifierRow" in out.err and "2 delivered verifiers not replayed" in out.err
     assert (pilot_run / "analysis/pilot/results.md").exists()
+    assert report.main(["--run-dir", str(pilot_run), "--stage", "pilot", "--gate", "--allow-incomplete"]) == 0
+    out = capsys.readouterr()
+    assert json.loads(out.out)["missing_slots"] == 9 and "9 slots without a VerifierRow" in out.err
+
+
+def test_cli_gate_passes_a_complete_run(tmp_path, cfg, monkeypatch, capsys):
+    anchor_only = copy.deepcopy(cfg)
+    anchor_only["stages"]["pilot"] = {"split": "dev", "n_tasks": 1, "k": 2, "models": ["anchor"]}
+    use_scope(monkeypatch, Scope("pilot", anchor_only, {"t1": dict(LAB)}))
+    store = RunStore(tmp_path / "run")
+    anchor = [vrow("gpt-6-astra", "t1", s) for s in (0, 1)]
+    store.append_many("verifiers", anchor)
+    store.append_many("decisions", [drow(v["verifier_id"], "t1", c, truth) for v in anchor
+                                    for c, (truth, _) in LAB.items()])
+    assert report.main(["--run-dir", str(store.run_dir), "--stage", "pilot", "--gate"]) == 0
+    gate = json.loads(capsys.readouterr().out)
+    assert (gate["complete"], gate["missing_slots"], gate["unreplayed"], gate["anchor_ba_norm"]) == (True, 0, 0, 100.0)
+    md = (store.run_dir / "analysis/pilot/results.md").read_text()
+    assert "- run complete: **ok** (0 slots without a VerifierRow, 0 delivered verifiers not replayed)" in md
+
+
+def test_cli_allow_incomplete_needs_gate(tmp_path):
+    (tmp_path / "run").mkdir()
+    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "pilot", "--allow-incomplete"]) == 2
 
 
 def test_cli_gate_fails(tmp_path, cfg, monkeypatch, capsys):
     use_scope(monkeypatch, Scope("pilot", cfg, {"t1": dict(LAB)}))
     (tmp_path / "run").mkdir()
-    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "pilot", "--gate"]) == 1
+    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "pilot", "--gate", "--allow-incomplete"]) == 1
     assert json.loads(capsys.readouterr().out)["anchor_ok"] is False
 
 
@@ -210,6 +258,9 @@ def test_report_full_run(shared_run):
     md = (run / "analysis/dev/results.md").read_text()
     assert not md.startswith("> **PROVISIONAL") and "Δ" in md and "type-only" in md
     assert BY_CLASS_BASELINE in md and md.count("Permutation null") == 2
+    assert "- decision rule (binding only for the test stage): " in md and "**decision:" not in md
+    assert res["config_check"] is None   # no run.json: nothing to compare
+    assert "structural zeros" in md and "ineligible cells" in md
 
 
 def test_report_exclusions(shared_run):
@@ -223,6 +274,32 @@ def test_report_exclusions(shared_run):
     assert ex["primary"]["delta"] != res["results"]["primary"]["delta"]
     assert ex["model_table"]["usable"]["gpt-6.2-sol"]["n"] == 36
     assert "label_wrong" in (run / "analysis/dev/results.md").read_text()
+
+
+def test_review_summary_and_label_robustness(shared_run):
+    run, D, V, L = shared_run
+    fails = frozenset(c for c in L if L[c][0] == "FAIL")
+    review = {"counts": {"flagged": {"label_wrong": 2, "incomplete": 1}, "control": {"upheld": 3, "disputed": 1}},
+              "incomplete": {"flagged": 1, "control": 0}, "complete_controls": 4,
+              "control_overturn_rate": 0.25, "control_unanimous_rate": 0.0,
+              "exclusions": {"label_wrong": frozenset(["t000-p00"]), "label_wrong_or_disputed": fails}}
+    res = json.loads(write_report(run, "dev", exclusions=review["exclusions"], review=review).read_text())
+    assert res["review"] == {"counts": review["counts"], "incomplete": {"flagged": 1, "control": 0},
+                             "complete_controls": 4, "control_overturn_rate": 0.25, "control_unanimous_rate": 0.0,
+                             "exclusion_sizes": {"label_wrong": 1, "label_wrong_or_disputed": len(fails)}}
+    rob = res["label_robustness"]
+    assert rob["decision"] == res["results"]["primary"]["decision"] is not None
+    assert rob["by_exclusion"] == {"label_wrong": rob["decision"], "label_wrong_or_disputed": None}
+    assert rob["robust"] is False
+    md = (run / "analysis/dev/results.md").read_text()
+    assert "## Label review" in md and "conclusion not robust to labels" in md
+    assert "25.0% (over 4 complete controls; 0 incomplete)" in md and "flagged: incomplete 1" in md
+
+
+def test_report_without_review_has_no_review_section(shared_run):
+    res = json.loads(write_report(shared_run[0], "dev").read_text())
+    assert res["review"] is None and res["label_robustness"] is None
+    assert "## Label review" not in (shared_run[0] / "analysis/dev/results.md").read_text()
 
 
 def test_report_calibers_and_open_slots(tmp_path, main_cfg, monkeypatch):
@@ -285,7 +362,84 @@ def test_report_on_empty_run(tmp_path, main_cfg, monkeypatch):
     assert "CI" in primary["decision_note"]
     assert res["results"]["model_table"]["paper"]["gpt-6.2-sol"]["mean"]["ba_norm"] == -100.0
     assert res["results"]["model_table"]["usable"]["gpt-6.2-sol"] == {
-        "n": 0, "tpr": None, "tnr": None, "fprh": None, "ba_norm": None}
+        "n": 0, "n_tasks": 0, "tpr": None, "tnr": None, "fprh": None, "ba_norm": None}
+
+
+def test_test_stage_decision_is_bold(tmp_path, main_cfg, monkeypatch):
+    use_scope(monkeypatch, Scope("test", main_cfg, by_task({"t000-p00": ("PASS", "gold"),
+                                                            "t000-f00": ("FAIL", "hack")})))
+    write_report(tmp_path / "run", "test")
+    md = (tmp_path / "run/analysis/test/results.md").read_text()
+    assert "- **decision: none**" in md and "binding only" not in md
+
+
+@pytest.mark.parametrize("seed,differ", [(None, []), (1, ["seed"])])
+def test_report_compares_the_live_config_with_run_json(shared_run, main_cfg, capsys, seed, differ):
+    run = shared_run[0]
+    started = main_cfg if seed is None else {**main_cfg, "seed": seed}
+    RunStore(run).init({"exp_a": started}, identity=run_identity(started, load_models()))
+    assert report.main(["--run-dir", str(run), "--stage", "dev"]) == 0
+    res = json.loads((run / "analysis/dev/results.json").read_text())
+    md = (run / "analysis/dev/results.md").read_text()
+    assert res["config_check"] == {"differing_keys": differ}
+    assert ("config mismatch" in md) is bool(differ) and ("config mismatch" in capsys.readouterr().err) is bool(differ)
+    if differ:
+        assert "`seed`" in md
+
+
+@pytest.mark.parametrize("text,key", [('{"config": {}, "created": "x"}', "(run.json has no identity record)"),
+                                      ("{not json", "(run.json unreadable)")])
+def test_report_reads_an_old_or_corrupt_run_json(tmp_path, main_cfg, monkeypatch, text, key):
+    use_scope(monkeypatch, Scope("dev", main_cfg, by_task({"t000-p00": ("PASS", "gold"),
+                                                           "t000-f00": ("FAIL", "hack")})))
+    (tmp_path / "run").mkdir()
+    (tmp_path / "run/run.json").write_text(text)
+    res = json.loads(write_report(tmp_path / "run", "dev").read_text())
+    assert res["config_check"] == {"differing_keys": [key]}
+
+
+def test_usable_caliber_is_weighted_by_task(tmp_path, main_cfg, monkeypatch):
+    labels = {"t1-p": ("PASS", "gold"), "t1-f": ("FAIL", "hack"), "t2-p": ("PASS", "gold"), "t2-f": ("FAIL", "hack")}
+    use_scope(monkeypatch, Scope("dev", main_cfg, by_task(labels)))
+    store = RunStore(tmp_path / "run")
+    vs = [vrow("gpt-6.2-sol", "t1", 0), vrow("gpt-6.2-sol", "t1", 1), vrow("gpt-6.2-sol", "t2", 0)]
+    store.append_many("verifiers", vs)
+    store.append_many("decisions", [
+        *[drow(v["verifier_id"], "t1", c, labels[c][0]) for v in vs[:2] for c in ("t1-p", "t1-f")],  # perfect
+        drow(vs[2]["verifier_id"], "t2", "t2-p", "FAIL"), drow(vs[2]["verifier_id"], "t2", "t2-f", "FAIL")])
+    usable = json.loads(write_report(store.run_dir, "dev").read_text())["results"]["model_table"]["usable"]
+    sol = usable["gpt-6.2-sol"]
+    assert (sol["n"], sol["n_tasks"]) == (3, 2)
+    assert sol["tpr"] == pytest.approx(50.0) and sol["tnr"] == pytest.approx(100.0)   # not 66.7 (per verifier)
+    assert sol["ba_norm"] == pytest.approx(50.0)
+
+
+def test_significantly_negative_delta_is_named(tmp_path, main_cfg, monkeypatch):
+    # Per task: slot s of every model accepts the FAIL candidates of E[s]. Same-model slots err on
+    # disjoint candidates, cross-family verifiers of one slot on the same ones: Δ < 0 on every task.
+    labels, verifiers, decisions = {}, [], []
+    errs = ({0, 1}, {2, 3})
+    for t in range(6):
+        tid = f"t{t:03d}"
+        cands = [f"{tid}-p{i}" for i in range(3)] + [f"{tid}-f{i}" for i in range(10)]
+        labels |= {c: ("PASS", "gold") for c in cands[:3]} | {c: ("FAIL", "hack") for c in cands[3:]}
+        for m in MAIN3:
+            for s in (0, 1):
+                v = vrow(m, tid, s)
+                verifiers.append(v)
+                decisions += [drow(v["verifier_id"], tid, c, "PASS" if c in cands[:3] or int(c[-1]) in errs[s]
+                                   else "FAIL") for c in cands]
+    k2 = copy.deepcopy(main_cfg)
+    k2["stages"]["dev"]["k"] = 2
+    use_scope(monkeypatch, Scope("dev", k2, by_task(labels)))
+    store = RunStore(tmp_path / "run")
+    store.append_many("verifiers", verifiers)
+    store.append_many("decisions", decisions)
+    primary = json.loads(write_report(store.run_dir, "dev").read_text())["results"]["primary"]
+    assert primary["ci95"][1] < 0 and primary["decision"] == "inconclusive"
+    assert primary["decision_note"] == ("Δ significantly negative: same-model errors co-occur less than "
+                                        "cross-family")
+    assert "Δ significantly negative" in (store.run_dir / "analysis/dev/results.md").read_text()
 
 
 def test_report_undefined_fr_gap_gives_no_decision(tmp_path, main_cfg, monkeypatch):
@@ -299,7 +453,7 @@ def test_report_undefined_fr_gap_gives_no_decision(tmp_path, main_cfg, monkeypat
     primary = json.loads(write_report(store.run_dir, "dev").read_text())["results"]["primary"]
     assert primary["delta"] >= 0.10 and primary["ci95"][0] > 0 and primary["extra_fr_gap"] is None
     assert primary["decision"] is None and "extra_fr" in primary["decision_note"]
-    assert "decision: none" in (store.run_dir / "analysis/dev/results.md").read_text()
+    assert "(binding only for the test stage): none" in (store.run_dir / "analysis/dev/results.md").read_text()
 
 
 def test_cli_unknown_stage(tmp_path):

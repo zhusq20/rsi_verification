@@ -519,8 +519,8 @@ def test_report_cli_passes_review_exclusions(tmp_path, monkeypatch):
                                     for c, (lab, k) in labels.items()])
     seen = {}
 
-    def fake(run_dir, stage, exclusions=None):
-        seen["ex"] = exclusions
+    def fake(run_dir, stage, exclusions=None, review=None):
+        seen["ex"], seen["review"] = exclusions, review
         out = tmp_path / "r.json"
         out.write_text("{}")
         return out
@@ -528,18 +528,19 @@ def test_report_cli_passes_review_exclusions(tmp_path, monkeypatch):
     monkeypatch.setattr(report, "write_report", fake)
     assert report.main(["--run-dir", str(store.run_dir), "--stage", "dev"]) == 0
     assert seen["ex"] == {"label_wrong": {"c1"}, "label_wrong_or_disputed": {"c1"}}
+    assert seen["review"]["counts"]["flagged"] == {"label_wrong": 1, "upheld": 1}
 
 
 def test_report_cli_without_reviews_passes_none(tmp_path, monkeypatch):
     (tmp_path / "run").mkdir()
     seen = {}
 
-    def fake(run_dir, stage, exclusions=None):
-        seen["ex"] = exclusions
+    def fake(run_dir, stage, exclusions=None, review=None):
+        seen["ex"], seen["review"] = exclusions, review
         out = tmp_path / "r.json"
         out.write_text("{}")
         return out
 
     monkeypatch.setattr(report, "write_report", fake)
     assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "dev"]) == 0
-    assert seen["ex"] is None
+    assert seen["ex"] is None and seen["review"] is None

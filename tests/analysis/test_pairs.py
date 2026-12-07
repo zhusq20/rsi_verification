@@ -237,6 +237,20 @@ def test_curveball_keeps_margins_and_ineligible_cells():
 def test_permutation_null_empty_pool_is_nan():
     null = permutation_null([], {}, [], pool=set(MAIN3), n=10)
     assert math.isnan(null["observed"]["delta"]) and math.isnan(null["null_mean"]["delta"])
+    assert null["ineligible_cells"] == 0
+
+
+def test_permutation_null_counts_ineligible_cells_and_states_the_caveat():
+    # A on t: every candidate decided; B: one ABSTAIN (p2) and one execution error (n1); C on another task alone.
+    c = vrow("gemini-4-hydrogen-high", "u", 0)
+    decisions = (rows(A, A_VERDICTS)
+                 + rows(B, {**B_VERDICTS, "p2": "ABSTAIN"})[:-3]
+                 + [drow(B["verifier_id"], "t", "n1", None, "error")]
+                 + rows(B, B_VERDICTS)[-2:]
+                 + [drow(c["verifier_id"], "u", "n1", "PASS")])
+    null = permutation_null(decisions, LAB, [A, B, c], pool=POOL | {c["model"]}, n=20)
+    assert null["ineligible_cells"] == 2          # the lone verifier's task forms no chain
+    assert "ineligible" in null["caveat"] and "conservative" in null["caveat"]
 
 
 def test_permutation_null_test_size_runtime():

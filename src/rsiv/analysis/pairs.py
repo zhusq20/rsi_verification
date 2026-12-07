@@ -166,6 +166,9 @@ def error_association(decisions: list[dict], labels: dict[str, tuple[str, str]],
 
 BURN_IN_PER_ROW = 50   # curveball trades per chain before the first sample, per row of the largest matrix
 THIN_PER_ROW = 5       # ... and between samples
+CURVEBALL_CAVEAT = ("ineligible cells (a verdict other than PASS/FAIL) are held fixed as structural zeros; with "
+                    "them, curveball trades may not connect every error matrix with the same margins, so the "
+                    "null explores a subset of them: read it as conservative")
 
 
 def _curveball(err: np.ndarray, eligible: np.ndarray, n_rows: np.ndarray, n: int, rng: np.random.Generator,
@@ -257,7 +260,8 @@ def permutation_null(decisions: list[dict], labels: dict[str, tuple[str, str]], 
     verdict other than PASS/FAIL); excluded candidates are left out. The relation means of excess and
     Δ are recomputed per sample; they depend on the FAIL stratum only. Returns the method and trades
     per row, n, seed, the observed values and the null mean and 2.5/97.5 percentiles (null_lo,
-    null_hi) of R0, R1, R2 and delta (nan if undefined).
+    null_hi) of R0, R1, R2 and delta (nan if undefined), the number of ineligible cells in the
+    chains, and CURVEBALL_CAVEAT.
     """
     rng = np.random.default_rng(seed)
     verdicts, by_task = _usable_by_task(decisions, verifiers, pool)
@@ -292,7 +296,8 @@ def permutation_null(decisions: list[dict], labels: dict[str, tuple[str, str]], 
         series[r] = _nanmean_tasks(np.divide(s, f, out=np.full(s.shape, np.nan), where=f > 0))
     series["delta"] = series["R2"] - series["R0"]
     out = {"method": "curveball", "burn_in_trades_per_row": BURN_IN_PER_ROW, "thin_trades_per_row": THIN_PER_ROW,
-           "n": n, "seed": seed, "observed": {}, "null_mean": {}, "null_lo": {}, "null_hi": {}}
+           "n": n, "seed": seed, "ineligible_cells": int(sum((~elig).sum() for _, elig in chains)),
+           "caveat": CURVEBALL_CAVEAT, "observed": {}, "null_mean": {}, "null_lo": {}, "null_hi": {}}
     for name, xs in series.items():
         out["observed"][name] = float(xs[0])
         out["null_mean"][name], out["null_lo"][name], out["null_hi"][name] = _summary(xs[1:])
