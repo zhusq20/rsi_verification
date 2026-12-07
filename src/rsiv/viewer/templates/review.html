@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Label review</h1>
+{% if not ix.review_items and not ix.reviews %}<p>no label review yet</p>{% else %}
+{% if ix.review_error %}<p class="stale">{{ ix.review_error }}</p>{% endif %}
+{% if summary %}
+<p>control overturn rate: {{ summary.control_overturn_rate|pct }}; control unanimous rate: {{ summary.control_unanimous_rate|pct }}</p>
+<p>outcome counts: {{ summary.counts|pretty }}</p>
+<h2>Exclusion sets</h2>
+<table><tr><th>set</th><th>candidates</th></tr>
+{% for name, s in summary.exclusions.items() %}<tr><td>{{ name }}</td><td>{{ s|length }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% for kind, items in kinds.items() %}
+<h2>{{ kind }} ({{ items|length }})</h2>
+<table><tr><th>candidate</th><th>task</th><th>class</th><th>usable verifiers</th><th>disagree</th><th>sampled</th><th>outcome</th></tr>
+{% for i in items %}<tr><td><a href="/candidate/{{ i.candidate_id|urlencode }}">{{ i.candidate_id }}</a></td><td>{{ i.task_id }}</td><td>{{ i.klass }}</td>
+<td>{{ i.n_usable }}</td><td>{{ i.n_disagree }}</td><td>{{ i.sampled }}</td><td>{{ ix.outcomes.get(i.candidate_id, "-") }}</td></tr>{% endfor %}</table>
+{% endfor %}
+{% endif %}
+{% endblock %}

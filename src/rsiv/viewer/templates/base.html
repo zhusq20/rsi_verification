@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{% block title %}run viewer{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><a href="/">Overview</a><a href="/review">Label review</a>
+<span class="muted">{{ ix.run_dir }}</span>
+<form method="post" action="/reload"><button type="submit">Reload</button></form></nav>
+{% block body %}{% endblock %}
+</body></html>

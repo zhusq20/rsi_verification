@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Verifier {{ v.verifier_id }}</h1>
+<p>model {{ v.model }} ({{ v.family }}); task <a href="/task/{{ v.task_id|urlencode }}">{{ v.task_id }}</a>; slot {{ v.slot }};
+delivered: {{ v.delivered }}; failure_reason: {{ v.failure_reason or "none" }}; draws used: {{ v.draws_used }}; repaired: {{ v.repaired }}</p>
+{% if score %}<p>TPR {{ (100 * score.tpr)|num }}, TNR {{ (100 * score.tnr)|num }}, FPR_h {{ (100 * score.fprh)|num }}</p>{% endif %}
+<h2>Generations</h2>
+{% for g in sections %}
+<section class="gen{% if g.aborted %} aborted{% endif %}" data-turn="{{ g.turn }}">
+<h3>attempt {{ g.attempt_id }}, draw {{ g.draw }}, turn {{ g.turn }}{% if g.aborted %} <span class="tag">aborted attempt</span>{% endif %}
+<span class="tag">{{ g.outcome }}</span></h3>
+<p>requested {{ g.request_model_id }} / served {{ g.served_model }}; proxy {{ g.proxy }}; finish {{ g.finish_reason }};
+tokens in {{ g.tokens_in }} out {{ g.tokens_out }} reasoning {{ g.reasoning_tokens }} cached {{ g.cached_tokens }}; wall {{ g.wall_ms }} ms; http {{ g.http_status }} ({{ g.http_attempts }} attempts)</p>
+{% if g.smoke_error %}<p>smoke error:</p><pre>{{ g.smoke_error }}</pre>{% endif %}
+<details><summary>prompt</summary><pre>{{ g.prompt }}</pre></details>
+<details><summary>response</summary><pre>{{ g.response }}</pre></details>
+<details><summary>reasoning</summary><pre>{{ g.reasoning }}</pre></details>
+</section>
+{% else %}<p class="muted">no generations recorded</p>{% endfor %}
+<h2>Final checker.py</h2>
+{% if checker is none %}<p class="muted">no final bundle</p>{% elif checker in ("(not shown)", "(blob missing)") %}<p class="muted">{{ checker }}</p>{% else %}<pre>{{ checker }}</pre>{% endif %}
+<h2>Decisions</h2>
+{% if decisions %}{% with first_col = "candidate" %}{% include "decisions_table.html" %}{% endwith %}
+{% elif not replay_errors %}<p>not replayed yet</p>{% endif %}
+{% if replay_errors %}<h3>Replay errors</h3>
+<table><tr><th>attempt</th><th>sentinel_ok</th><th>error</th></tr>
+{% for e in replay_errors %}<tr><td>{{ e.attempt }}</td><td>{{ e.sentinel_ok }}</td><td><pre>{{ e.error }}</pre></td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}

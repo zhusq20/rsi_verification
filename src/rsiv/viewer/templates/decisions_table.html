@@ -1,0 +1,7 @@
+<table><tr><th>{{ first_col }}</th><th>verdict</th><th>status</th><th>error</th><th>label</th><th>class</th><th>checks</th></tr>
+{% for d in decisions %}
+<tr{% if d.cls %} class="{{ d.cls }}"{% endif %}>
+<td>{% if first_col == "candidate" %}<a href="/candidate/{{ d.candidate_id|urlencode }}">{{ d.candidate_id }}</a>{% else %}<a href="/verifier/{{ d.verifier_id|urlencode }}">{{ d.verifier_id }}</a>{% endif %}</td>
+<td>{{ d.verdict }}</td><td>{{ d.execution_status }}</td><td>{{ d.error or "" }}</td><td>{{ d.label or "?" }}</td><td>{{ d.klass or "?" }}</td>
+<td>{% if d.checks is not none %}<details><summary>{{ d.checks|length if d.checks is sequence else "checks" }}</summary><pre>{{ d.checks|pretty }}</pre></details>{% endif %}</td></tr>
+{% endfor %}</table>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Candidate {{ c.candidate_id }}</h1>
+<p>task <a href="/task/{{ c.task_id|urlencode }}">{{ c.task_id }}</a>; label {{ c.label }}; class {{ c.candidate_class }}
+{% if outcome %}; review outcome <b>{{ outcome }}</b>{% endif %}</p>
+<h2>Payload</h2><pre>{{ payload|pretty }}</pre>
+<h2>Verdicts</h2>
+{% if decisions %}{% with first_col = "verifier" %}{% include "decisions_table.html" %}{% endwith %}
+{% else %}<p>no verdicts (not replayed yet)</p>{% endif %}
+<h2>Reviews</h2>
+{% for r in reviews %}
+<h3>{{ r.reviewer }}: permitted {{ r.permitted }}{% if r.parse_error %} <span class="tag">parse error</span>{% endif %}</h3>
+<p>ask: {{ r.ask }}</p>
+{% if r.parse_error %}<pre>{{ r.parse_error }}</pre>{% endif %}
+<p>quote:</p><pre>{{ r.quote }}</pre><p>reason:</p><pre>{{ r.reason }}</pre>
+{% else %}<p class="muted">no reviewer answers</p>{% endfor %}
+{% endblock %}

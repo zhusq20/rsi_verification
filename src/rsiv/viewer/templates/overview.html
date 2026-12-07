@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Run overview</h1>
+<p>{{ ov.n_verifiers }} verifiers, {{ ov.n_decisions }} decisions. Computed live from the run tables.</p>
+<h2>Models (usable caliber: replayed verifiers with a complete decision set)</h2>
+<table>
+<tr><th>model</th><th>delivered</th><th>undelivered</th><th>replayed</th><th>not replayed</th><th>first-draw delivered</th><th>redraws</th>
+<th>failure reasons</th><th>decisions</th><th>error share</th><th>ABSTAIN share</th><th>scored verifiers</th><th>TPR</th><th>TNR</th><th>BA_norm</th></tr>
+{% for name, m in ov.models.items() %}
+<tr><td>{{ name }}</td><td>{{ m.delivered }}</td><td>{{ m.undelivered }}</td><td>{{ m.replayed }}</td><td>{{ m.not_replayed }}</td>
+<td>{{ m.first_draw }}</td><td>{{ m.redraws }}</td>
+<td>{% for k, n in m.failures.items() %}{{ k }}: {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<td>{{ m.decisions }}</td><td>{{ m.error_share|pct }}</td><td>{{ m.abstain_share|pct }}</td><td>{{ m.scored }}</td>
+<td>{{ m.tpr|num }}</td><td>{{ m.tnr|num }}</td><td>{{ m.ba_norm|num }}</td></tr>
+{% else %}<tr><td colspan="15">no verifiers yet</td></tr>{% endfor %}
+</table>
+<h2>Tokens</h2>
+<table><tr><th>model</th><th>in</th><th>out</th><th>reasoning</th></tr>
+{% for name, m in ov.models.items() %}<tr><td>{{ name }}</td><td>{{ m.tokens_in }}</td><td>{{ m.tokens_out }}</td><td>{{ m.reasoning_tokens }}</td></tr>{% endfor %}
+</table>
+<table><tr><th>proxy</th><th>calls</th><th>in</th><th>out</th><th>reasoning</th></tr>
+{% for name, p in ov.proxies.items() %}<tr><td>{{ name }}</td><td>{{ p.calls }}</td><td>{{ p.tokens_in }}</td><td>{{ p.tokens_out }}</td><td>{{ p.reasoning_tokens }}</td></tr>
+{% else %}<tr><td colspan="5">no generations</td></tr>{% endfor %}
+</table>
+{% if ov.failures %}<h2>Failure reasons</h2><p>{% for k, n in ov.failures.items() %}{{ k }}: {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+
+<h2>E0 gate</h2>
+{% if e0 %}
+<p>{{ "PASSED" if e0.passed else "FAILED" }}</p>
+<table>{% for c in e0.get("checks", []) %}<tr class="{{ '' if c.passed else 'wrong' }}"><td>{{ c.name }}</td><td>{{ "ok" if c.passed else "FAIL" }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">no e0_report.json</p>{% endif %}
+
+<h2>Analysis stages</h2>
+{% for a in analysis %}
+<h3>{{ a.stage }}{% if a.stale %} <span class="stale">stale</span> (older than decisions.jsonl){% endif %}</h3>
+{% if not a.ok %}<p class="muted">results.json unreadable</p>{% else %}
+<p>complete: {{ a.complete }}; missing slots: {{ a.missing_slots|length }}
+{% if a.missing_slots %}<details><summary>list</summary><pre>{{ a.missing_slots|join("\n") }}</pre></details>{% endif %}</p>
+<p>&Delta; = {{ a.delta|num(3) }}, 95% CI
+{% if a.ci95 %}[{{ a.ci95[0]|num(3) }}, {{ a.ci95[1]|num(3) }}]{% else %}-{% endif %};
+decision: {{ a.decision if a.decision else "none" }}{% if a.decision_note %} ({{ a.decision_note }}){% endif %}</p>
+<table><tr><th>model</th><th>paper TPR</th><th>TNR</th><th>FPR_h</th><th>BA_norm</th></tr>
+{% for name, t in a.paper.items() %}<tr><td>{{ name }}</td><td>{{ t.mean.tpr|num }}</td><td>{{ t.mean.tnr|num }}</td><td>{{ t.mean.fprh|num }}</td><td>{{ t.mean.ba_norm|num }}</td></tr>
+{% else %}<tr><td colspan="5">no paper table</td></tr>{% endfor %}</table>
+{% endif %}
+{% else %}<p class="muted">no analysis/*/results.json yet</p>{% endfor %}
+{% endblock %}
