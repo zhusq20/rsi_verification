@@ -6,7 +6,7 @@ import pytest
 from rsiv.analysis import report
 from rsiv.analysis.metrics import UNDELIVERED, model_table, score_task
 from rsiv.analysis.pairs import delta_primary, pair_counts
-from rsiv.analysis.report import Scope, checker_identity, pilot_gate, write_report
+from rsiv.analysis.report import BY_CLASS_BASELINE, Scope, checker_identity, pilot_gate, write_report
 from rsiv.store import RunStore
 
 from .conftest import MAIN3, drow, synth, vrow
@@ -198,14 +198,18 @@ def test_report_full_run(shared_run):
     assert res["results"]["pool_main_second"]["relations"]["R1"]["n_tasks"] == 0
     assert set(res["results"]["by_class"]) == {"gold", "cosmetic", "overstrict_trap", "hack", "near_miss",
                                                "partial", "regression"}
-    null = res["results"]["permutation_null"]
+    assert res["results"]["by_class_baseline"] == BY_CLASS_BASELINE
+    null = primary["permutation_null"]
     assert null["n"] == 1000 and null["observed"]["delta"] == pytest.approx(primary["delta"])
+    assert null["observed"]["R0"] < null["null_lo"]["R0"]
+    assert res["results"]["pool_main_second"]["permutation_null"]["n"] == 1000
     tables = res["results"]["model_table"]
     for m in MAIN3:
         assert tables["usable"][m]["n"] == 36
         assert tables["paper"][m]["mean"]["ba_norm"] == pytest.approx(tables["usable"][m]["ba_norm"])
     md = (run / "analysis/dev/results.md").read_text()
     assert not md.startswith("> **PROVISIONAL") and "Δ" in md and "type-only" in md
+    assert BY_CLASS_BASELINE in md and md.count("Permutation null") == 2
 
 
 def test_report_exclusions(shared_run):
@@ -241,11 +245,12 @@ def test_report_calibers_and_open_slots(tmp_path, main_cfg, monkeypatch):
 
     assert res["complete"] is False
     assert res["missing_slots"] == [missing] and res["unreplayed"] == [unreplayed]
-    assert res["delivered_without_decisions"]["claude-sonnet-5-5"] == [
-        {"verifier_id": replay_failed, "replay_errors": 1}]
+    assert res["delivered_without_decisions"] == {
+        "gpt-6.2-sol": [{"verifier_id": torn, "reason": "torn", "replay_errors": 0, "rows": 29, "candidates": 30}],
+        "claude-sonnet-5-5": [{"verifier_id": replay_failed, "reason": "replay_error", "replay_errors": 1}],
+        "gemini-4-hydrogen-high": [{"verifier_id": unreplayed, "reason": "unreplayed", "replay_errors": 0}]}
     assert res["replay_errors"]["claude-sonnet-5-5"] == [
         {"verifier_id": replay_failed, "task_id": "t001", "attempt": 1, "sentinel_ok": True}]
-    assert res["decision_set_mismatch"] == [{"verifier_id": torn, "rows": 29, "candidates": 30}]
     usable = res["results"]["model_table"]["usable"]
     assert {m: usable[m]["n"] for m in MAIN3} == {"gpt-6.2-sol": 35, "claude-sonnet-5-5": 35,
                                                   "gemini-4-hydrogen-high": 34}
@@ -267,6 +272,7 @@ def test_report_calibers_and_open_slots(tmp_path, main_cfg, monkeypatch):
         assert paper[m]["mean"] == pytest.approx(expected[m]["mean"])
     md = (store.run_dir / "analysis/dev/results.md").read_text()
     assert md.startswith("> **PROVISIONAL") and missing in md and replay_failed in md
+    assert md.count(torn) == 1 and md.count(unreplayed) == 1
 
 
 def test_report_on_empty_run(tmp_path, main_cfg, monkeypatch):
@@ -276,6 +282,36 @@ def test_report_on_empty_run(tmp_path, main_cfg, monkeypatch):
     assert res["complete"] is False and len(res["missing_slots"]) == 9
     primary = res["results"]["primary"]
     assert primary["delta"] is None and primary["decision"] is None
+    assert "CI" in primary["decision_note"]
     assert res["results"]["model_table"]["paper"]["gpt-6.2-sol"]["mean"]["ba_norm"] == -100.0
     assert res["results"]["model_table"]["usable"]["gpt-6.2-sol"] == {
         "n": 0, "tpr": None, "tnr": None, "fprh": None, "ba_norm": None}
+
+
+def test_report_undefined_fr_gap_gives_no_decision(tmp_path, main_cfg, monkeypatch):
+    # every verifier rejects every PASS candidate: extra_fr is undefined, so the FR-cost condition cannot be checked
+    D, V, L = synth(n_tasks=12, models=MAIN3, k=3, err=0.2, shared=0.9, seed=8)
+    D = [{**d, "verdict": "FAIL"} if L[d["candidate_id"]][0] == "PASS" else d for d in D]
+    use_scope(monkeypatch, Scope("dev", main_cfg, by_task(L)))
+    store = RunStore(tmp_path / "run")
+    store.append_many("verifiers", V)
+    store.append_many("decisions", D)
+    primary = json.loads(write_report(store.run_dir, "dev").read_text())["results"]["primary"]
+    assert primary["delta"] >= 0.10 and primary["ci95"][0] > 0 and primary["extra_fr_gap"] is None
+    assert primary["decision"] is None and "extra_fr" in primary["decision_note"]
+    assert "decision: none" in (store.run_dir / "analysis/dev/results.md").read_text()
+
+
+def test_cli_unknown_stage(tmp_path):
+    (tmp_path / "run").mkdir()
+    assert report.main(["--run-dir", str(tmp_path / "run"), "--stage", "nope"]) == 2
+
+
+def test_cli_does_not_hide_other_key_errors(tmp_path, monkeypatch):
+    def drifted(run_dir, stage):
+        raise KeyError("draws_used")
+
+    monkeypatch.setattr(report, "write_report", drifted)
+    (tmp_path / "run").mkdir()
+    with pytest.raises(KeyError, match="draws_used"):
+        report.main(["--run-dir", str(tmp_path / "run"), "--stage", "dev"])

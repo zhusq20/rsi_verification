@@ -45,6 +45,12 @@ MD_LIST_MAX = 40            # ids listed per list in results.md; results.json ha
 BFCL_NOTE = ("BFCL `near_miss` includes 34 type-only variants of gold (`4.0` vs `4`, `True` vs `1`). Their FAIL "
              "labels are correct, and a verifier comparing with loose `==` accepts them; the per-class catch and "
              "excess show this. It is not label noise.")
+BY_CLASS_BASELINE = ("per-class excess uses the within-class TNR of j on the task as baseline "
+                     "(primary endpoint uses the task-level TNR)")
+
+
+class UnknownStage(ValueError):
+    """The stage is not configured in configs/exp_a.yaml."""
 
 
 # ------------------------------------------------------------------------------------------------- scope
@@ -72,10 +78,10 @@ class Scope:
 
 
 def load_scope(stage: str) -> Scope:
-    """The stage's tasks (stage_tasks) and their candidates from the verified dataset; KeyError for an unknown stage."""
+    """The stage's tasks (stage_tasks) and their candidates from the verified dataset; UnknownStage if unconfigured."""
     cfg = yaml.safe_load(CFG_PATH.read_text())
     if stage not in cfg["stages"]:
-        raise KeyError(f"unknown stage {stage!r}; configured stages: {sorted(cfg['stages'])}")
+        raise UnknownStage(f"unknown stage {stage!r}; configured stages: {sorted(cfg['stages'])}")
     hf = paths.DATA_DIR / "hf"
     verify_dataset(hf)
     cands: dict[str, dict[str, tuple[str, str]]] = defaultdict(dict)
@@ -92,7 +98,7 @@ class _Run:
     """A run dir's rows restricted to a scope."""
     verifiers: dict[tuple[str, str, int], dict]          # (model, task_id, slot) -> VerifierRow
     decisions: dict[str, list[dict]] = field(default_factory=dict)  # usable verifier_id -> its DecisionRows
-    mismatched: list[dict] = field(default_factory=list)  # delivered verifiers whose rows aren't one per candidate
+    torn: dict[str, int] = field(default_factory=dict)    # delivered, rows not one per candidate: vid -> rows
     replay_errors: list[dict] = field(default_factory=list)
     generations: list[dict] = field(default_factory=list)
     aborted: list[dict] = field(default_factory=list)    # GenerationRows whose attempt has no VerifierRow
@@ -121,8 +127,7 @@ def _collect(store: RunStore, scope: Scope) -> _Run:
         if sorted(d["candidate_id"] for d in ds) == sorted(scope.task_cands[v["task_id"]]):
             run.decisions[vid] = ds
         else:
-            run.mismatched.append({"verifier_id": vid, "rows": len(ds),
-                                   "candidates": len(scope.task_cands[v["task_id"]])})
+            run.torn[vid] = len(ds)
     run.replay_errors = [e for e in store.rows("replay_errors") if e["verifier_id"] in in_scope]
     errored = {e["verifier_id"] for e in run.replay_errors}
     run.unreplayed = [vid for vid, v in in_scope.items() if v["delivered"] and vid not in rows and vid not in errored]
@@ -216,10 +221,13 @@ def _degenerate(scope: Scope, run: _Run, exclude: frozenset[str]) -> tuple[dict,
 # ------------------------------------------------------------------------------------------------- pairs
 
 def _pool_analysis(counts, decisions, labels, verifiers, pool: list[str], exclude: frozenset[str]) -> dict:
-    """Relation means of `counts` (the pool's pair_counts), error association and the pair-dropped share."""
+    """Relation means of `counts` (the pool's pair_counts), error association, the pair-dropped share
+    and the permutation null."""
     return {"pool": pool, "relations": relation_means(counts),
             "association": error_association(decisions, labels, verifiers, set(pool), exclude),
-            "pair_dropped_share": dropped_share(decisions, labels, verifiers, set(pool), exclude)}
+            "pair_dropped_share": dropped_share(decisions, labels, verifiers, set(pool), exclude),
+            "permutation_null": permutation_null(decisions, labels, verifiers, set(pool), exclude, N_PERMUTATIONS,
+                                                 SEED)}
 
 
 def _analysis(scope: Scope, run: _Run, exclude: frozenset[str]) -> dict:
@@ -236,12 +244,15 @@ def _analysis(scope: Scope, run: _Run, exclude: frozenset[str]) -> dict:
     point, lo, hi = percentile_ci(delta_primary(counts), draws)
     rel = primary["relations"]
     gap = rel["R2"]["extra_fr"] - rel["R0"]["extra_fr"]
-    estimable = all(math.isfinite(x) for x in (point, lo, hi))
+    try:
+        decision, note = decide(point, lo, hi, gap), None
+    except ValueError as e:   # the rule cannot be applied: no decision, and the reason
+        decision, note = None, str(e)
     kept = [v for v in verifiers if v["verifier_id"] not in rejecting]
     primary |= {
         "delta": point, "ci95": [lo, hi],
         "bootstrap": {"n": N_BOOTSTRAP, "seed": SEED, "dropped": int(np.isnan(draws).sum())},
-        "extra_fr_gap": gap, "decision": decide(point, lo, hi, gap) if estimable else None,
+        "extra_fr_gap": gap, "decision": decision, "decision_note": note,
         "delta_without_rejects_all": delta_primary(pair_counts(decisions, labels, kept, set(main), exclude)),
     }
 
@@ -258,9 +269,9 @@ def _analysis(scope: Scope, run: _Run, exclude: frozenset[str]) -> dict:
         "primary": primary,
         "pool_main_second": _pool_analysis(pair_counts(decisions, labels, verifiers, set(main + second), exclude),
                                            decisions, labels, verifiers, main + second, exclude),
+        "by_class_baseline": BY_CLASS_BASELINE,
         "by_class": by_class,
         "degenerate": degenerate,
-        "permutation_null": permutation_null(decisions, labels, verifiers, set(main), exclude, N_PERMUTATIONS, SEED),
     }
 
 
@@ -398,11 +409,28 @@ def _per_model(scope: Scope, run: _Run, items: list[dict]) -> dict[str, list[dic
     return {m: xs for m, xs in out.items() if xs}
 
 
+def _without_decisions(scope: Scope, run: _Run) -> dict[str, list[dict]]:
+    """Per model, each delivered verifier without a full decision set once, with its reason: "torn" (rows
+    that are not one per candidate), "replay_error" (replay failed, no rows) or "unreplayed" (not tried)."""
+    errors = Counter(e["verifier_id"] for e in run.replay_errors)
+    items = []
+    for v in run.verifiers.values():
+        vid = v["verifier_id"]
+        if not v["delivered"] or vid in run.decisions:
+            continue
+        if vid in run.torn:
+            items.append({"verifier_id": vid, "reason": "torn", "replay_errors": errors[vid], "rows": run.torn[vid],
+                          "candidates": len(scope.task_cands[v["task_id"]])})
+        else:
+            items.append({"verifier_id": vid, "reason": "replay_error" if errors[vid] else "unreplayed",
+                          "replay_errors": errors[vid]})
+    return _per_model(scope, run, items)
+
+
 def _results(run_dir: Path, scope: Scope, exclusions: dict[str, frozenset[str]] | None) -> dict:
     store = RunStore(run_dir)
     run = _collect(store, scope)
     labelled = {c for cands in scope.task_cands.values() for c in cands}
-    errors = Counter(e["verifier_id"] for e in run.replay_errors)
     tokens = _tokens(scope, run)
     ident = checker_identity(list(run.verifiers.values()), store)
     res = {
@@ -414,12 +442,9 @@ def _results(run_dir: Path, scope: Scope, exclusions: dict[str, frozenset[str]] 
                   "planned_slots": len(scope.task_cands) * scope.k * len(scope.models),
                   "verifier_rows": len(run.verifiers), "usable_verifiers": len(run.decisions)},
         "delivery": _delivery(scope, run),
-        "delivered_without_decisions": _per_model(scope, run, [
-            {"verifier_id": v["verifier_id"], "replay_errors": errors[v["verifier_id"]]}
-            for v in run.verifiers.values() if v["delivered"] and v["verifier_id"] not in run.decisions]),
+        "delivered_without_decisions": _without_decisions(scope, run),
         "replay_errors": _per_model(scope, run, [
             {k: e[k] for k in ("verifier_id", "task_id", "attempt", "sentinel_ok")} for e in run.replay_errors]),
-        "decision_set_mismatch": run.mismatched,
         "generation": _generation(scope, run),
         "tokens": tokens,
         "checker_identity": {m: ident[m] for m in scope.models if m in ident},
@@ -491,6 +516,22 @@ def _md_relations(rel: dict, assoc: dict | None = None) -> list[str]:
     return _table(head, rows)
 
 
+def _reason(x: dict) -> str:
+    """A delivered_without_decisions entry's reason for results.md."""
+    if x["reason"] == "torn":
+        return f"torn: {x['rows']} rows for {x['candidates']} candidates"
+    return f"replay error ×{x['replay_errors']}" if x["reason"] == "replay_error" else "not replayed yet"
+
+
+def _md_null(null: dict, level: str, pool: str) -> list[str]:
+    return [(f"{level} Permutation null ({pool}; {null['method']}: every verifier's and every candidate's error "
+             f"count kept per task and label stratum; {null['n']} samples, seed {null['seed']}, burn-in "
+             f"{null['burn_in_trades_per_row']} and thinning {null['thin_trades_per_row']} trades per row)"), "",
+            *_table(["statistic", "observed", "null mean", "null 2.5%", "null 97.5%"],
+                    [[s, _f(null["observed"][s], 3), _f(null["null_mean"][s], 3), _f(null["null_lo"][s], 3),
+                      _f(null["null_hi"][s], 3)] for s in (*RELATIONS, "delta")])]
+
+
 def _md_analysis(a: dict, level: str) -> list[str]:
     p = a["primary"]
     lo, hi = p["ci95"]
@@ -499,25 +540,23 @@ def _md_analysis(a: dict, level: str) -> list[str]:
             f"(task-cluster bootstrap, {p['bootstrap']['n']} resamples, seed {p['bootstrap']['seed']}, "
             f"{p['bootstrap']['dropped']} undefined resamples dropped)"),
            f"- extra_fr gap (R2 − R0) = {_f(p['extra_fr_gap'], 3)}",
-           f"- **decision: {p['decision'] or 'not estimable'}**",
+           f"- **decision: {p['decision'] or 'none'}**" + (f" ({p['decision_note']})" if p["decision_note"] else ""),
            f"- Δ without verifiers that reject every candidate: {_f(p['delta_without_rejects_all'], 3)}",
            (f"- candidate share left out of pairs (an ABSTAIN or execution error on either side): "
             f"{_f(p['pair_dropped_share'], 1, pct=True)}"), "",
-           *_md_relations(p["relations"], p["association"])]
+           *_md_relations(p["relations"], p["association"]),
+           *_md_null(p["permutation_null"], level, "main pool")]
     q = a["pool_main_second"]
     out += [f"{level} Relations with second models (pool: {', '.join(q['pool'])})", "",
             f"Candidate share left out of pairs: {_f(q['pair_dropped_share'], 1, pct=True)}", "",
-            *_md_relations(q["relations"], q["association"])]
-    null = a["permutation_null"]
-    out += [f"{level} Permutation null (main pool, {null['n']} shuffles, seed {null['seed']})", "",
-            *_table(["statistic", "observed", "null mean", "null 2.5%", "null 97.5%"],
-                    [[s, _f(null["observed"][s], 3), _f(null["null_mean"][s], 3), _f(null["null_lo"][s], 3),
-                      _f(null["null_hi"][s], 3)] for s in (*RELATIONS, "delta")])]
+            *_md_relations(q["relations"], q["association"]),
+            *_md_null(q["permutation_null"], level, "main and second pool")]
+
     def n_tasks(x: dict) -> int:
         return max(x["n_tasks"], x["n_tasks_fr"])
 
     out += [f"{level} By candidate class (main pool)", "",
-            "FAIL classes: catch and excess; PASS classes: extra_fr (the baseline is j's rate within the class).", "",
+            f"FAIL classes: catch and excess; PASS classes: extra_fr. Note: {a['by_class_baseline']}.", "",
             *_table(["class", "label", "R0 catch", "R0 excess", "R0 extra_fr", "R2 catch", "R2 excess", "R2 extra_fr",
                      "n_tasks R0/R2"],
                     [[k, x["label"], _f(x["R0"]["catch"], 3), _f(x["R0"]["excess"], 3), _f(x["R0"]["extra_fr"], 3),
@@ -559,8 +598,6 @@ def render_markdown(res: dict) -> str:
              f"{sc['usable_verifiers']} usable verifiers."), ""]
     if res["missing_slots"]:
         out += [f"Open slots: {_ids(res['missing_slots'])}", ""]
-    if res["unreplayed"]:
-        out += [f"Not replayed yet: {_ids(res['unreplayed'])}", ""]
     if "pilot_gate" in res:
         g = res["pilot_gate"]
         out += ["## Pilot gate", "",
@@ -585,13 +622,11 @@ def render_markdown(res: dict) -> str:
                       _f(x["first_draw_rate"], 1, pct=True), x["redraws"], x["repaired"],
                       ", ".join(f"{k}: {v}" for k, v in x["failure_reasons"].items()) or "—"]
                      for m, x in res["delivery"].items()])]
-    if res["delivered_without_decisions"] or res["decision_set_mismatch"]:
+    if res["delivered_without_decisions"]:
         out += [("Delivered verifiers without a full decision set (UNDELIVERED in the paper caliber, "
                  "left out of the usable caliber and of pairs):"), ""]
-        out += [f"- {m}: " + ", ".join(f"`{x['verifier_id']}` ({x['replay_errors']} replay errors)" for x in xs)
+        out += [f"- {m}: " + ", ".join(f"`{x['verifier_id']}` ({_reason(x)})" for x in xs)
                 for m, xs in res["delivered_without_decisions"].items()]
-        out += [f"- decision rows ≠ one per candidate: `{x['verifier_id']}` ({x['rows']} rows, "
-                f"{x['candidates']} candidates)" for x in res["decision_set_mismatch"]]
         out += [""]
     if res["replay_errors"]:
         out += ["Replay errors (sentinel_ok true: the host replays the known-good checker fine on that task):", ""]
@@ -642,8 +677,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         path = write_report(args.run_dir, args.stage)
-    except KeyError as e:
-        print(e.args[0], file=sys.stderr)
+    except UnknownStage as e:
+        print(e, file=sys.stderr)
         return 2
     print(f"wrote {path} and {path.with_suffix('.md').name}", file=sys.stderr)
     if not args.gate:

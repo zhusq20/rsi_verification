@@ -27,6 +27,26 @@ def test_decide_boundaries():
     assert decide(-0.2, -0.3, -0.1, 0.0) == "inconclusive"            # significantly negative
 
 
+def test_decide_refuses_undefined_inputs():
+    with pytest.raises(ValueError, match="extra_fr"):
+        decide(0.2, 0.05, 0.3, math.nan)                              # the FR-cost condition cannot be checked
+    assert decide(0.05, -0.02, 0.1, math.nan) == "candidate_driven"   # ... and is not needed here
+    assert decide(0.06, 0.01, 0.1, math.nan) == "inconclusive"
+    for args in ((math.nan, -0.1, 0.1), (0.1, math.nan, 0.2), (0.1, 0.05, math.nan)):
+        with pytest.raises(ValueError, match="CI"):
+            decide(*args, 0.0)
+
+
+def test_ci_is_the_central_95_percent():
+    D, V, L = synth(n_tasks=20, models=MAIN3, k=2, err=0.2, shared=0.5, seed=7)
+    K = pair_counts(D, L, V, pool=set(MAIN3))
+    draws = bootstrap_draws(K, delta_primary, n=500)
+    assert not np.isnan(draws).any() and np.ptp(draws) > 0
+    _, lo, hi = cluster_bootstrap(K, delta_primary, n=500)
+    assert (lo, hi) == tuple(np.percentile(draws, [2.5, 97.5]))
+    assert lo < np.percentile(draws, 5) and hi > np.percentile(draws, 95)      # not a 90% interval
+
+
 def test_bootstrap_deterministic():
     D, V, L = synth(n_tasks=20, models=MAIN3, k=2, err=0.2, shared=0.5, seed=7)
     K = pair_counts(D, L, V, pool=set(MAIN3))

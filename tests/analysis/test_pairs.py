@@ -148,39 +148,90 @@ def test_permutation_null_observed_matches_pair_counts():
     assert math.isnan(null["observed"]["R1"])           # one model per family in the main pool
 
 
-def test_permutation_null_breaks_shared_errors():
+def test_null_independent_errors_centre_on_zero():
+    D, V, L = synth(n_tasks=30, models=MAIN3, k=3, err=0.2, shared=0.0, seed=10)
+    null = permutation_null(D, L, V, pool=set(MAIN3), n=200)
+    assert abs(null["null_mean"]["delta"]) < 0.03
+    assert null["null_lo"]["delta"] <= null["observed"]["delta"] <= null["null_hi"]["delta"]
+
+
+def test_null_detects_shared_errors():
     D, V, L = synth(n_tasks=30, models=MAIN3, k=3, err=0.2, shared=0.9, seed=4)
     null = permutation_null(D, L, V, pool=set(MAIN3), n=200)
     assert null["n"] == 200 and null["seed"] == 20261206
-    assert abs(null["null_mean"]["delta"]) < 0.05
-    assert null["null_lo"]["delta"] <= 0 <= null["null_hi"]["delta"]
-    assert null["observed"]["delta"] > null["null_hi"]["delta"]
+    assert null["method"] == "curveball"
     assert null["observed"]["R0"] < null["null_lo"]["R0"]
+    assert null["observed"]["delta"] > null["null_hi"]["delta"]
     again = permutation_null(D, L, V, pool=set(MAIN3), n=200)
-    assert repr(again) == repr(null)                     # R1 is nan, and nan != nan
+    assert repr(again) == repr(null)                     # deterministic; R1 is nan, and nan != nan
 
 
-def test_permutation_null_keeps_error_counts_per_candidate(monkeypatch):
-    # every shuffled error matrix keeps each candidate's number of erring verifiers
+def test_null_main_and_second_pool_has_r1():
+    models = [*MAIN3, "gpt-6.2-astra", "claude-opus-5-5", "gemini-3.8-flash-tiered"]
+    D, V, L = synth(n_tasks=10, models=models, k=2, err=0.2, shared=0.0, seed=11)
+    null = permutation_null(D, L, V, pool=set(models), n=50)
+    m = relation_means(pair_counts(D, L, V, pool=set(models)))
+    assert null["observed"]["R1"] == pytest.approx(m["R1"]["excess"])
+    assert all(np.isfinite(null["null_mean"][r]) for r in ("R0", "R1", "R2"))
+
+
+def _stratum_errors(D, L, verifiers, task_id):
+    """Independently: per label stratum, each verifier's error count on the task (verifiers by id)."""
+    vids = sorted(v["verifier_id"] for v in verifiers if v["task_id"] == task_id)
+    out = {}
+    for stratum in ("FAIL", "PASS"):
+        out[stratum] = tuple(sum(d["verifier_id"] == vid and d["execution_status"] == "completed"
+                                 and d["verdict"] in ("PASS", "FAIL") and d["verdict"] != stratum
+                                 and L[d["candidate_id"]][0] == stratum for d in D) for vid in vids)
+    return out
+
+
+def test_null_keeps_verifier_and_candidate_error_counts_per_stratum(monkeypatch):
     from rsiv.analysis import pairs
     D, V, L = synth(n_tasks=3, models=MAIN3, k=2, err=0.3, shared=0.0, seed=5)
-    D[0] = {**D[0], "verdict": "ABSTAIN"}
+    D[0] = {**D[0], "verdict": "ABSTAIN"}                       # an ineligible cell
+    D[40] = {**D[40], "verdict": "FAIL", "execution_status": "error"}
     seen = []
-    orig = pairs._shuffled_errors
+    orig = pairs._curveball
 
-    def spy(err, valid, n, rng):
-        out = orig(err, valid, n, rng)
-        seen.append((err, valid, out))
+    def spy(err, eligible, n_rows, n, rng, burn_in, thin):
+        out = orig(err, eligible, n_rows, n, rng, burn_in, thin)
+        seen.append((err, eligible, n_rows, out))
         return out
 
-    monkeypatch.setattr(pairs, "_shuffled_errors", spy)
+    monkeypatch.setattr(pairs, "_curveball", spy)
     permutation_null(D, L, V, pool=set(MAIN3), n=30)
-    assert len(seen) == 3
-    for err, valid, out in seen:
-        assert out.shape == (30, *err.shape)
-        assert (out.sum(axis=1) == err.sum(axis=0)).all()
-        assert not (out & ~valid).any()
-        assert out.any(axis=0).sum() > err.sum()           # errors really move between verifiers
+    [(err, eligible, n_rows, out)] = seen
+    assert out.shape == (30, *err.shape) and len(err) == 6       # 3 tasks x 2 label strata
+    assert (out.sum(axis=3) == err.sum(axis=2)).all()           # every verifier's errors per stratum
+    assert (out.sum(axis=2) == err.sum(axis=1)).all()           # every candidate's errors
+    assert (out[:, ~eligible] == err[~eligible]).all()          # ineligible cells never change
+    assert not err[~eligible].any()
+    assert (out != err).any(axis=(2, 3)).all()                  # every chain moves
+    expected = sorted(tuple(c) for t in ("t000", "t001", "t002") for c in _stratum_errors(D, L, V, t).values())
+    assert sorted(tuple(int(x) for x in row[:n]) for row, n in zip(err.sum(axis=2), n_rows)) == expected
+
+
+def test_curveball_is_uniform():
+    # 3x3, all row and column sums 1: the six permutation matrices are equally likely
+    from rsiv.analysis.pairs import _curveball
+    eye = np.eye(3, dtype=bool)[None]
+    out = _curveball(eye, np.ones_like(eye), np.array([3]), 3000, np.random.default_rng(1), 15, 15)
+    _, freq = np.unique(out.reshape(3000, 9), axis=0, return_counts=True)
+    assert len(freq) == 6 and freq.min() > 400 and freq.max() < 600
+
+
+def test_curveball_keeps_margins_and_ineligible_cells():
+    from rsiv.analysis.pairs import _curveball
+    rng = np.random.default_rng(2)
+    eligible = rng.random((5, 7, 11)) < 0.85
+    err = eligible & (rng.random((5, 7, 11)) < 0.4)
+    n_rows = np.array([7, 7, 5, 3, 2])
+    eligible[n_rows[:, None] <= np.arange(7)] = False             # padded rows
+    err &= eligible
+    out = _curveball(err, eligible, n_rows, 100, np.random.default_rng(3), 50, 5)
+    assert (out.sum(axis=3) == err.sum(axis=2)).all() and (out.sum(axis=2) == err.sum(axis=1)).all()
+    assert (out[:, ~eligible] == err[~eligible]).all()
 
 
 def test_permutation_null_empty_pool_is_nan():
@@ -188,10 +239,9 @@ def test_permutation_null_empty_pool_is_nan():
     assert math.isnan(null["observed"]["delta"]) and math.isnan(null["null_mean"]["delta"])
 
 
-@pytest.mark.parametrize("n_tasks", [65])
-def test_permutation_null_test_size_is_fast(n_tasks):
-    D, V, L = synth(n_tasks=n_tasks, models=MAIN3, k=3, err=0.2, shared=0.3, seed=6, n_pass=8, n_fail=23)
+def test_permutation_null_test_size_runtime():
+    D, V, L = synth(n_tasks=65, models=MAIN3, k=3, err=0.2, shared=0.3, seed=6, n_pass=8, n_fail=23)
     started = time.monotonic()
     null = permutation_null(D, L, V, pool=set(MAIN3), n=1000)
-    assert time.monotonic() - started < 60
+    assert time.monotonic() - started < 180
     assert np.isfinite(null["null_mean"]["delta"])

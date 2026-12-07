@@ -164,21 +164,53 @@ def error_association(decisions: list[dict], labels: dict[str, tuple[str, str]],
 
 # ------------------------------------------------------------------------------------- permutation null
 
-def _shuffled_errors(err: np.ndarray, valid: np.ndarray, n: int, rng: np.random.Generator) -> np.ndarray:
-    """n reassignments (n, V, C) of each candidate's errors: as many as in `err` (V, C), each set
-    uniformly at random among the verifiers with a PASS/FAIL verdict (`valid`) on the candidate."""
-    keys = rng.random((n, *err.shape))
-    keys[:, ~valid] = np.inf
-    ranks = keys.argsort(axis=1).argsort(axis=1)
-    return ranks < err.sum(axis=0)
+BURN_IN_PER_ROW = 50   # curveball trades per chain before the first sample, per row of the largest matrix
+THIN_PER_ROW = 5       # ... and between samples
 
 
-def _excess_sums(err: np.ndarray, valid: np.ndarray, fail: np.ndarray, rel: np.ndarray):
+def _curveball(err: np.ndarray, eligible: np.ndarray, n_rows: np.ndarray, n: int, rng: np.random.Generator,
+               burn_in: int, thin: int) -> np.ndarray:
+    """n samples (n, B, V, C) of B curveball chains started at the binary matrices `err` (B, V, C).
+
+    Each step makes one trade in every chain b: two distinct rows among its first n_rows[b] are drawn,
+    and the columns eligible for both rows in which exactly one of them is set are dealt out again at
+    random, each row keeping its count. Every row sum, column sum and ineligible cell is kept, and the
+    stationary distribution is uniform over the matrices the trades can reach. `burn_in` steps come
+    before the first sample and `thin` steps between samples.
+    """
+    n_chains, _, n_cols = err.shape
+    x = err.copy()
+    chain = np.arange(n_chains)
+    out = np.empty((n, *err.shape), dtype=bool)
+
+    def trade() -> None:
+        a = (rng.random(n_chains) * n_rows).astype(int)
+        b = (rng.random(n_chains) * (n_rows - 1)).astype(int)
+        b += b >= a
+        xa, xb = x[chain, a], x[chain, b]
+        mixed = eligible[chain, a] & eligible[chain, b] & (xa != xb)
+        keys = np.where(mixed, rng.random((n_chains, n_cols)), np.inf)
+        ranks = keys.argsort(axis=1).argsort(axis=1)
+        to_a = mixed & (ranks < (mixed & xa).sum(axis=1, keepdims=True))
+        x[chain, a] = np.where(mixed, to_a, xa)
+        x[chain, b] = np.where(mixed, ~to_a, xb)
+
+    for _ in range(burn_in):
+        trade()
+    for s in range(n):
+        for _ in range(thin):
+            trade()
+        out[s] = x
+    return out
+
+
+def _excess_sums(err: np.ndarray, valid: np.ndarray, rel: np.ndarray):
     """Per relation, (sum of catch - exp_catch, sum of fa_i) over the ordered pairs, for each error matrix.
 
-    err (S, V, C) bool; valid (V, C); fail (C,); rel (V, V) relation names or None.
+    err (S, V, C) bool on a task's FAIL candidates; valid (V, C): verdict PASS or FAIL; rel (V, V)
+    relation names or None.
     """
-    m = (valid[:, None, :] & valid[None, :, :] & fail).astype(float)      # pair (i, j) uses FAIL candidate c
+    m = (valid[:, None, :] & valid[None, :, :]).astype(float)      # pair (i, j) uses candidate c
     e = err.astype(float)
     fa = np.einsum("ijc,sic->sij", m, e)
     n_neg = m.sum(axis=2)
@@ -203,32 +235,53 @@ def _summary(xs: np.ndarray) -> tuple[float, float, float]:
     return float(xs.mean()), float(lo), float(hi)
 
 
+def _padded(chains: list[tuple[np.ndarray, np.ndarray]]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(errors, eligible, n_rows): the (V, C) matrices zero-padded to one (B, V, C) batch, padding ineligible."""
+    n_rows = np.array([e.shape[0] for e, _ in chains])
+    shape = (len(chains), int(n_rows.max()), max(e.shape[1] for e, _ in chains))
+    err, ok = np.zeros(shape, dtype=bool), np.zeros(shape, dtype=bool)
+    for b, (e, o) in enumerate(chains):
+        err[b, :e.shape[0], :e.shape[1]] = e
+        ok[b, :o.shape[0], :o.shape[1]] = o
+    return err, ok, n_rows
+
+
 def permutation_null(decisions: list[dict], labels: dict[str, tuple[str, str]], verifiers: list[dict],
                      pool: set[str], exclude: frozenset[str] = frozenset(), n: int = 1000,
                      seed: int = SEED) -> dict:
-    """Co-occurrence expected from candidate difficulty alone (§5.6, secondary analyses).
+    """Co-occurrence expected from candidate difficulty and verifier error rates alone (§5.6).
 
-    On each candidate, the number of pool verifiers that erred (verdict PASS/FAIL != label) is kept
-    and which of them erred is redrawn uniformly among those with a PASS/FAIL verdict; the relation
-    means of excess and Δ are recomputed per shuffle. Returns n, seed, the observed values and the
-    null mean and 2.5/97.5 percentiles (null_lo, null_hi) of R0, R1, R2 and delta (nan if undefined).
+    Per task and label stratum (FAIL candidates, where an error is a PASS; PASS candidates, where it is
+    a FAIL), the pool verifiers' binary error matrix is redrawn by curveball trades (_curveball) that
+    keep every verifier's error count, every candidate's error count and every ineligible cell (a
+    verdict other than PASS/FAIL); excluded candidates are left out. The relation means of excess and
+    Δ are recomputed per sample; they depend on the FAIL stratum only. Returns the method and trades
+    per row, n, seed, the observed values and the null mean and 2.5/97.5 percentiles (null_lo,
+    null_hi) of R0, R1, R2 and delta (nan if undefined).
     """
     rng = np.random.default_rng(seed)
     verdicts, by_task = _usable_by_task(decisions, verifiers, pool)
-    num: dict[str, list[np.ndarray]] = {r: [] for r in RELATIONS}
-    den: dict[str, list[np.ndarray]] = {r: [] for r in RELATIONS}
+    tasks, chains = [], []   # tasks: (relation matrix, index of its FAIL chain); chains: (errors, eligible)
     for vs in by_task.values():
         if len(vs) < 2:
             continue
         vms = [verdicts[v["verifier_id"]] for v in vs]
         cands = _candidates(vms, labels, exclude)
-        truth = [labels[c][0] for c in cands]
-        valid = np.array([[vm.get(c) in DECIDED for c in cands] for vm in vms], dtype=bool).reshape(len(vs), -1)
-        err = np.array([[vm.get(c) in DECIDED and vm.get(c) != y for c, y in zip(cands, truth)] for vm in vms],
-                       dtype=bool).reshape(len(vs), -1)
-        fail = np.array([y == "FAIL" for y in truth], dtype=bool)
-        rel = np.array([[relation(a, b) for b in vs] for a in vs], dtype=object)
-        sums = _excess_sums(np.concatenate([err[None], _shuffled_errors(err, valid, n, rng)]), valid, fail, rel)
+        tasks.append((np.array([[relation(a, b) for b in vs] for a in vs], dtype=object), len(chains)))
+        for label in ("FAIL", "PASS"):
+            cs = [c for c in cands if labels[c][0] == label]
+            ok = np.array([[vm.get(c) in DECIDED for c in cs] for vm in vms], dtype=bool).reshape(len(vs), -1)
+            wrong = np.array([[vm.get(c) != label for c in cs] for vm in vms], dtype=bool).reshape(len(vs), -1)
+            chains.append((ok & wrong, ok))
+    if chains:
+        err, ok, n_rows = _padded(chains)
+        rows = err.shape[1]
+        samples = _curveball(err, ok, n_rows, n, rng, BURN_IN_PER_ROW * rows, THIN_PER_ROW * rows)
+    num: dict[str, list[np.ndarray]] = {r: [] for r in RELATIONS}
+    den: dict[str, list[np.ndarray]] = {r: [] for r in RELATIONS}
+    for rel, b in tasks:
+        e, o = chains[b]
+        sums = _excess_sums(np.concatenate([e[None], samples[:, b, :e.shape[0], :e.shape[1]]]), o, rel)
         for r, (s, f) in sums.items():
             num[r].append(s)
             den[r].append(f)
@@ -238,7 +291,8 @@ def permutation_null(decisions: list[dict], labels: dict[str, tuple[str, str]], 
         f = np.array(den[r]).reshape(-1, n + 1)
         series[r] = _nanmean_tasks(np.divide(s, f, out=np.full(s.shape, np.nan), where=f > 0))
     series["delta"] = series["R2"] - series["R0"]
-    out = {"n": n, "seed": seed, "observed": {}, "null_mean": {}, "null_lo": {}, "null_hi": {}}
+    out = {"method": "curveball", "burn_in_trades_per_row": BURN_IN_PER_ROW, "thin_trades_per_row": THIN_PER_ROW,
+           "n": n, "seed": seed, "observed": {}, "null_mean": {}, "null_lo": {}, "null_hi": {}}
     for name, xs in series.items():
         out["observed"][name] = float(xs[0])
         out["null_mean"][name], out["null_lo"][name], out["null_hi"][name] = _summary(xs[1:])

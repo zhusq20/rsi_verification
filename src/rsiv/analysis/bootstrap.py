@@ -47,8 +47,16 @@ def cluster_bootstrap(counts: dict[tuple[str, str], Counts], stat: Stat, n: int 
 
 
 def decide(point: float, lo: float, hi: float, extra_fr_gap: float) -> str:
-    """The pre-registered decision rule on Δ (§5.6)."""
+    """The pre-registered decision rule on Δ (§5.6).
+
+    ValueError, with the reason, instead of a decision the rule cannot reach: Δ or a CI bound is
+    undefined, or the gap is undefined where the rule needs it (lo > 0 and point >= 0.10).
+    """
+    if not all(math.isfinite(x) for x in (point, lo, hi)):
+        raise ValueError("Δ or its 95% CI is undefined")
     if lo > 0 and point >= 0.10:
+        if not math.isfinite(extra_fr_gap):
+            raise ValueError("the extra_fr gap (R2 − R0) is undefined, so the FR-cost condition cannot be checked")
         return "valuable_with_fr_cost" if extra_fr_gap > 0.10 else "cross_family_valuable"
     if lo <= 0 <= hi:
         return "candidate_driven"
