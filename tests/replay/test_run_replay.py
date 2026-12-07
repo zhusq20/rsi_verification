@@ -42,8 +42,9 @@ def add_verifier(store, name, task, source=None, delivered=True):
 
 
 class FakeReplay:
-    """Stands in for bridge.replay. `fail` maps a verifier id (or "*") to how many of its replays raise
-    ReplayInfraError before one succeeds; sentinel-check bundles are keyed "sentinel"."""
+    """Stands in for bridge.replay. `fail` maps a key (or "*") to how many of its replays raise
+    ReplayInfraError before one succeeds. A verifier's key is its id; host checks under
+    run_dir/sentinel_checks/ are keyed "preflight" or "sentinel" (the per-task check)."""
 
     def __init__(self, fail=None, delay=0.0):
         self.fail = dict(fail or {})
@@ -55,8 +56,9 @@ class FakeReplay:
     @staticmethod
     def key(bundle: Path) -> str:
         if "sentinel_checks" in bundle.parts:
-            assert (bundle / "checker.py").read_text() == SOURCES["always_pass"]
-            return "sentinel"
+            assert (bundle / "checker.py").read_text() == run.HOST_CHECK_SOURCE == SOURCES["always_pass"]
+            below = bundle.parts[bundle.parts.index("sentinel_checks") + 1]
+            return "preflight" if below.startswith("preflight-") else "sentinel"
         return bundle.parent.name  # bundle_dir(<verifier_id>)/final
 
     def __call__(self, bundle, task_id, views, out, deny_roots):
@@ -76,7 +78,7 @@ class FakeReplay:
         if left:
             raise ReplayInfraError(BWRAP_ERROR)
         passed = Decision("c1", "PASS", "completed", None, PAYLOAD, 3)
-        if key == "sentinel":
+        if key in ("preflight", "sentinel"):
             return [passed]
         return [passed, Decision("c2", None, "error", "NONZERO_EXIT(1): boom", None, 4)]
 
@@ -101,7 +103,13 @@ def no_sentinel(monkeypatch):
     return calls
 
 
-def test_decision_rows(store, monkeypatch, no_sentinel):
+@pytest.fixture
+def synthetic_tasks(monkeypatch):
+    """The host checks bundle TASK and TASK2 instead of looking them up in the dataset."""
+    monkeypatch.setattr(run, "_task", {t.task_id: t for t in (TASK, TASK2)}.__getitem__)
+
+
+def test_decision_rows(store, monkeypatch, no_sentinel, synthetic_tasks):
     fake = FakeReplay()
     monkeypatch.setattr(run, "replay", fake)
     vid = add_verifier(store, "always_pass", TASK)
@@ -116,14 +124,34 @@ def test_decision_rows(store, monkeypatch, no_sentinel):
         {"verifier_id": vid, "task_id": "t-1", "candidate_id": "c2", "verdict": None,
          "execution_status": "error", "error": "NONZERO_EXIT(1): boom", "payload_blob": None, "wall_ms": 4}]
     assert json.loads(store.get_text(blob)) == PAYLOAD
-    [(key, task_id, bundle, out, deny)] = fake.calls
+    preflight, (key, task_id, bundle, out, deny) = fake.calls
+    assert preflight[:2] == ("preflight", "t-1")
+    assert preflight[2].parent.parent == store.run_dir / "sentinel_checks"
+    assert preflight[3].parent == preflight[2].parent
     assert (key, task_id, bundle) == (vid, "t-1", store.bundle_dir(vid) / "final")
     assert out == store.run_dir / "replays" / f"{vid}.jsonl"
-    assert paths.RUNS_DIR in deny
+    assert paths.RUNS_DIR in deny and preflight[4] == deny
     assert store.rows("replay_errors") == [] and no_sentinel == []
 
 
-def test_failed_verifier_is_retried_with_fresh_path(store, monkeypatch, no_sentinel):
+def test_failed_preflight_replays_nothing(store, monkeypatch, no_sentinel, synthetic_tasks):
+    vid = add_verifier(store, "always_pass", TASK2)
+    add_verifier(store, "always_fail", TASK)
+    fake = FakeReplay(fail={"preflight": 1})
+    monkeypatch.setattr(run, "replay", fake)
+    with pytest.raises(ReplayInfraError, match="preflight on t-2"):
+        run.replay_all(store.run_dir, views=Path("/views"))
+    assert fake.keys() == ["preflight"] and fake.calls[0][1] == "t-2"  # the first pending verifier's task
+    assert store.rows("decisions") == [] and store.rows("replay_errors") == [] and no_sentinel == []
+    assert not (store.run_dir / "replays").exists()
+
+    assert run.replay_all(store.run_dir, views=Path("/views")) == 2
+    assert fake.keys()[1] == "preflight" and sorted(fake.keys()[2:]) == sorted([vid, "always_fail__t-1__s0"])
+    assert run.replay_all(store.run_dir, views=Path("/views")) == 0  # nothing pending: no preflight either
+    assert len(fake.calls) == 4
+
+
+def test_failed_verifier_is_retried_with_fresh_path(store, monkeypatch, no_sentinel, synthetic_tasks):
     ok = add_verifier(store, "always_fail", TASK)
     bad = add_verifier(store, "crash", TASK)
     fake = FakeReplay(fail={bad: 2})
@@ -140,13 +168,13 @@ def test_failed_verifier_is_retried_with_fresh_path(store, monkeypatch, no_senti
 
     assert run.replay_all(store.run_dir, views=Path("/views")) == 1
     assert [c[3].name for c in fake.calls if c[0] == bad] == [f"{bad}.jsonl", f"{bad}.r1.jsonl", f"{bad}.r2.jsonl"]
-    assert sorted(fake.keys()) == sorted([ok, bad, bad, bad])
+    assert sorted(fake.keys()) == sorted([ok, bad, bad, bad] + ["preflight"] * 3)
     decisions = store.rows("decisions")
     assert [r["verifier_id"] for r in decisions] == [ok, ok, bad, bad]  # each verifier's rows complete, together
     assert len(store.rows("replay_errors")) == 2
 
     assert run.replay_all(store.run_dir, views=Path("/views")) == 0
-    assert len(fake.calls) == 4 and len(store.rows("decisions")) == 4
+    assert len(fake.calls) == 7 and len(store.rows("decisions")) == 4
     assert no_sentinel == ["t-1", "t-1"]  # once per failing replay_all call
 
 
@@ -171,8 +199,9 @@ def test_sentinel_check_is_cached_per_task_and_kept_out_of_decisions(store, monk
     assert all(e["sentinel_ok"] is True and e["attempt"] == 1 for e in errors)
     assert store.rows("decisions") == []
 
-    # The host breaks: the sentinel fails too. The cache lives for one call only, so it is re-run.
-    fake.fail["*"] = 99
+    # The host breaks after the preflight: the per-task sentinel fails too. The cache lives for one
+    # call only, so it is re-run.
+    fake.fail["sentinel"] = 99
     assert run.replay_all(store.run_dir, views=Path("/views"), workers=4) == 0
     assert len([x for x in fake.calls if x[0] == "sentinel"]) == 4
     later = store.rows("replay_errors")[3:]
@@ -181,7 +210,7 @@ def test_sentinel_check_is_cached_per_task_and_kept_out_of_decisions(store, monk
     assert store.rows("decisions") == []
 
 
-def test_workers_bound_parallel_replays(store, monkeypatch, no_sentinel):
+def test_workers_bound_parallel_replays(store, monkeypatch, no_sentinel, synthetic_tasks):
     fake = FakeReplay(delay=0.1)
     monkeypatch.setattr(run, "replay", fake)
     for name in ("always_pass", "always_fail", "crash", "malformed"):
@@ -251,6 +280,23 @@ def test_infra_error_isolated(store, two_tasks, cands, views):
     assert len(list(check.glob("*.jsonl"))) == 1
 
 
+@pytest.mark.needs_data
+@pytest.mark.needs_bwrap
+def test_failing_preflight_writes_no_rows(store, two_tasks, views, monkeypatch):
+    # A host fault the runner does not classify as infrastructure turns every candidate into an
+    # error, as an always-FAIL "known good" checker turns every verdict into FAIL: nothing is recorded.
+    t = two_tasks[0]
+    add_verifier(store, "always_pass", t)
+    monkeypatch.setattr(run, "HOST_CHECK_SOURCE", SOURCES["always_fail"])
+    with pytest.raises(ReplayInfraError, match=f"preflight on {t.task_id}"):
+        run.replay_all(store.run_dir, views)
+    assert store.rows("decisions") == [] and store.rows("replay_errors") == []
+    assert not (store.run_dir / "replays").exists()
+    [pre] = (store.run_dir / "sentinel_checks").iterdir()
+    assert pre.name.startswith("preflight-")
+    assert (pre / "bundle" / "checker.py").read_text() == SOURCES["always_fail"]
+
+
 # ---------------------------------------------------------------- CLI
 
 
@@ -302,3 +348,17 @@ def test_cli_verifies_dataset_then_replays_under_lock(runs, monkeypatch, capsys)
 
     store.append("decisions", {"verifier_id": vid})
     assert run.main(["--run-dir", str(run_dir)]) == 0
+
+
+def test_cli_exits_5_when_the_preflight_fails(runs, monkeypatch, capsys):
+    run_dir = runs / "r"
+    add_verifier(RunStore(run_dir), "always_pass", TASK)
+
+    def broken_host(rd, views=None, workers=None):
+        raise ReplayInfraError("replay preflight on t-1: the always_pass sentinel gave 0/1 PASS")
+
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(run, "replay_all", broken_host)
+    assert run.main(["--run-dir", str(run_dir)]) == 5
+    err = capsys.readouterr().err
+    assert "replay preflight on t-1" in err and "no verifier was replayed" in err

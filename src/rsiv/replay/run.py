@@ -23,14 +23,18 @@ from pathlib import Path
 import yaml
 
 from rsiv import paths
-from rsiv.data.vb_dataset import load_tasks, verify_dataset
-from rsiv.replay.bridge import ReplayInfraError, default_deny_roots, replay
+from rsiv.data.vb_dataset import Task, load_tasks, verify_dataset
+from rsiv.replay.bridge import Decision, ReplayInfraError, default_deny_roots, replay
 from rsiv.replay.bundle import write_bundle
 from rsiv.replay.sentinels import SOURCES
 from rsiv.store import RunStore
 
 CFG_PATH = paths.REPO / "configs/exp_a.yaml"
 LOCK_NAME = ".replay.lock"
+# The known-good checker of the host checks (the preflight and sentinel_ok). Its own copy of the
+# always_pass source, taken at import: E0 grades the sentinels in SOURCES, and a broken sentinel
+# under test must show up as E0's always_pass check, not as a broken host.
+HOST_CHECK_SOURCE = SOURCES["always_pass"]
 
 
 def _unreplayed(store: RunStore) -> dict[str, dict]:
@@ -39,28 +43,66 @@ def _unreplayed(store: RunStore) -> dict[str, dict]:
     return {v["verifier_id"]: v for v in store.rows("verifiers") if v["delivered"] and v["verifier_id"] not in done}
 
 
-def _sentinel_check(store: RunStore, task_id: str, views: Path, deny_roots: list[Path]) -> bool:
-    """Replay the always_pass sentinel on `task_id`: True iff every candidate completed with PASS.
+def _task(task_id: str) -> Task:
+    return {t.task_id: t for t in load_tasks(paths.DATA_DIR / "hf")}[task_id]
 
-    Its bundle and output go to a new dir under run_dir/sentinel_checks/<task_id>/, never to the
-    decisions table.
+
+def _host_check(store: RunStore, task_id: str, views: Path, deny_roots: list[Path], where: Path,
+                prefix: str = "") -> list[Decision]:
+    """Replay HOST_CHECK_SOURCE on `task_id` in a new dir `where`/<prefix><UTC ts>-<rand>/.
+
+    Nothing goes to the decisions table. Raises ReplayInfraError as bridge.replay does.
     """
-    task = {t.task_id: t for t in load_tasks(paths.DATA_DIR / "hf")}[task_id]
-    root = store.run_dir / "sentinel_checks" / task_id
-    root.mkdir(parents=True, exist_ok=True)
-    check = Path(tempfile.mkdtemp(dir=root, prefix=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-")))
-    bundle = write_bundle(check / "bundle", SOURCES["always_pass"], task, {"model": "sentinel-always_pass"})
+    where.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-")
+    check = Path(tempfile.mkdtemp(dir=where, prefix=prefix + stamp))
+    bundle = write_bundle(check / "bundle", HOST_CHECK_SOURCE, _task(task_id), {"model": "sentinel-always_pass"})
+    return replay(bundle, task_id, views, check / "always_pass.jsonl", deny_roots)
+
+
+def _passed(d: Decision) -> bool:
+    return d.execution_status == "completed" and d.verdict == "PASS"
+
+
+def _sentinel_check(store: RunStore, task_id: str, views: Path, deny_roots: list[Path]) -> bool:
+    """True iff the known-good checker completes with PASS on every candidate of `task_id`.
+
+    Its bundle and output go under run_dir/sentinel_checks/<task_id>/.
+    """
     try:
-        decisions = replay(bundle, task_id, views, check / "always_pass.jsonl", deny_roots)
+        decisions = _host_check(store, task_id, views, deny_roots, store.run_dir / "sentinel_checks" / task_id)
     except ReplayInfraError:
         return False
-    return bool(decisions) and all(d.execution_status == "completed" and d.verdict == "PASS" for d in decisions)
+    return bool(decisions) and all(map(_passed, decisions))
+
+
+def _preflight(store: RunStore, task_id: str, views: Path, deny_roots: list[Path]) -> None:
+    """ReplayInfraError unless the known-good checker gets PASS on every candidate of `task_id`.
+
+    The runner classifies a host fault as infrastructure only when the sandbox's stderr starts with
+    "bwrap:"; any other host fault would be recorded as the verifiers' own errors. Bundle and output
+    go under run_dir/sentinel_checks/preflight-<UTC ts>-<rand>/.
+    """
+    try:
+        decisions = _host_check(store, task_id, views, deny_roots, store.run_dir / "sentinel_checks",
+                                "preflight-")
+    except ReplayInfraError as e:
+        raise ReplayInfraError(f"replay preflight on {task_id}: {e}") from e
+    failed = [d for d in decisions if not _passed(d)]
+    if failed or not decisions:
+        msg = (f"replay preflight on {task_id}: the always_pass sentinel gave "
+               f"{len(decisions) - len(failed)}/{len(decisions)} PASS")
+        if failed:
+            msg += f"; first other: {failed[0].execution_status} {failed[0].verdict} {failed[0].error}"
+        raise ReplayInfraError(msg)
 
 
 def replay_all(run_dir: Path, views: Path = paths.DATA_DIR / "views", workers: int = 8) -> int:
     """Replay each delivered verifier in `run_dir` that has no decisions yet; return how many succeeded.
 
-    Verifiers run in parallel on `workers` threads. A success appends all the verifier's
+    First a preflight replays the known-good always_pass checker on the first such verifier's task
+    and raises ReplayInfraError, before any verifier is replayed, unless every verdict is PASS.
+    Then verifiers run in parallel on `workers` threads. A success appends all the verifier's
     DecisionRows in one batch. A ReplayInfraError appends {verifier_id, task_id, error, attempt,
     sentinel_ok} to replay_errors instead; the next call retries the verifier at a fresh
     store.replay_out path. sentinel_ok is True when the always_pass sentinel replays fine on the
@@ -74,6 +116,7 @@ def replay_all(run_dir: Path, views: Path = paths.DATA_DIR / "views", workers: i
         return 0
     attempts = Counter(e["verifier_id"] for e in store.rows("replay_errors"))
     deny = default_deny_roots()
+    _preflight(store, next(iter(pending.values()))["task_id"], views, deny)
     sentinel: dict[str, bool] = {}
     task_locks: dict[str, threading.Lock] = {}
 
@@ -161,7 +204,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"another replay process holds {run_dir / LOCK_NAME}; not starting", file=sys.stderr)
             return 4
         verify_dataset(paths.DATA_DIR / "hf")
-        n = replay_all(run_dir, workers=replay_workers())
+        try:
+            n = replay_all(run_dir, workers=replay_workers())
+        except ReplayInfraError as e:  # only the preflight raises it: per-verifier errors are recorded
+            print(f"{e}; no verifier was replayed", file=sys.stderr)
+            return 5
         left = _unreplayed(RunStore(run_dir))
     print(f"replayed {n} verifiers")
     if left:

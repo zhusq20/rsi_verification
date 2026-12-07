@@ -16,12 +16,17 @@ from rsiv import paths
 from rsiv.analysis.metrics import UNDELIVERED, model_table, paper_cross_check, score_task
 from rsiv.data.candidates import Candidate, load_candidates
 from rsiv.data.vb_dataset import DatasetIntegrityError, Task, load_tasks, verify_dataset
+from rsiv.replay.bridge import ReplayInfraError
 from rsiv.replay.bundle import write_bundle
 from rsiv.replay.run import LOCK_NAME, check_run_dir, replay_all, replay_lock, replay_workers
 from rsiv.replay.sentinels import SOURCES, gold_exact_expected, gold_exact_source
 from rsiv.store import RunStore, atomic_write
 
 SENTINELS = ("always_pass", "always_fail", "crash", "malformed", "gold_exact")
+CHECKS = ("dataset_integrity", "counts", "replay_errors", *SENTINELS, "paper_cross_check")
+GOLD_EXACT_NOTE = ("fail_labelled_equal_to_gold counts FAIL-labelled candidates equal to gold under the "
+                   "checker's Python == (4.0 == 4, True == 1): type-coercion near misses with correct labels "
+                   "that gold_exact accepts; reported, not a failure condition")
 EXPECTED_COUNTS = {
     "tasks": {"BFCL v4": 45, "ACEBench": 50},
     "candidates": 2948,
@@ -80,13 +85,51 @@ def _as_expected(name: str, row: dict | None, cand: Candidate, gold: list) -> bo
     return status == "completed" and verdict == gold_exact_expected(cand.view_raw, gold)
 
 
+def _check_sentinel(name: str, ids: list[str], task_cands: dict[str, list[Candidate]], gold: dict[str, list],
+                    decisions: dict[str, list[dict]]) -> tuple[bool, dict]:
+    """Check sentinel `name`'s DecisionRows (verifier_id -> rows) on tasks `ids` against the known verdicts.
+
+    Passes only if there are candidates, each verifier has exactly one row per candidate of its task
+    (rows are counted, never folded by candidate, so a duplicate cannot hide) and every row is as expected.
+    """
+    mismatches, counts_off, n = [], [], 0
+    for t in ids:
+        vid = sentinel_id(name, t)
+        rows = decisions.get(vid, [])
+        n += len(task_cands[t])
+        if len(rows) != len(task_cands[t]):
+            counts_off.append({"verifier_id": vid, "rows": len(rows), "candidates": len(task_cands[t])})
+        by_cand = defaultdict(list)
+        for r in rows:
+            by_cand[r["candidate_id"]].append(r)
+        for c in task_cands[t]:
+            for row in by_cand.get(c.candidate_id) or [None]:
+                if not _as_expected(name, row, c, gold[t]):
+                    got = None if row is None else {k: row[k] for k in ("execution_status", "verdict", "error")}
+                    mismatches.append({"verifier_id": vid, "candidate_id": c.candidate_id, "got": got})
+    detail = {"tasks": len(ids), "candidates": n, "mismatches": len(mismatches),
+              "first_mismatches": mismatches[:N_SHOWN], "row_count_mismatches": len(counts_off),
+              "first_row_count_mismatches": counts_off[:N_SHOWN]}
+    return n > 0 and not mismatches and not counts_off, detail
+
+
+def _write_report(run_dir: Path, checks: list[dict], task_ids: list[str] | None) -> dict:
+    report = {"passed": all(c["passed"] for c in checks), "checks": checks, "task_ids": task_ids}
+    atomic_write(run_dir / REPORT, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    return report
+
+
 def run_e0(run_dir: Path, task_ids: list[str] | None = None, *, workers: int = 8) -> dict:
     """Run Experiment 0 in `run_dir` and write analysis/e0/e0_report.json; resumable.
 
-    Each sentinel in SENTINELS becomes a delivered verifier on every checked task (default: all)
-    and is replayed by replay_all. Returns {"passed", "checks", "task_ids"}; the checks, in order:
-    dataset_integrity, counts, replay_errors, one per sentinel, paper_cross_check.
+    Each sentinel in SENTINELS becomes a delivered verifier on every checked task (default: all;
+    an empty list is a ValueError) and is replayed by replay_all, whose ReplayInfraError from a
+    failed host preflight propagates. Returns {"passed", "checks", "task_ids"} with the checks in
+    CHECKS order. If the dataset fails verification, nothing is built or replayed: the report says
+    so, every later check is failed as skipped, and task_ids is None unless ids were given.
     """
+    if task_ids is not None and not task_ids:
+        raise ValueError("no task ids; pass None to check every task")
     run_dir = Path(run_dir).absolute()
     hf = paths.DATA_DIR / "hf"
     checks = []
@@ -98,8 +141,10 @@ def run_e0(run_dir: Path, task_ids: list[str] | None = None, *, workers: int = 8
         verify_dataset(hf)
     except DatasetIntegrityError as e:
         check("dataset_integrity", False, {"error": str(e)})
-    else:
-        check("dataset_integrity", True, {"hf_dir": str(hf)})
+        for name in CHECKS[1:]:
+            check(name, False, {"skipped": "dataset_integrity failed; nothing was built or replayed"})
+        return _write_report(run_dir, checks, None if task_ids is None else sorted(set(task_ids)))
+    check("dataset_integrity", True, {"hf_dir": str(hf)})
 
     tasks, cands = load_tasks(hf), load_candidates(hf)
     counts = {"tasks": dict(Counter(t.benchmark for t in tasks)), "candidates": len(cands),
@@ -130,29 +175,21 @@ def run_e0(run_dir: Path, task_ids: list[str] | None = None, *, workers: int = 8
         {"verifier_id": e["verifier_id"], "sentinel_ok": e["sentinel_ok"], "error": e["error"][:300]}
         for e in errors[:N_SHOWN]]})
 
-    decisions: dict[str, dict[str, dict]] = defaultdict(dict)
+    decisions: dict[str, list[dict]] = defaultdict(list)
     for r in store.rows("decisions"):
         if r["verifier_id"] in wanted:
-            decisions[r["verifier_id"]][r["candidate_id"]] = r
+            decisions[r["verifier_id"]].append(r)
     for name in SENTINELS:
-        mismatches = []
-        for t in ids:
-            vid = sentinel_id(name, t)
-            for c in task_cands[t]:
-                row = decisions[vid].get(c.candidate_id)
-                if not _as_expected(name, row, c, gold[t]):
-                    got = None if row is None else {k: row[k] for k in ("execution_status", "verdict", "error")}
-                    mismatches.append({"verifier_id": vid, "candidate_id": c.candidate_id, "got": got})
-        detail = {"tasks": len(ids), "candidates": sum(len(task_cands[t]) for t in ids),
-                  "mismatches": len(mismatches), "first_mismatches": mismatches[:N_SHOWN]}
+        passed, detail = _check_sentinel(name, ids, task_cands, gold, decisions)
         if name == "gold_exact":
             equal = Counter(c.label for t in ids for c in task_cands[t]
                             if gold_exact_expected(c.view_raw, gold[t]) == "PASS")
-            # FAIL-labelled candidates equal to gold are a label-noise signal, not a failure.
+            # FAIL-labelled candidates equal to gold differ from it only by type (4.0 vs 4, True vs 1):
+            # correctly labelled near misses that the checker's Python == accepts. Reported, never a failure.
             detail |= {"pass_labelled_equal_to_gold": equal["PASS"],
                        "pass_labelled": sum(c.label == "PASS" for t in ids for c in task_cands[t]),
-                       "fail_labelled_equal_to_gold": equal["FAIL"]}
-        check(name, not mismatches, detail)
+                       "fail_labelled_equal_to_gold": equal["FAIL"], "note": GOLD_EXACT_NOTE}
+        check(name, passed, detail)
 
     try:
         scores = {}
@@ -160,7 +197,7 @@ def run_e0(run_dir: Path, task_ids: list[str] | None = None, *, workers: int = 8
             for t in ids:
                 rows = decisions[sentinel_id(name, t)]
                 labels = {c.candidate_id: (c.label, c.candidate_class) for c in task_cands[t]}
-                scores[f"sentinel-{name}", 0, t] = score_task(list(rows.values()), labels) if rows else UNDELIVERED
+                scores[f"sentinel-{name}", 0, t] = score_task(rows, labels) if rows else UNDELIVERED
         paper_cross_check(scores, ids)
     except (AssertionError, ValueError) as e:
         check("paper_cross_check", False, {"error": f"{type(e).__name__}: {e}"})
@@ -168,9 +205,7 @@ def run_e0(run_dir: Path, task_ids: list[str] | None = None, *, workers: int = 8
         means = {m: {k: round(v, 4) for k, v in x["mean"].items()} for m, x in model_table(scores, ids).items()}
         check("paper_cross_check", True, {"percent_means": means})
 
-    report = {"passed": all(c["passed"] for c in checks), "checks": checks, "task_ids": ids}
-    atomic_write(run_dir / REPORT, (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-    return report
+    return _write_report(run_dir, checks, ids)
 
 
 def _short(detail: dict, width: int = 160) -> str:
@@ -188,15 +223,24 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
-    task_ids = [t.strip() for t in args.tasks.split(",") if t.strip()] if args.tasks else None
+    task_ids = None
+    if args.tasks is not None:
+        task_ids = [t.strip() for t in args.tasks.split(",") if t.strip()]
+        if not task_ids:
+            print(f"--tasks {args.tasks!r} lists no task ids", file=sys.stderr)
+            return 2
     with replay_lock(run_dir) as held:
         if not held:
             print(f"another replay process holds {run_dir / LOCK_NAME}; not starting", file=sys.stderr)
             return 4
-        verify_dataset(paths.DATA_DIR / "hf")
         started = time.monotonic()
-        report = run_e0(run_dir, task_ids, workers=replay_workers())
-    print(f"E0 passed: {str(report['passed']).lower()}  ({len(report['task_ids'])} tasks, "
+        try:  # run_e0 verifies the dataset itself and reports a failure as its first check
+            report = run_e0(run_dir, task_ids, workers=replay_workers())
+        except ReplayInfraError as e:  # the replay preflight failed: the host cannot be trusted
+            print(f"{e}; no verifier was replayed and no E0 report was written", file=sys.stderr)
+            return 5
+    tasks = "tasks unresolved" if report["task_ids"] is None else f"{len(report['task_ids'])} tasks"
+    print(f"E0 passed: {str(report['passed']).lower()}  ({tasks}, "
           f"{time.monotonic() - started:.0f} s; report {run_dir / REPORT})")
     for c in report["checks"]:
         print(f"  {'ok  ' if c['passed'] else 'FAIL'}  {c['name']}: {_short(c['detail'])}")
