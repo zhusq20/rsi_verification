@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 
 from rsiv.data.vb_dataset import Task
@@ -17,11 +20,15 @@ def effective_spec_sha256(spec_raw: bytes) -> str:
 
 
 def write_bundle(dest: Path, checker_source: str, task: Task, harness: dict) -> Path:
-    """Write checker.py and its manifest into a new directory `dest` (refuses an existing one)."""
+    """Write checker.py and its manifest into a new directory `dest` (refuses an existing one).
+
+    Atomic: both files go into a temp sibling that is renamed to `dest`, so a failure (e.g. a
+    harness that is not JSON-serialisable, or a full disk) never leaves a half-written bundle.
+    """
     dest = Path(dest)
-    dest.mkdir(parents=True)
+    if os.path.lexists(dest):
+        raise FileExistsError(f"bundle dir already exists: {dest}")
     raw = checker_source.encode("utf-8")
-    (dest / "checker.py").write_bytes(raw)
     manifest = {
         "schema_version": "1.0",
         "artifact_api_version": "1.0",
@@ -36,5 +43,14 @@ def write_bundle(dest: Path, checker_source: str, task: Task, harness: dict) -> 
             "spec_renderer_version": SPEC_RENDERER_VERSION,
         },
     }
-    (dest / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(dir=dest.parent, prefix=dest.name + ".tmp-"))
+    try:
+        (stage / "checker.py").write_bytes(raw)
+        (stage / "manifest.json").write_text(manifest_text)
+        os.rename(stage, dest)
+    except BaseException:
+        shutil.rmtree(stage, ignore_errors=True)
+        raise
     return dest

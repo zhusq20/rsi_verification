@@ -43,6 +43,8 @@ class SmokeResult:
 
 
 def default_deny_roots() -> list[Path]:
+    # Created first so the runs dir is denied even before any run has written to it.
+    paths.RUNS_DIR.mkdir(parents=True, exist_ok=True)
     return [p for p in (paths.DATA_DIR, paths.RUNS_DIR, Path.home() / ".apiopt") if p.exists()]
 
 
@@ -142,22 +144,26 @@ def replay(bundle: Path, task_id: str, views: Path, out: Path, deny_roots: list[
         shutil.rmtree(no_sources, ignore_errors=True)
     # Rows first: the runner also exits 2 on stale generation, and the rows say why.
     rows = _read_rows(out)
-    bad = [r for r in rows or [] if r.get("error_type") in _INFRA_ERROR_TYPES]
-    if bad:
-        raise ReplayInfraError(f"{len(bad)}/{len(rows)} rows on {task_id} have error_type="
-                               f"{bad[0]['error_type']}: {bad[0]['error']}")
-    if rc != 0 or rows is None:
-        raise ReplayInfraError(f"runner exited {rc} on {task_id} (log {log}): {_tail(log)}")
-    got = sorted(r["candidate_handle"] for r in rows)
-    if got != expected or any(r["task_handle"] != task_id for r in rows):
-        raise ReplayInfraError(f"runner candidate handles for {task_id} differ from {cand_dir} "
-                               f"({len(got)} rows, {len(expected)} candidate files)")
-    return [
-        Decision(candidate_id=r["candidate_handle"], verdict=r["verdict"],
-                 execution_status=r["execution_status"], error=r["error"],
-                 payload=_audited_payload(audit_root, r), wall_ms=r["wall_clock_ms"])
-        for r in rows
-    ]
+    try:
+        bad = [r for r in rows or [] if r.get("error_type") in _INFRA_ERROR_TYPES]
+        if bad:
+            raise ReplayInfraError(f"{len(bad)}/{len(rows)} rows on {task_id} have error_type="
+                                   f"{bad[0]['error_type']}: {bad[0]['error']}")
+        if rc != 0 or rows is None:
+            raise ReplayInfraError(f"runner exited {rc} on {task_id} (log {log}): {_tail(log)}")
+        got = sorted(r["candidate_handle"] for r in rows)
+        if got != expected or any(r["task_handle"] != task_id for r in rows):
+            raise ReplayInfraError(f"runner candidate handles for {task_id} differ from {cand_dir} "
+                                   f"({len(got)} rows, {len(expected)} candidate files)")
+        return [
+            Decision(candidate_id=r["candidate_handle"], verdict=r["verdict"],
+                     execution_status=r["execution_status"], error=r["error"],
+                     payload=_audited_payload(audit_root, r), wall_ms=r["wall_clock_ms"])
+            for r in rows
+        ]
+    except (OSError, KeyError, TypeError, ValueError) as e:
+        # A missing or malformed row field or audit file means the runner's output cannot be trusted.
+        raise ReplayInfraError(f"unreadable runner output on {task_id}: {type(e).__name__}: {e}") from e
 
 
 def smoke(bundle: Path, task: Task, deny_roots: list[Path]) -> SmokeResult:
