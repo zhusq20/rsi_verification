@@ -197,3 +197,13 @@ def test_cli_exits_5_when_the_replay_preflight_fails(runs, monkeypatch, capsys):
     assert e0.main(["--run-dir", str(runs / "e0")]) == 5
     err = capsys.readouterr().err
     assert "replay preflight on t-1" in err and "no verifier was replayed" in err
+
+
+def test_cli_refuses_a_generation_run_dir(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
+    monkeypatch.setattr(e0, "verify_dataset", lambda hf: pytest.fail("must not start"))
+    run_dir = tmp_path / "runs" / "pilot"
+    RunStore(run_dir).init({"exp_a": {}})
+    assert e0.main(["--run-dir", str(run_dir)]) == 2
+    assert "run.json" in capsys.readouterr().err
+    assert not (run_dir / "analysis").exists() and RunStore(run_dir).rows("verifiers") == []

@@ -4,7 +4,11 @@
 
 Each reviewer sees only the public task spec and the candidate payload: never an id, the label, the
 class or a verdict. Resumable: a (candidate, reviewer) pair with a final ReviewRow is not asked again.
-Exit 0: complete; 2: a reviewer was stopped; 3: items are left open (rerun to resume).
+The items are selected once, from the test stage as the report scopes it, and kept in review_items.
+Exit 0: complete; 2: a reviewer was stopped, or the run dir or an incomplete test stage was
+refused; 3: items are left open (rerun to resume) or incomplete (an answer unparseable after the
+re-ask); 4: another review process holds the run dir; 6: aborted on an unexpected error;
+130: interrupted.
 """
 from __future__ import annotations
 
@@ -13,21 +17,24 @@ import fcntl
 import json
 import re
 import sys
+import threading
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
 from rsiv import paths
+from rsiv.analysis import report
 from rsiv.data.candidates import load_candidates
-from rsiv.data.split import load_split
 from rsiv.data.vb_dataset import Task, load_tasks, verify_dataset
 from rsiv.llm import client
 from rsiv.llm.client import ChatError, ProxyGates
-from rsiv.llm.registry import load_registry
+from rsiv.llm.registry import load_registry, proxy_record
 from rsiv.paths import vendor_module
 from rsiv.replay.run import check_run_dir
+from rsiv.review.outcomes import final_answers
 from rsiv.review.select import select_items
 from rsiv.store import RunStore
 
@@ -53,6 +60,10 @@ STOPPING = ("model_unavailable", "forbidden", "bad_request")
 # Imported once here: vendor_module edits sys.path, which is not safe to do from worker threads.
 _render = vendor_module("runner_spec").render
 _FENCE = re.compile(r"```json[ \t]*\r?\n(.*?)```", re.DOTALL)
+
+
+class ReviewRefused(RuntimeError):
+    """The items cannot be selected yet: nothing was selected or asked."""
 
 
 def build_review_messages(task: Task, candidate_view_raw: bytes) -> list[dict]:
@@ -112,21 +123,33 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
     store = RunStore(run_dir)
     chat = chat_fn or client.chat
     gates = ProxyGates(cfg["concurrency"])
+    store.append("review_runs", {
+        "started_at": datetime.now(timezone.utc).isoformat(), "git_head": paths.git_head(), "reviewers": reviewers,
+        "proxies": proxy_record(proxies, {models[r].proxy for r in reviewers})})
     done = _final_keys(store)
     pending = [(i, r) for i in items for r in reviewers if (i["candidate_id"], r) not in done]
-    stopped: dict[str, str] = {}  # reviewer -> reason; set-once, seen by every worker's next item
+    # Set-once (dict.setdefault is atomic) and seen by every worker's next item.
+    stopped: dict[str, str] = {}  # reviewer -> reason
+    paused: dict[str, str] = {}   # proxy -> reason: retries exhausted there, nothing more goes through it
+    aborted: dict[str, str] = {}  # "reason" -> why this invocation sends nothing more
+    lock = threading.Lock()
+
+    def blocked(reviewer: str) -> bool:
+        return reviewer in stopped or models[reviewer].proxy in paused or "reason" in aborted
 
     def ask(item: dict, reviewer: str, messages: list[dict], n: int) -> tuple[str, str | None] | None:
         """One chat call and its ReviewRow; (response text, parse_error), or None when the chat failed."""
         model = models[reviewer]
         with gates.hold(model.proxy):
-            if reviewer in stopped:
+            if blocked(reviewer):
                 return None
             try:
                 reply = chat(proxies[model.proxy], model, messages)
             except ChatError as e:
                 if e.kind in STOPPING:
                     stopped.setdefault(reviewer, f"{e.kind} (HTTP {e.status}) via proxy {model.proxy}")
+                elif e.kind == "exhausted":  # set while the gate is held: no queued call goes out after it
+                    paused.setdefault(model.proxy, f"{reviewer}: {e}")
                 return None
         # The raw body goes to disk first: whatever fails after this paid call, the response is kept.
         raw = getattr(reply, "raw", None)
@@ -142,17 +165,25 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
         return reply.content, error
 
     def work(item: dict, reviewer: str) -> bool:
-        if reviewer in stopped:
+        if blocked(reviewer):
             return False
-        first = build_review_messages(tasks[item["task_id"]], views[item["candidate_id"]])
-        got = ask(item, reviewer, first, 0)
-        if got is None:
-            return False
-        text, error = got
-        if error:  # a parse error: one re-ask in the same conversation
-            return ask(item, reviewer, [*first, {"role": "assistant", "content": text},
-                                        {"role": "user", "content": REASK}], 1) is not None
-        return True
+        try:
+            first = build_review_messages(tasks[item["task_id"]], views[item["candidate_id"]])
+            got = ask(item, reviewer, first, 0)
+            if got is None:
+                return False
+            text, error = got
+            if error:  # a parse error: one re-ask in the same conversation
+                return ask(item, reviewer, [*first, {"role": "assistant", "content": text},
+                                            {"role": "user", "content": REASK}], 1) is not None
+            return True
+        except Exception as e:  # a bug or an I/O failure is no pair's doing: stop spending
+            with lock:
+                first_error = "reason" not in aborted
+                aborted.setdefault("reason", f"{item['candidate_id']}/{reviewer}: {type(e).__name__}: {e}")
+            if first_error:
+                traceback.print_exception(e)
+            raise
 
     finished = 0
     open_pairs: list[tuple[str, str]] = []
@@ -162,19 +193,25 @@ def _run(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn, cfg_pa
             for n, f in enumerate(as_completed(futures), 1):
                 key = futures[f]
                 try:
-                    ok = f.result()
-                except Exception as e:  # a bug or an I/O failure leaves the pair open
-                    traceback.print_exception(e)
+                    ok = not f.cancelled() and f.result()
+                except Exception:  # work() set the abort reason: no queued pair starts
                     ok = False
+                    for queued in futures:
+                        queued.cancel()
                 finished += ok
                 if not ok:
                     open_pairs.append(key)
                 print(f"[{n}/{len(futures)}] {key[1]}: {'done' if ok else 'open'}", file=sys.stderr, flush=True)
-        except BaseException:
+        except BaseException:  # KeyboardInterrupt: pairs in flight send nothing more
+            aborted.setdefault("reason", "interrupted")
             ex.shutdown(wait=False, cancel_futures=True)
             raise
+    answers = final_answers(store.rows("reviews"))
+    incomplete = [i["candidate_id"] for i in items
+                  if any(answers.get(i["candidate_id"], {}).get(r) is None for r in reviewers)]
     return {"pairs": len(pending), "finished": finished, "open": sorted(open_pairs),
-            "stopped_reviewers": dict(sorted(stopped.items()))}
+            "incomplete": incomplete, "stopped_reviewers": dict(sorted(stopped.items())),
+            "paused_proxies": dict(sorted(paused.items())), "aborted": aborted.get("reason")}
 
 
 def run_panel(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn=None, *,
@@ -182,28 +219,48 @@ def run_panel(run_dir: Path, items: list[dict], reviewers: list[str], chat_fn=No
               tasks: dict[str, Task] | None = None, views: dict[str, bytes] | None = None) -> int:
     """Ask every reviewer about every item that has no final ReviewRow yet; return the exit code.
 
-    0: every pair is final; 2: a reviewer was stopped (model_unavailable, forbidden, bad_request: its
-    remaining items stay open); 3: only open items remain (retries exhausted). `chat_fn(proxy, model,
-    messages)` defaults to client.chat. `tasks` (by task_id) and `views` (candidate view bytes by
-    candidate_id) default to the dataset. A parse error is re-asked once; both rows are kept and the
-    later one counts. A chat failure never produces a ReviewRow.
+    0: every item has a parsed final answer from every reviewer; 2: a reviewer was stopped
+    (model_unavailable, forbidden, bad_request: its remaining items stay open); 3: items are open
+    (retries exhausted: that proxy is skipped for the rest of the invocation) or incomplete (an answer
+    still unparseable after the re-ask, which is final: such an item enters no exclusion set);
+    6: aborted on an unexpected error (pairs in flight finish, nothing else is asked). Each
+    invocation appends a review_runs row (reviewers, proxies' port and declared version).
+    `chat_fn(proxy, model, messages)` defaults to client.chat. `tasks` (by task_id) and `views`
+    (candidate view bytes by candidate_id) default to the dataset. A parse error is re-asked once;
+    both rows are kept and the later one counts. A chat failure never produces a ReviewRow.
     """
     res = _run(Path(run_dir), items, reviewers, chat_fn, cfg_path, registry_path, tasks, views)
     for name, reason in res["stopped_reviewers"].items():
         print(f"stopped reviewer {name}: {reason}")
+    for proxy, reason in res["paused_proxies"].items():
+        print(f"paused proxy {proxy}: {reason}")
     if res["open"]:
         print(f"{len(res['open'])} (candidate, reviewer) pairs left open; rerun to resume")
-    return 2 if res["stopped_reviewers"] else 3 if res["open"] else 0
+    asked = [i for i in items if i["kind"] in ("flagged", "control")]
+    if res["incomplete"]:
+        unparsed = len(res["incomplete"]) - len({c for c, _ in res["open"]} & set(res["incomplete"]))
+        print(f"{len(res['incomplete'])} items incomplete of {len(asked)} ({unparsed} with an answer unparseable "
+              "after the re-ask, which is final); incomplete items enter no exclusion set")
+    if res["aborted"]:
+        print(f"aborted on an unexpected error: {res['aborted']}; fix the cause, then rerun to resume")
+        return 6
+    return 2 if res["stopped_reviewers"] else 3 if res["open"] or res["incomplete"] else 0
 
 
 def _test_items(run_dir: Path, cfg: dict) -> list[dict]:
-    """Select the items from the run's test-split decisions."""
-    store = RunStore(run_dir)
-    split = load_split()
-    test_ids = {t for t in {r["task_id"] for r in store.rows("verifiers")} if split.get(t) == "test"}
-    labels = {c.candidate_id: (c.label, c.candidate_class) for c in load_candidates(paths.DATA_DIR / "hf")}
-    return select_items(store.rows("decisions"), labels, store.rows("verifiers"), test_ids,
-                        cfg["review"]["cap"], cfg["review"]["n_controls"], cfg["seed"], with_unreviewed=True)
+    """Select the items from the test stage as the report scopes it: its models, slots < k, delivered
+    verifiers with a full decision set. ReviewRefused while the stage has open slots or unreplayed
+    verifiers: the selection is persisted once and never redone."""
+    scope, run = report.stage_rows(run_dir, "test")
+    if run.missing or run.unreplayed:
+        raise ReviewRefused(f"the test stage is not complete: {len(run.missing)} slots without a VerifierRow, "
+                            f"{len(run.unreplayed)} delivered verifiers not replayed; finish generation and "
+                            "replay first, nothing was selected")
+    usable = run.usable()
+    labels = {c: lab for cands in scope.task_cands.values() for c, lab in cands.items()}
+    return select_items([d for v in usable for d in run.decisions[v["verifier_id"]]], labels, usable,
+                        set(scope.task_cands), cfg["review"]["cap"], cfg["review"]["n_controls"], cfg["seed"],
+                        with_unreviewed=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -229,11 +286,20 @@ def main(argv: list[str] | None = None) -> int:
         cfg = yaml.safe_load(CFG_PATH.read_text())
         store = RunStore(run_dir)
         if not store.rows("review_items"):
-            store.append_many("review_items", _test_items(run_dir, cfg))
+            try:
+                store.append_many("review_items", _test_items(run_dir, cfg))
+            except ReviewRefused as e:
+                print(e, file=sys.stderr)
+                return 2
         items = store.rows("review_items")
         print(f"{sum(i['kind'] == 'flagged' for i in items)} flagged, "
               f"{sum(i['kind'] == 'control' for i in items)} control items")
-        return run_panel(run_dir, items, cfg["reviewers"])
+        try:
+            return run_panel(run_dir, items, cfg["reviewers"], cfg_path=CFG_PATH, registry_path=REGISTRY_PATH)
+        except KeyboardInterrupt:
+            print("interrupted: nothing new was asked after it; unanswered pairs stay open, rerun to resume",
+                  file=sys.stderr)
+            return 130
 
 
 if __name__ == "__main__":

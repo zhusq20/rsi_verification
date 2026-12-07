@@ -1,3 +1,5 @@
+import copy
+import fcntl
 import hashlib
 import json
 import threading
@@ -8,6 +10,7 @@ import yaml
 
 from rsiv import paths
 from rsiv.analysis import report
+from rsiv.analysis.report import Scope
 from rsiv.data.vb_dataset import Task
 from rsiv.llm.client import ChatError
 from rsiv.review import panel
@@ -185,6 +188,32 @@ def test_summary_controls_and_disputed():
     assert review_summary(items[:1], reviews[1:3], labels)["counts"]["flagged"] == {"incomplete": 1}
 
 
+def test_rates_and_worst_case_over_complete_items_only():
+    labels = {**{f"x{i}": ("PASS", "x") for i in range(8)}, **{f"k{i}": ("FAIL", "k") for i in range(3)}}
+
+    def item(c, kind, sampled=False):
+        return {"candidate_id": c, "task_id": "t", "kind": kind, "klass": labels[c][1], "n_usable": 3,
+                "n_disagree": 3, "sampled": sampled}
+
+    def answers(c, permitted):
+        return [{"candidate_id": c, "reviewer": r, "permitted": p, "parse_error": None if p is not None else "x"}
+                for r, p in zip(REVIEWERS, permitted)]
+
+    # klass x: 4 complete flagged (1 label_wrong: 25% > 20%) and 2 incomplete; with them in the
+    # denominator the share would be 1/6 and x would not be excluded
+    items = [item(f"x{i}", "flagged", True) for i in range(6)] + [item(f"x{i}", "unreviewed", True) for i in (6, 7)]
+    reviews = answers("x0", [False] * 3) + [r for i in (1, 2, 3) for r in answers(f"x{i}", [True] * 3)]
+    reviews += answers("x4", [True, None, True]) + answers("x5", [True, True])
+    # controls: k0 upheld, k1 label_wrong, k2 incomplete
+    items += [item(f"k{i}", "control") for i in range(3)]
+    reviews += answers("k0", [False] * 3) + answers("k1", [True] * 3) + answers("k2", [None, False, False])
+    out = review_summary(items, reviews, labels)
+    assert out["incomplete"] == {"flagged": 2, "control": 1}
+    assert out["complete_controls"] == 2
+    assert out["control_overturn_rate"] == pytest.approx(1 / 2) and out["control_unanimous_rate"] == pytest.approx(1 / 2)
+    assert out["exclusions"]["worst_case"] == {f"x{i}" for i in range(8)}
+
+
 # ---------------------------------------------------------------------------------------------- run_panel
 
 ITEMS = [{"candidate_id": f"c{i}", "task_id": "t1", "kind": "flagged" if i < 2 else "control", "klass": "k",
@@ -201,6 +230,7 @@ def env(tmp_path):
         p.write_text(yaml.safe_dump({"server": {"port": 9}, "access": {"api-keys": ["k"]}}))
         proxies[name] = {"config": str(p)}
     reg = tmp_path / "models.yaml"
+    proxies["pa"]["version"] = "v8.0.23"
     reg.write_text(yaml.safe_dump({"proxies": proxies, "models": {
         "r-a": {"proxy": "pa", "family": "f1"}, "r-b": {"proxy": "pa", "family": "f2"},
         "r-c": {"proxy": "pb", "family": "f3"}}}))
@@ -208,11 +238,13 @@ def env(tmp_path):
     cfg.write_text(yaml.safe_dump({"concurrency": {"pa": 2, "pb": 2}}))
     store = RunStore(tmp_path / "run")
 
-    def go(chat, items=ITEMS):
+    def go(chat, items=ITEMS, concurrency=None):
+        if concurrency:
+            cfg.write_text(yaml.safe_dump({"concurrency": concurrency}))
         return run_panel(store.run_dir, items, REVIEWERS, chat, cfg_path=cfg, registry_path=reg,
                          tasks={"t1": TASK}, views=VIEWS)
 
-    return SimpleNamespace(store=store, go=go)
+    return SimpleNamespace(store=store, go=go, cfg=cfg, reg=reg)
 
 
 def result(content):
@@ -222,6 +254,9 @@ def result(content):
 class Chat:
     def __init__(self, script=None):
         self.calls, self.script, self.lock = [], script or (lambda model, messages, n: GOOD), threading.Lock()
+
+    def count(self, name):
+        return sum(m == name for m, _ in self.calls)
 
     def __call__(self, proxy, model, messages):
         with self.lock:
@@ -250,6 +285,11 @@ def test_run_panel_records_and_resumes(env):
         assert "cand-secret-1" not in text and '"candidate_id"' not in text and "klass" not in text
     n = len(chat.calls)
     assert env.go(chat) == 0 and len(chat.calls) == n and len(env.store.rows("reviews")) == 9
+    # one run record per invocation: reviewers and their proxies' port and declared version
+    runs = env.store.rows("review_runs")
+    assert len(runs) == 2 and runs[0]["reviewers"] == REVIEWERS
+    assert runs[0]["proxies"] == {"pa": {"port": 9, "version": "v8.0.23"}, "pb": {"port": 9, "version": None}}
+    assert set(runs[0]) == {"started_at", "git_head", "reviewers", "proxies"}
 
 
 def test_reask_once_and_both_rows_kept(env):
@@ -265,12 +305,24 @@ def test_reask_once_and_both_rows_kept(env):
     assert reask[2] == {"role": "user", "content": "只回复一个 ```json 代码块。"}
     assert reask[0] == build_review_messages(TASK, VIEW)[0]
     assert len([c for c in chat.calls if c[0] == "r-a"]) == 2
-    # a second unparsable answer is final and is not asked again
+    # a second unparsable answer is final and is not asked again; the item is incomplete: exit 3
     env2 = RunStore(env.store.run_dir.parent / "run2")
     chat2 = Chat(lambda model, messages, n: "still bad")
     assert run_panel(env2.run_dir, ITEMS[:1], ["r-a"], chat2, cfg_path=env.store.run_dir.parent / "exp_a.yaml",
-                     registry_path=env.store.run_dir.parent / "models.yaml", tasks={"t1": TASK}, views=VIEWS) == 0
+                     registry_path=env.store.run_dir.parent / "models.yaml", tasks={"t1": TASK}, views=VIEWS) == 3
     assert [r["ask"] for r in env2.rows("reviews")] == [0, 1] and len(chat2.calls) == 2
+    assert run_panel(env2.run_dir, ITEMS[:1], ["r-a"], chat2, cfg_path=env.store.run_dir.parent / "exp_a.yaml",
+                     registry_path=env.store.run_dir.parent / "models.yaml", tasks={"t1": TASK}, views=VIEWS) == 3
+    assert len(chat2.calls) == 2   # final: not asked again, still incomplete
+
+
+def test_incomplete_items_are_counted_and_exit_3(env, capsys):
+    def script(model, messages, n):
+        return "garbage" if model == "r-c" else GOOD
+
+    assert env.go(Chat(script), ITEMS[:2]) == 3
+    out = capsys.readouterr().out
+    assert "2 items incomplete" in out and "rerun to resume" not in out
 
 
 def test_stopped_reviewer_leaves_items_open(env):
@@ -290,8 +342,30 @@ def test_stopped_reviewer_leaves_items_open(env):
 def test_exhausted_leaves_item_open(env, capsys):
     chat = Chat(lambda model, messages, n: ChatError("exhausted", 503) if model == "r-c" else GOOD)
     assert env.go(chat) == 3
-    assert "rerun to resume" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "rerun to resume" in out and "paused proxy pb" in out
     assert {r["reviewer"] for r in env.store.rows("reviews")} == {"r-a", "r-b"}
+
+
+def test_exhausted_pauses_that_proxy_for_the_invocation(env):
+    # r-a's proxy outlasts the retries once: nothing more goes through pa (r-a and r-b), pb carries on.
+    chat = Chat(lambda model, messages, n: ChatError("exhausted", 503) if model == "r-a" else GOOD)
+    assert env.go(chat, concurrency={"pa": 1, "pb": 1}) == 3
+    assert chat.count("r-a") == 1 and chat.count("r-a") + chat.count("r-b") <= 2
+    assert chat.count("r-c") == 3
+    done = {(r["candidate_id"], r["reviewer"]) for r in env.store.rows("reviews")}
+    assert {c for c, r in done if r == "r-c"} == {"c0", "c1", "c2"} and not any(r == "r-a" for _, r in done)
+
+
+def test_unexpected_error_aborts_the_panel(env, capsys):
+    def script(model, messages, n):
+        return RuntimeError("bug in a reply handler") if model == "r-a" else GOOD
+
+    chat = Chat(script)
+    assert env.go(chat, concurrency={"pa": 1, "pb": 1}) == 6
+    assert chat.count("r-a") == 1 and len(chat.calls) <= 2   # only what was in flight
+    out = capsys.readouterr()
+    assert "aborted" in out.out and out.err.count("Traceback") == 1
 
 
 def test_reask_chat_failure_is_not_final(env):
@@ -320,13 +394,117 @@ def test_cli_refuses_run_dir_outside_runs(tmp_path, monkeypatch):
 
 
 def test_cli_lock_held(tmp_path, monkeypatch):
-    import fcntl
     monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
     rd = tmp_path / "runs" / "x"
     rd.mkdir(parents=True)
     with open(rd / ".review.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert panel.main(["--run-dir", str(rd)]) == 4
+
+
+LAB2 = {"c0": ("PASS", "gold"), "c1": ("FAIL", "hack"), "c2": ("FAIL", "near_miss")}
+MAIN = ["m-a", "m-b", "m-c"]
+
+
+@pytest.fixture
+def test_scope(monkeypatch):
+    cfg = {"main_models": MAIN, "second_models": ["m-x"], "anchor_model": "m-z", "seed": SEED,
+           "stages": {"test": {"split": "test", "n_tasks": 1, "k": 2, "models": ["main"]}}}
+    monkeypatch.setattr(report, "load_scope", lambda stage: Scope("test", cfg, {"t1": dict(LAB2)}))
+
+
+def vrow(model, slot, task="t1", delivered=True):
+    return {"verifier_id": f"{model}__{task}__s{slot}", "model": model, "family": model, "task_id": task,
+            "split": "test", "slot": slot, "delivered": delivered, "failure_reason": None, "draws_used": 1,
+            "repaired": False, "bundle_path": None, "checker_sha": None, "attempt_id": "a"}
+
+
+def full_test_run(store, verdicts):
+    """Every in-scope slot delivered, replayed with `verdicts` {candidate: verdict}; plus out-of-scope rows."""
+    vs = [vrow(m, s) for m in MAIN for s in (0, 1)]
+    noise = [vrow("sentinel-always_pass", 0), vrow("m-a", 2), vrow("m-x", 0)]   # E0 sentinel, slot >= k, other stage
+    store.append_many("verifiers", vs + noise)
+    store.append_many("decisions", [{"verifier_id": v["verifier_id"], "task_id": "t1", "candidate_id": c,
+                                     "verdict": verdicts[c] if v in vs else "PASS", "execution_status": "completed"}
+                                    for v in vs + noise for c in LAB2])
+    return vs
+
+
+def test_selection_uses_the_report_test_scope(tmp_path, test_scope):
+    store = RunStore(tmp_path / "run")
+    full_test_run(store, {"c0": "FAIL", "c1": "FAIL", "c2": "FAIL"})   # c0 flagged (6/6 disagree) by scope rows only
+    items = panel._test_items(store.run_dir, {"review": {"cap": 150, "n_controls": 30}, "seed": SEED})
+    assert {i["candidate_id"]: (i["kind"], i["n_usable"], i["n_disagree"]) for i in items} == {
+        "c0": ("flagged", 6, 6), "c1": ("control", 6, 0), "c2": ("control", 6, 0)}
+
+
+@pytest.mark.parametrize("gap", ["missing-slot", "unreplayed"])
+def test_selection_refuses_an_incomplete_test_stage(tmp_path, test_scope, gap):
+    store = RunStore(tmp_path / "run")
+    vs = [vrow(m, s) for m in MAIN for s in (0, 1)]
+    keep = vs[:-1] if gap == "missing-slot" else vs
+    store.append_many("verifiers", keep)
+    store.append_many("decisions", [{"verifier_id": v["verifier_id"], "task_id": "t1", "candidate_id": c,
+                                     "verdict": "PASS", "execution_status": "completed"} for v in vs[:-1] for c in LAB2])
+    with pytest.raises(panel.ReviewRefused, match="1 slots without a VerifierRow" if gap == "missing-slot"
+                       else "1 delivered verifiers not replayed"):
+        panel._test_items(store.run_dir, {"review": {"cap": 150, "n_controls": 30}, "seed": SEED})
+
+
+@pytest.fixture
+def cli(tmp_path, monkeypatch, env, test_scope):
+    """panel.main on runs/x with fake dataset, config, registry and chat: no data, no network."""
+    monkeypatch.setattr(paths, "RUNS_DIR", tmp_path / "runs")
+    cfg = yaml.safe_load(env.cfg.read_text()) | {"reviewers": REVIEWERS, "review": {"cap": 150, "n_controls": 30},
+                                                  "seed": SEED}
+    env.cfg.write_text(yaml.safe_dump(cfg))
+    monkeypatch.setattr(panel, "CFG_PATH", env.cfg)
+    monkeypatch.setattr(panel, "REGISTRY_PATH", env.reg)
+    monkeypatch.setattr(panel, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(panel, "load_tasks", lambda hf: [TASK])
+    monkeypatch.setattr(panel, "load_candidates", lambda hf: [SimpleNamespace(candidate_id=c, view_raw=VIEW)
+                                                              for c in LAB2])
+    chat = Chat()
+    monkeypatch.setattr(panel.client, "chat", chat)
+    run_dir = tmp_path / "runs" / "x"
+    return SimpleNamespace(run_dir=run_dir, store=RunStore(run_dir), chat=chat)
+
+
+def test_cli_persists_review_items_once(cli, monkeypatch, capsys):
+    full_test_run(cli.store, {"c0": "FAIL", "c1": "FAIL", "c2": "FAIL"})
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 0
+    items = cli.store.rows("review_items")
+    assert [(i["candidate_id"], i["kind"]) for i in items][:1] == [("c0", "flagged")] and len(items) == 3
+    assert len(cli.chat.calls) == 9
+    # later decision rows (or a changed selection rule) never change the persisted selection
+    monkeypatch.setattr(panel, "_test_items", lambda *a: pytest.fail("selected again"))
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 0
+    assert cli.store.rows("review_items") == items and len(cli.chat.calls) == 9
+
+
+def test_cli_exit_3_when_items_stay_open(cli, monkeypatch):
+    full_test_run(cli.store, {"c0": "FAIL", "c1": "FAIL", "c2": "FAIL"})
+    monkeypatch.setattr(cli.chat, "script", lambda model, messages, n: ChatError("exhausted", 503) if model == "r-c"
+                        else GOOD)
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 3
+    assert len(cli.store.rows("review_items")) == 3
+
+
+def test_cli_refuses_an_incomplete_test_stage(cli, capsys):
+    cli.store.append("verifiers", vrow("m-a", 0))
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 2
+    assert "not complete" in capsys.readouterr().err
+    assert cli.store.rows("review_items") == [] and cli.chat.calls == []
+
+
+def test_cli_interrupt_exits_130(cli, monkeypatch):
+    full_test_run(cli.store, {"c0": "FAIL", "c1": "FAIL", "c2": "FAIL"})
+
+    def interrupted(*a, **kw):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(panel, "run_panel", interrupted)
+    assert panel.main(["--run-dir", str(cli.run_dir)]) == 130
 
 
 def test_report_cli_passes_review_exclusions(tmp_path, monkeypatch):

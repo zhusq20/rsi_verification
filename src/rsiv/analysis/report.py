@@ -141,6 +141,12 @@ def _collect(store: RunStore, scope: Scope) -> _Run:
     return run
 
 
+def stage_rows(run_dir: Path, stage: str) -> tuple[Scope, _Run]:
+    """`stage`'s scope and the run dir's rows restricted to it, exactly as the report reads them."""
+    scope = load_scope(stage)
+    return scope, _collect(RunStore(run_dir), scope)
+
+
 # --------------------------------------------------------------------------------------- single verifier
 
 def _scorable(labels: dict[str, tuple[str, str]]) -> bool:

@@ -4,7 +4,8 @@
 {% if not ix.review_items and not ix.reviews %}<p>no label review yet</p>{% else %}
 {% if ix.review_error %}<p class="stale">{{ ix.review_error }}</p>{% endif %}
 {% if summary %}
-<p>control overturn rate: {{ summary.control_overturn_rate|pct }}; control unanimous rate: {{ summary.control_unanimous_rate|pct }}</p>
+<p>control overturn rate: {{ summary.control_overturn_rate|pct }}; control unanimous rate: {{ summary.control_unanimous_rate|pct }}
+(over {{ summary.complete_controls }} complete controls; incomplete: {{ summary.incomplete.control }} controls, {{ summary.incomplete.flagged }} flagged)</p>
 <p>outcome counts: {{ summary.counts|pretty }}</p>
 <h2>Exclusion sets</h2>
 <table><tr><th>set</th><th>candidates</th></tr>

@@ -223,6 +223,10 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         print(e, file=sys.stderr)
         return 2
+    if (run_dir / "run.json").exists():  # its sentinel verifiers would enter that run's tables
+        print(f"{run_dir} has a run.json: it is a generation run dir; E0 needs a run dir of its own",
+              file=sys.stderr)
+        return 2
     task_ids = None
     if args.tasks is not None:
         task_ids = [t.strip() for t in args.tasks.split(",") if t.strip()]

@@ -141,6 +141,7 @@ def test_task_page(client):
 def test_review_page(client):
     t = client.get("/review").text
     assert "c2" in t and "label_wrong" in t and "overturn" in t
+    assert "over 0 complete controls; incomplete: 0 controls, 0 flagged" in t
 
 
 def test_no_review_yet(tmp_path):
