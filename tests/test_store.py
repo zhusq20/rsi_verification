@@ -100,6 +100,34 @@ def test_concurrent_appends(tmp_path):
     assert len(s.rows("t")) == 1600
 
 
+def test_append_many_keeps_each_batch_together(tmp_path):
+    s = RunStore(tmp_path)
+    s.append("t", {"i": -1, "j": 0})
+    s.append_many("t", [])
+
+    def work(i):
+        for _ in range(20):
+            s.append_many("t", [{"i": i, "j": j} for j in range(30)])
+
+    ts = [threading.Thread(target=work, args=(i,)) for i in range(8)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    rows = s.rows("t")
+    assert rows[0] == {"i": -1, "j": 0} and len(rows) == 1 + 8 * 20 * 30
+    for k in range(1, len(rows), 30):
+        batch = rows[k:k + 30]
+        assert batch == [{"i": batch[0]["i"], "j": j} for j in range(30)]
+
+
+def test_append_many_truncates_a_torn_tail_first(tmp_path):
+    RunStore(tmp_path).append("t", {"a": 1})
+    with open(tmp_path / "t.jsonl", "a") as f:
+        f.write('{"a": 2')
+    s = RunStore(tmp_path)
+    s.append_many("t", [{"a": 3}, {"a": 4}])
+    assert s.rows("t") == [{"a": 1}, {"a": 3}, {"a": 4}]
+
+
 def test_init_conflict(tmp_path):
     s = RunStore(tmp_path / "r")
     s.init({"a": 1})
@@ -128,6 +156,9 @@ def test_replay_out_never_in_use(tmp_path):
     assert s.replay_out("v").name == "v.r2.jsonl"
     a.with_name("v.r2.jsonl.decisions").write_text("")
     assert s.replay_out("v").name == "v.r3.jsonl"
+    # A runner that died before writing any output still leaves its log, which replay refuses to reuse.
+    a.with_name("v.r3.log").write_text("")
+    assert s.replay_out("v").name == "v.r4.jsonl"
 
 
 @pytest.mark.parametrize("bad", ["a/b", "a\0b", ".", ".."])

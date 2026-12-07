@@ -19,6 +19,10 @@ from rsiv.data.views import build_smoke_views
 
 RUNNER = paths.VENDOR_RUNTIME / "pipeline" / "runner.py"
 _INFRA_ERROR_TYPES = ("infrastructure", "stale_generation")
+# Outer bound on one runner process. The runner itself kills each candidate run after 60 s
+# (runner.py WALL_CLOCK) and, with --workers 1, runs a task's candidates one after another.
+RUNNER_TIMEOUT_BASE_S = 120
+RUNNER_TIMEOUT_PER_CANDIDATE_S = 60
 
 
 class ReplayInfraError(RuntimeError):
@@ -112,7 +116,9 @@ def replay(bundle: Path, task_id: str, views: Path, out: Path, deny_roots: list[
     """Run `bundle` on every candidate in views/public/<task_id>/candidates/.
 
     Writes the runner's rows to `out`, its audit dir to `<out>.decisions` and its console
-    output to `out.with_suffix(".log")`; refuses to start if any of them exists.
+    output to `out.with_suffix(".log")`; refuses to start if any of them exists. Each verdict is
+    the audited payload's. Raises ReplayInfraError when no decision can be trusted, including when
+    the runner outlives RUNNER_TIMEOUT_BASE_S + RUNNER_TIMEOUT_PER_CANDIDATE_S per candidate.
     """
     if not deny_roots:
         raise ValueError("deny_roots is empty; the runner would fall back to its built-in defaults")
@@ -136,9 +142,14 @@ def replay(bundle: Path, task_id: str, views: Path, out: Path, deny_roots: list[
     try:
         argv = [sys.executable, str(RUNNER), str(staged), "--views", str(views), "--task", task_id,
                 "--workers", "1", "--out", str(out)]
+        timeout = RUNNER_TIMEOUT_BASE_S + RUNNER_TIMEOUT_PER_CANDIDATE_S * len(expected)
         with open(log, "xb") as fh:
-            rc = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT,
-                                env=_child_env(deny_roots, no_sources)).returncode
+            try:
+                rc = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT,
+                                    env=_child_env(deny_roots, no_sources), timeout=timeout).returncode
+            except subprocess.TimeoutExpired as e:
+                # The runner is killed; bwrap runs with --die-with-parent, so its sandbox goes too.
+                raise ReplayInfraError(f"runner timed out after {timeout:g} s on {task_id} (log {log})") from e
     finally:
         shutil.rmtree(staged, ignore_errors=True)
         shutil.rmtree(no_sources, ignore_errors=True)
@@ -155,12 +166,18 @@ def replay(bundle: Path, task_id: str, views: Path, out: Path, deny_roots: list[
         if got != expected or any(r["task_handle"] != task_id for r in rows):
             raise ReplayInfraError(f"runner candidate handles for {task_id} differ from {cand_dir} "
                                    f"({len(got)} rows, {len(expected)} candidate files)")
-        return [
-            Decision(candidate_id=r["candidate_handle"], verdict=r["verdict"],
-                     execution_status=r["execution_status"], error=r["error"],
-                     payload=_audited_payload(audit_root, r), wall_ms=r["wall_clock_ms"])
-            for r in rows
-        ]
+        decisions = []
+        for r in rows:
+            payload = _audited_payload(audit_root, r)
+            # The verdict is the audited payload's; the runner row's copy of it must agree.
+            verdict = payload["verdict"] if payload is not None else None
+            if verdict != r["verdict"]:
+                raise ReplayInfraError(f"runner row verdict {r['verdict']!r} differs from the audited payload "
+                                       f"verdict {verdict!r} for {r['candidate_handle']} on {task_id}")
+            decisions.append(Decision(candidate_id=r["candidate_handle"], verdict=verdict,
+                                      execution_status=r["execution_status"], error=r["error"],
+                                      payload=payload, wall_ms=r["wall_clock_ms"]))
+        return decisions
     except (OSError, KeyError, TypeError, ValueError) as e:
         # A missing or malformed row field or audit file means the runner's output cannot be trusted.
         raise ReplayInfraError(f"unreadable runner output on {task_id}: {type(e).__name__}: {e}") from e

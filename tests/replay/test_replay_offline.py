@@ -2,6 +2,7 @@
 import hashlib
 import json
 import subprocess
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -70,9 +71,14 @@ def row(**over):
     return r
 
 
-def fake_runner(the_row: dict, audit_bytes: bytes | None):
-    """Stands in for the vendored runner: writes one row and (optionally) its audit file."""
+def fake_runner(the_row: dict, audit_bytes: bytes | None, seen: dict | None = None):
+    """Stands in for the vendored runner: writes one row and (optionally) its audit file.
+
+    Records subprocess.run's keyword arguments in `seen`.
+    """
     def run(argv, **kw):
+        if seen is not None:
+            seen.update(kw)
         out = Path(argv[argv.index("--out") + 1])
         audit_root = Path(f"{out}.decisions")
         audit_root.mkdir()
@@ -83,19 +89,54 @@ def fake_runner(the_row: dict, audit_bytes: bytes | None):
                 r["decision_audit"]["sha256"] = hashlib.sha256(audit_bytes).hexdigest()
         out.write_text(json.dumps(r) + "\n")
         return subprocess.CompletedProcess(argv, 0)
-    return SimpleNamespace(run=run, DEVNULL=subprocess.DEVNULL, STDOUT=subprocess.STDOUT)
+    return SimpleNamespace(run=run, DEVNULL=subprocess.DEVNULL, STDOUT=subprocess.STDOUT,
+                           TimeoutExpired=subprocess.TimeoutExpired)
 
 
-def replay_with(tmp_path, monkeypatch, the_row, audit_bytes):
-    monkeypatch.setattr(bridge, "subprocess", fake_runner(the_row, audit_bytes))
+def replay_with(tmp_path, monkeypatch, the_row, audit_bytes, seen=None):
+    monkeypatch.setattr(bridge, "subprocess", fake_runner(the_row, audit_bytes, seen))
     views = build_smoke_views(tmp_path / "views", TASK)
     b = write_bundle(tmp_path / "b", "print(1)\n", TASK, {})
     return replay(b, "t-1", views, tmp_path / "out.jsonl", [tmp_path])
 
 
 def test_fake_runner_positive_control(tmp_path, monkeypatch):
-    [d] = replay_with(tmp_path, monkeypatch, row(), json.dumps(AUDIT).encode())
+    seen = {}
+    [d] = replay_with(tmp_path, monkeypatch, row(), json.dumps(AUDIT).encode(), seen)
     assert (d.candidate_id, d.verdict, d.payload) == (SMOKE_CANDIDATE_ID, "FAIL", {"verdict": "FAIL"})
+    assert seen["timeout"] == 120 + 60 * 1  # one candidate
+
+
+def test_errored_row_has_no_verdict(tmp_path, monkeypatch):
+    the_row = row(verdict=None, execution_status="error", error="NONZERO_EXIT(1): boom")
+    [d] = replay_with(tmp_path, monkeypatch, the_row,
+                      json.dumps({**AUDIT, "verifier_payload_untrusted": None}).encode())
+    assert (d.verdict, d.execution_status, d.payload) == (None, "error", None)
+
+
+@pytest.mark.parametrize("row_verdict,payload", [
+    pytest.param("FAIL", {"verdict": "PASS"}, id="payload-passes-row-fails"),
+    pytest.param("PASS", None, id="row-passes-without-payload"),
+    pytest.param(None, {"verdict": "FAIL"}, id="payload-verdict-row-none"),
+])
+def test_row_verdict_must_match_audited_payload(tmp_path, monkeypatch, row_verdict, payload):
+    audit = json.dumps({**AUDIT, "verifier_payload_untrusted": payload}).encode()
+    with pytest.raises(ReplayInfraError, match="verdict"):
+        replay_with(tmp_path, monkeypatch, row(verdict=row_verdict), audit)
+
+
+def test_runner_timeout_is_infra_error(tmp_path, monkeypatch):
+    hang = tmp_path / "hang.py"
+    hang.write_text("import time\ntime.sleep(60)\n")
+    monkeypatch.setattr(bridge, "RUNNER", hang)
+    monkeypatch.setattr(bridge, "RUNNER_TIMEOUT_BASE_S", 0.5)
+    monkeypatch.setattr(bridge, "RUNNER_TIMEOUT_PER_CANDIDATE_S", 0)
+    views = build_smoke_views(tmp_path / "views", TASK)
+    b = write_bundle(tmp_path / "b", "print(1)\n", TASK, {})
+    started = time.monotonic()
+    with pytest.raises(ReplayInfraError, match="timed out"):
+        replay(b, "t-1", views, tmp_path / "out.jsonl", [tmp_path])
+    assert time.monotonic() - started < 30
 
 
 @pytest.mark.parametrize("the_row,audit_bytes", [

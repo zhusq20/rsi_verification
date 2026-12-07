@@ -25,7 +25,8 @@ def _check_vid(verifier_id: str) -> None:
         raise ValueError(f"invalid verifier_id: {verifier_id!r}")
 
 
-def _atomic_write(path: Path, data: bytes) -> None:
+def atomic_write(path: Path, data: bytes) -> None:
+    """Write `data` to `path` through an fsynced temp sibling and os.replace: never half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
     try:
@@ -68,7 +69,7 @@ class RunStore:
             "config_sha256": sha,
             "created": datetime.now(timezone.utc).isoformat(),
         }
-        _atomic_write(path, json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
+        atomic_write(path, json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
 
     def _table_path(self, table: str) -> Path:
         _check_table(table)
@@ -99,15 +100,21 @@ class RunStore:
                 os.fsync(f.fileno())
 
     def append(self, table: str, row: dict) -> None:
+        self.append_many(table, [row])
+
+    def append_many(self, table: str, rows: list[dict]) -> None:
+        """Append `rows` with one write and one fsync, so they stay together in the table."""
         path = self._table_path(table)
-        line = (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
+        data = b"".join((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8") for row in rows)
+        if not data:
+            return
         with self._lock(table):
             path.parent.mkdir(parents=True, exist_ok=True)
             if table not in self._repaired:
                 self._truncate_torn_tail(path)
                 self._repaired.add(table)
             with open(path, "ab") as f:
-                f.write(line)
+                f.write(data)
                 f.flush()
                 os.fsync(f.fileno())
 
@@ -134,7 +141,7 @@ class RunStore:
         sha = hashlib.sha256(raw).hexdigest()
         path = self._blob_path(sha)
         if not path.exists():
-            _atomic_write(path, gzip.compress(raw, mtime=0))
+            atomic_write(path, gzip.compress(raw, mtime=0))
         return sha
 
     def get_text(self, sha: str) -> str:
@@ -150,12 +157,13 @@ class RunStore:
         return self.run_dir / "bundles" / verifier_id
 
     def replay_out(self, verifier_id: str) -> Path:
+        """A replay output path none of whose files (bridge.replay's out, .decisions, .log) exist."""
         _check_vid(verifier_id)
         d = self.run_dir / "replays"
         d.mkdir(parents=True, exist_ok=True)
         n = 0
         while True:
-            name = f"{verifier_id}.jsonl" if n == 0 else f"{verifier_id}.r{n}.jsonl"
-            if not (d / name).exists() and not (d / (name + ".decisions")).exists():
-                return d / name
+            out = d / (f"{verifier_id}.jsonl" if n == 0 else f"{verifier_id}.r{n}.jsonl")
+            if not any(os.path.lexists(p) for p in (out, f"{out}.decisions", out.with_suffix(".log"))):
+                return out
             n += 1

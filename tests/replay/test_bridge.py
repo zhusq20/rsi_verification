@@ -10,7 +10,7 @@ import pytest
 from rsiv.data.views import SMOKE_CANDIDATE_ID, build_smoke_views
 from rsiv.replay.bridge import ReplayInfraError, default_deny_roots, replay, smoke
 from rsiv.replay.bundle import write_bundle
-from rsiv.replay.sentinels import SOURCES, gold_exact_source
+from rsiv.replay.sentinels import SOURCES, gold_exact_expected, gold_exact_source
 
 pytestmark = [pytest.mark.needs_data, pytest.mark.needs_bwrap]
 
@@ -128,7 +128,7 @@ def test_gold_exact(two_tasks, views, cands, tmp_path):
     for t in two_tasks:
         tc = task_cands(cands, t)
         gold = next(c for c in tc if c.candidate_class == "gold")
-        expected = {c.candidate_id: "PASS" if parsed(c) == parsed(gold) else "FAIL" for c in tc}
+        expected = {c.candidate_id: gold_exact_expected(c.view_raw, parsed(gold)) for c in tc}
         assert expected[gold.candidate_id] == "PASS" and "FAIL" in expected.values()
         b = write_bundle(tmp_path / "gold" / t.task_id, gold_exact_source(parsed(gold)), t, {"model": "sentinel"})
         ds = replay(b, t.task_id, views, tmp_path / f"gold_{t.task_id}.jsonl", default_deny_roots())
