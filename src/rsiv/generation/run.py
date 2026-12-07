@@ -15,6 +15,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import traceback
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -34,6 +35,7 @@ from rsiv.llm.registry import ModelSpec, Proxy, load_registry
 from rsiv.replay import bridge
 from rsiv.replay.bridge import ReplayInfraError, default_deny_roots
 from rsiv.replay.bundle import write_bundle
+from rsiv.replay.sentinels import SOURCES
 from rsiv.store import RunStore
 
 CFG_PATH = paths.REPO / "configs/exp_a.yaml"
@@ -56,6 +58,10 @@ class InfraPause(Exception):
     def __init__(self, reason: str):
         super().__init__(reason)
         self.reason = reason
+
+
+class SandboxPreflightError(RuntimeError):
+    """The sandbox could not run a known-good checker, so no model was called."""
 
 
 def verifier_id(model: str, task_id: str, slot: int) -> str:
@@ -177,6 +183,21 @@ def _stage_models(cfg: dict, spec: dict, registry: dict[str, ModelSpec]) -> list
     return [registry[n] for n in names]
 
 
+def _preflight(task: Task, smoke_fn, deny_roots: list[Path]) -> None:
+    """Smoke the always_fail sentinel once, so a broken sandbox costs no model call."""
+    with tempfile.TemporaryDirectory(prefix="rsiv-preflight-") as tmp:
+        bundle = write_bundle(Path(tmp) / "always_fail", SOURCES["always_fail"], task,
+                              {"model": "sentinel:always_fail"})
+        try:
+            result = smoke_fn(bundle, task, deny_roots)
+        except ReplayInfraError as e:
+            raise SandboxPreflightError(f"sandbox preflight on {task.task_id}: {e}") from e
+    if not (result.ok and result.verdict == "FAIL"):
+        raise SandboxPreflightError(
+            f"sandbox preflight on {task.task_id}: the always_fail sentinel gave ok={result.ok} "
+            f"verdict={result.verdict} error={result.error}")
+
+
 def _git_head() -> str | None:
     try:
         out = subprocess.run(["git", "-C", str(paths.REPO), "rev-parse", "HEAD"],
@@ -190,11 +211,15 @@ def run_stage(stage: str, run_dir: Path, cfg_path: Path = CFG_PATH, chat_fn=None
               registry_path: Path = REGISTRY_PATH) -> dict:
     """Generate every slot of `stage` that has no VerifierRow in `run_dir`; return a summary.
 
+    Before any model call, one always_fail sentinel smoke checks the sandbox (SandboxPreflightError).
     StopModel cancels the model's slots that have not started; InfraPause leaves its slot open.
-    Neither writes a VerifierRow, so rerunning the stage resumes exactly the unrecorded slots.
+    Retries exhausted on a proxy pause that proxy, and a smoke infrastructure error pauses every
+    model (the sandbox is shared): paused slots are not started and no further call is sent through
+    a paused proxy or while the sandbox is paused; they stay open. Nothing here writes a
+    VerifierRow, so rerunning the stage resumes exactly the unrecorded slots.
     Summary: slots, already_recorded, delivered and undelivered (this invocation), open_slots
     {verifier_id: reason}, stopped_models {model: reason}, cancelled (the stopped models'
-    unrecorded slots).
+    unrecorded slots), paused_proxies {proxy: reason}, sandbox_paused (reason or None).
     """
     cfg = yaml.safe_load(Path(cfg_path).read_text())
     if stage not in cfg["stages"]:
@@ -233,17 +258,46 @@ def run_stage(stage: str, run_dir: Path, cfg_path: Path = CFG_PATH, chat_fn=None
     chat = chat_fn or client.chat
     smoke = smoke_fn or bridge.smoke
     deny = default_deny_roots()
-    stopped: dict[str, str] = {}
+    if pending:
+        _preflight(tasks[0], smoke, deny)
+    # Shared with the workers; dict.setdefault is atomic, so the first reason wins.
+    stopped: dict[str, str] = {}         # model -> reason
+    paused_proxies: dict[str, str] = {}  # proxy -> reason
+    sandbox: dict[str, str] = {}         # "paused" -> reason
+
+    def blocked(model: ModelSpec) -> str | None:
+        if "paused" in sandbox:
+            return f"sandbox paused: {sandbox['paused']}"
+        if model.proxy in paused_proxies:
+            return f"proxy {model.proxy} paused: {paused_proxies[model.proxy]}"
+        return None
 
     def gated_chat(proxy, model, messages):
         with gates.hold(model.proxy):
-            return chat(proxy, model, messages)
+            if why := blocked(model):  # a slot already in flight sends nothing more after a pause
+                raise InfraPause(f"call not sent, {why}")
+            try:
+                return chat(proxy, model, messages)
+            except ChatError as e:
+                if e.kind == "exhausted":
+                    # Set while the gate is still held: no call queued on this proxy goes out after it.
+                    paused_proxies.setdefault(model.proxy, f"{model.name}: {e}")
+                raise
+
+    def watched_smoke(bundle, task, deny_roots):
+        try:
+            return smoke(bundle, task, deny_roots)
+        except ReplayInfraError as e:
+            sandbox.setdefault("paused", str(e))
+            raise
 
     def work(m: ModelSpec, t: Task, s: int) -> dict | None:
         if m.name in stopped:
             return None
+        if why := blocked(m):
+            raise InfraPause(f"not started, {why}")
         try:
-            return generate_slot(m, t, spec["split"], s, store, gated_chat, smoke, cfg["max_redraws"],
+            return generate_slot(m, t, spec["split"], s, store, gated_chat, watched_smoke, cfg["max_redraws"],
                                  proxy=proxies[m.proxy], deny_roots=deny)
         except StopModel as e:
             stopped.setdefault(m.name, e.reason)  # seen by every worker's next slot
@@ -283,13 +337,19 @@ def run_stage(stage: str, run_dir: Path, cfg_path: Path = CFG_PATH, chat_fn=None
             "already_recorded": len(slots) - len(pending), **counts,
             "open_slots": dict(sorted(open_slots.items())),
             "stopped_models": dict(sorted(stopped.items())),
-            "cancelled": sorted(cancelled)}
+            "cancelled": sorted(cancelled),
+            "paused_proxies": dict(sorted(paused_proxies.items())),
+            "sandbox_paused": sandbox.get("paused")}
 
 
 def exit_code(summary: dict) -> int:
     """Print what is left to do. 0: all recorded; 2: a model was stopped; 3: only open slots remain."""
     code = 0
     if summary["open_slots"]:
+        for proxy, reason in summary.get("paused_proxies", {}).items():
+            print(f"paused proxy {proxy}: {reason}")
+        if summary.get("sandbox_paused"):
+            print(f"sandbox paused: {summary['sandbox_paused']}")
         print(f"{len(summary['open_slots'])} slots left open; rerun to resume")
         code = 3
     if summary["stopped_models"]:
@@ -314,7 +374,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"another generation process holds {lock_path}; not starting", file=sys.stderr)
             return 4
         verify_dataset(paths.DATA_DIR / "hf")
-        summary = run_stage(args.stage, args.run_dir)
+        try:
+            summary = run_stage(args.stage, args.run_dir)
+        except SandboxPreflightError as e:
+            print(f"{e}; no model was called", file=sys.stderr)
+            return 5
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return exit_code(summary)
 

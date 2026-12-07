@@ -14,6 +14,7 @@ import pytest
 import yaml
 
 from rsiv import paths
+from rsiv.data.split import load_split, stage_tasks
 from rsiv.data.vb_dataset import Task
 from rsiv.generation import run
 from rsiv.generation.prompt import PROMPT_TEMPLATE_SHA, build_generation_messages, build_repair_messages
@@ -63,9 +64,10 @@ def failed(error="NONZERO_EXIT: Traceback (most recent call last): KeyError: 'ca
 class Chat:
     """chat_fn fake. Per model name, a script of replies or exceptions; its last entry repeats."""
 
-    def __init__(self, scripts=None, delay=0.0):
+    def __init__(self, scripts=None, delay=0.0, delays=None):
         self.scripts = {k: list(v) for k, v in (scripts or {}).items()}
         self.delay = delay
+        self.delays = delays or {}  # per model name, overrides delay
         self.calls = []    # (model name, messages)
         self.proxies = []  # (model.proxy, proxy passed in)
         self.inflight = defaultdict(int)
@@ -80,7 +82,7 @@ class Chat:
             self.peak[model.proxy] = max(self.peak[model.proxy], self.inflight[model.proxy])
             script = self.scripts.setdefault(model.name, [reply()])
             step = script.pop(0) if len(script) > 1 else script[0]
-        time.sleep(self.delay)
+        time.sleep(self.delays.get(model.name, self.delay))
         with self.lock:
             self.inflight[model.proxy] -= 1
         if isinstance(step, Exception):
@@ -97,11 +99,13 @@ class Smoke:
     def __init__(self, *script):
         self.script = list(script) or [PASSED]
         self.calls = []  # (bundle, deny_roots)
+        self.seen = []   # (task_id, checker source)
         self.lock = threading.Lock()
 
     def __call__(self, bundle, task, deny_roots):
         with self.lock:
             self.calls.append((Path(bundle), list(deny_roots)))
+            self.seen.append((task.task_id, (Path(bundle) / "checker.py").read_text()))
             step = self.script.pop(0) if len(self.script) > 1 else self.script[0]
         if isinstance(step, Exception):
             raise step
@@ -340,22 +344,77 @@ def test_model_unavailable_stops_model(env):
 
 @pytest.mark.needs_data
 def test_exhausted_retries_leave_slot_open(env):
+    # m-b1's first call outlasts the retries: it and every other slot on proxy pb stay open.
     chat = Chat({"m-b1": [ChatError("exhausted", 503, message="after 8 tries"), reply()]})
-    first = env.run(chat=chat)
-    [vid] = first["open_slots"]
-    assert vid.startswith("m-b1__") and "exhausted" in first["open_slots"][vid]
+    cfg = env.configure(concurrency={"pa": 1, "pb": 1})
+    first = env.run(chat=chat, cfg=cfg)
+    assert chat.count("m-b1") == 1
+    assert len(first["open_slots"]) == 4 and all(v.startswith("m-b1__") for v in first["open_slots"])
+    assert list(first["paused_proxies"]) == ["pb"] and "exhausted" in first["paused_proxies"]["pb"]
     assert (first["stopped_models"], first["cancelled"]) == ({}, [])
     rows = env.store.rows("verifiers")
-    assert len(rows) == 7 and all(r["delivered"] for r in rows)
-    assert vid not in {r["verifier_id"] for r in rows}
+    assert sorted(r["model"] for r in rows) == ["m-a1"] * 4 and all(r["delivered"] for r in rows)
     assert run.exit_code(first) == 3
 
     chat2 = Chat()
-    second = env.run(chat=chat2)
-    assert [name for name, _ in chat2.calls] == ["m-b1"]
-    assert (second["already_recorded"], second["delivered"], second["open_slots"]) == (7, 1, {})
-    assert vid in {r["verifier_id"] for r in env.store.rows("verifiers")}
+    second = env.run(chat=chat2, cfg=cfg)
+    assert [name for name, _ in chat2.calls] == ["m-b1"] * 4
+    assert (second["already_recorded"], second["delivered"], second["open_slots"]) == (4, 4, {})
+    assert second["paused_proxies"] == {}
+    assert set(first["open_slots"]) <= {r["verifier_id"] for r in env.store.rows("verifiers")}
     assert run.exit_code(second) == 0
+
+
+@pytest.mark.needs_data
+def test_exhausted_proxy_pauses_that_proxy_only(env):
+    # Every call through pa exhausts its retries, slowly: meanwhile the other worker finishes a pb
+    # slot and starts the next pa slot, which queues at pa's gate (limit 1). Once the first call
+    # fails, that queued call is never sent, no further pa slot starts, and pb carries on.
+    chat = Chat({"m-a1": [ChatError("exhausted", 503, message="after 8 tries")]}, delays={"m-a1": 0.5})
+    cfg = env.configure(concurrency={"pa": 1, "pb": 1},
+                        stages={"pilot": {"split": "dev", "n_tasks": 2, "k": 3, "models": ["main"]}})
+    summary = env.run(chat=chat, cfg=cfg)
+    assert chat.count("m-a1") == 1
+    reasons = list(summary["open_slots"].values())
+    assert sum(r.startswith("call not sent, proxy pa paused") for r in reasons) == 1
+    assert sum(r.startswith("not started, proxy pa paused") for r in reasons) == 4
+    rows = env.store.rows("verifiers")
+    assert sorted(r["model"] for r in rows) == ["m-b1"] * 6 and all(r["delivered"] for r in rows)
+    assert len(summary["open_slots"]) == 6 and all(v.startswith("m-a1__") for v in summary["open_slots"])
+    assert list(summary["paused_proxies"]) == ["pa"]
+    assert (summary["sandbox_paused"], summary["stopped_models"]) == (None, {})
+    assert run.exit_code(summary) == 3
+
+
+@pytest.mark.needs_data
+def test_smoke_infra_pause_stops_new_slots_across_models(env):
+    # The startup check passes, then the shared sandbox breaks on the first slot's smoke.
+    chat = Chat()
+    smoke = Smoke(PASSED, ReplayInfraError("runner exited 1: bwrap: creating new namespace failed"))
+    summary = env.run(chat=chat, smoke=smoke, cfg=env.configure(concurrency={"pa": 1, "pb": 1}))
+    assert "bwrap" in summary["sandbox_paused"]
+    assert summary["delivered"] == 0 and env.store.rows("verifiers") == []
+    assert len(summary["open_slots"]) == 8
+    assert {v.split("__")[0] for v in summary["open_slots"]} == {"m-a1", "m-b1"}
+    assert 1 <= len(chat.calls) <= 2  # only slots already in flight on the 2 workers called a model
+    assert len(smoke.calls) == 1 + len(chat.calls)
+    assert run.exit_code(summary) == 3
+
+
+@pytest.mark.needs_data
+@pytest.mark.parametrize("result", [
+    failed("NONZERO_EXIT(1): python3: not found"),
+    SmokeResult(True, "PASS", None),
+    ReplayInfraError("runner exited 1: bwrap: No permissions to create new namespace"),
+], ids=["not-ok", "wrong-verdict", "infra-error"])
+def test_failing_startup_smoke_makes_no_chat_calls(env, tasks, result):
+    chat, smoke = Chat(), Smoke(result)
+    with pytest.raises(run.SandboxPreflightError, match="preflight"):
+        env.run(chat=chat, smoke=smoke)
+    assert chat.calls == []
+    first = stage_tasks("pilot", yaml.safe_load(env.configure().read_text()), tasks, load_split())[0]
+    assert smoke.seen == [(first.task_id, SOURCES["always_fail"])]
+    assert env.store.rows("verifiers") == [] and env.store.rows("generations") == []
 
 
 @pytest.mark.needs_data
@@ -372,11 +431,15 @@ def test_resume_makes_no_calls(env):
 
 
 @pytest.mark.needs_data
-def test_run_json_stages_and_plumbing(env):
+def test_run_json_stages_and_plumbing(env, tasks):
     chat, smoke = Chat(), Smoke()
     summary = env.run(chat=chat, smoke=smoke)
     assert (summary["slots"], summary["delivered"], summary["undelivered"]) == (8, 8, 0)
+    assert (summary["paused_proxies"], summary["sandbox_paused"]) == ({}, None)
     cfg = yaml.safe_load(env.configure().read_text())
+    # the startup sandbox check ran first: always_fail, bundled for the stage's first task
+    assert smoke.seen[0] == (stage_tasks("pilot", cfg, tasks, load_split())[0].task_id, SOURCES["always_fail"])
+    assert len(smoke.calls) == 1 + 8
     cfg.pop("prompt_freeze_sha")
     assert json.loads((env.run_dir / "run.json").read_text())["config"] == {
         "exp_a": cfg, "prompt_template_sha": PROMPT_TEMPLATE_SHA, "models": {
@@ -457,9 +520,24 @@ def test_cli_verifies_dataset_then_runs_stage_under_lock(tmp_path, monkeypatch):
     assert calls == [("verify", paths.DATA_DIR / "hf"), ("stage", "dev", run_dir)]
 
 
+def test_cli_exits_5_when_the_sandbox_preflight_fails(tmp_path, monkeypatch, capsys):
+    def broken_sandbox(stage, rd):
+        raise run.SandboxPreflightError("sandbox preflight on t-1: bwrap: No permissions")
+
+    monkeypatch.setattr(run, "verify_dataset", lambda hf: None)
+    monkeypatch.setattr(run, "run_stage", broken_sandbox)
+    assert run.main(["--stage", "pilot", "--run-dir", str(tmp_path / "run")]) == 5
+    err = capsys.readouterr().err
+    assert "bwrap: No permissions" in err and "no model was called" in err
+
+
 @pytest.mark.parametrize("summary,code,message", [
     ({"open_slots": {}, "stopped_models": {}}, 0, ""),
     ({"open_slots": {"a": "x", "b": "y"}, "stopped_models": {}}, 3, "2 slots left open; rerun to resume"),
+    ({"open_slots": {"a": "x"}, "stopped_models": {}, "paused_proxies": {"pb": "m-b1: exhausted"},
+      "sandbox_paused": None}, 3, "paused proxy pb: m-b1: exhausted"),
+    ({"open_slots": {"a": "x"}, "stopped_models": {}, "paused_proxies": {}, "sandbox_paused": "bwrap: x"}, 3,
+     "sandbox paused: bwrap: x"),
     ({"open_slots": {"a": "x"}, "stopped_models": {"m-a1": "model_unavailable (HTTP 404)"}}, 2,
      "m-a1: model_unavailable (HTTP 404)"),
 ])
