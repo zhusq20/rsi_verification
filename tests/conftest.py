@@ -38,3 +38,22 @@ def cands(hf_dir):
 def cfg():
     import yaml
     return yaml.safe_load((paths.REPO / "configs/exp_a.yaml").read_text())
+
+
+@pytest.fixture(scope="session")
+def views():
+    """The production views dir (read-only in tests).
+
+    Deliberately not a /tmp copy: the isolation probe must target the real labels path
+    under a deny root, and the sandbox hides any /tmp copy behind its own tmpfs anyway.
+    """
+    v = paths.DATA_DIR / "views"
+    if not v.is_dir():
+        pytest.skip(f"views not built at {v}; run `python -m rsiv.data.prepare`")
+    return v
+
+
+@pytest.fixture(scope="session")
+def two_tasks(tasks):
+    """First BFCL v4 and first ACEBench task by task_id."""
+    return [next(t for t in tasks if t.benchmark == b) for b in ("BFCL v4", "ACEBench")]
