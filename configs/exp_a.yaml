@@ -1,0 +1,16 @@
+dataset: {repo: Catherine1213/VerifierBench, revision: 8e5d72dfc112aaffca75934a0caaa22067ba8df1}
+seed: 20261206
+split: {n_dev: 30, file: configs/split_exp_a.json}
+main_models: [gpt-6.2-sol, claude-sonnet-5-5, gemini-4-hydrogen-high]
+second_models: [gpt-6.2-astra, claude-opus-5-5, gemini-3.8-flash-tiered]
+anchor_model: gpt-6-astra
+reviewers: [claude-opus-5-5, gpt-6.2-astra, gemini-4-hydrogen-xhigh]
+stages:
+  pilot: {split: dev, n_tasks: 10, k: 2, models: [main, second, anchor]}
+  dev:   {split: dev, n_tasks: 30, k: 2, models: [main, second]}
+  test:  {split: test, n_tasks: 65, k: 3, models: [main, second]}
+max_redraws: 2
+concurrency: {claude: 4, codex: 4, antigravity: 4}
+replay_workers: 8
+review: {cap: 150, n_controls: 30}
+prompt_freeze_sha: null

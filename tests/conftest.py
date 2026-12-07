@@ -20,3 +20,21 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(skip_data)
         if "needs_bwrap" in item.keywords and not have_bwrap:
             item.add_marker(skip_bwrap)
+
+
+@pytest.fixture(scope="session")
+def tasks(hf_dir):
+    from rsiv.data.vb_dataset import load_tasks
+    return load_tasks(hf_dir)
+
+
+@pytest.fixture(scope="session")
+def cands(hf_dir):
+    from rsiv.data.candidates import load_candidates
+    return load_candidates(hf_dir)
+
+
+@pytest.fixture(scope="session")
+def cfg():
+    import yaml
+    return yaml.safe_load((paths.REPO / "configs/exp_a.yaml").read_text())
