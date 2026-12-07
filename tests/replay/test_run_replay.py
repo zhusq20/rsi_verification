@@ -2,6 +2,7 @@
 import fcntl
 import hashlib
 import json
+import shutil
 import threading
 import time
 from collections import defaultdict
@@ -11,6 +12,7 @@ import pytest
 
 from rsiv import paths
 from rsiv.data.vb_dataset import Task
+from rsiv.data.views import build_smoke_views
 from rsiv.replay import run
 from rsiv.replay.bridge import Decision, ReplayInfraError
 from rsiv.replay.bundle import write_bundle
@@ -223,6 +225,33 @@ def test_workers_bound_parallel_replays(store, monkeypatch, no_sentinel, synthet
     for i, r in enumerate(rows):
         by_vid[r["verifier_id"]].append(i)
     assert len(by_vid) == 8 and all(ix == list(range(ix[0], ix[0] + 2)) for ix in by_vid.values())
+
+
+def test_moved_or_relative_bundle_path_falls_back_to_the_store(store, monkeypatch, no_sentinel, synthetic_tasks):
+    fake = FakeReplay()
+    monkeypatch.setattr(run, "replay", fake)
+    moved = add_verifier(store, "always_pass", TASK)
+    relative = add_verifier(store, "always_fail", TASK)
+    rows = store.rows("verifiers")
+    rows[0]["bundle_path"] = "/old/location/of/the/run/bundles/x/final"   # the run dir was moved
+    rows[1]["bundle_path"] = f"bundles/{relative}/final"
+    (store.run_dir / "verifiers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert run.replay_all(store.run_dir, views=Path("/views")) == 2
+    bundles = {c[0]: c[2] for c in fake.calls if c[0] != "preflight"}
+    assert bundles == {moved: store.bundle_dir(moved) / "final", relative: store.bundle_dir(relative) / "final"}
+
+
+def test_missing_bundle_is_a_replay_error_not_an_abort(store, monkeypatch, no_sentinel, synthetic_tasks, tmp_path):
+    # The real bridge: an unreadable bundle fails before the runner starts, so no sandbox is needed.
+    monkeypatch.setattr(run, "_preflight", lambda *a: None)
+    views = build_smoke_views(tmp_path / "views", TASK)
+    gone = add_verifier(store, "always_pass", TASK)
+    shutil.rmtree(store.bundle_dir(gone))
+    assert run.replay_all(store.run_dir, views=views) == 0
+    [e] = store.rows("replay_errors")
+    assert (e["verifier_id"], e["attempt"], e["sentinel_ok"]) == (gone, 1, True)
+    assert "unreadable bundle" in e["error"]
+    assert store.rows("decisions") == []
 
 
 def task_cands(cands, t):

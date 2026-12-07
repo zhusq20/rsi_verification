@@ -176,6 +176,21 @@ class RunStore:
         _check_vid(verifier_id)
         return self.run_dir / "bundles" / verifier_id
 
+    def bundle_places(self, v: dict) -> list[Path]:
+        """Where a VerifierRow's final bundle may be: its bundle_path (relative to the run dir when it is
+        relative), then bundle_dir(verifier_id)/final, which still holds after the run dir was moved."""
+        places = []
+        if v.get("bundle_path"):
+            p = Path(v["bundle_path"])
+            places.append(p if p.is_absolute() else self.run_dir / p)
+        places.append(self.bundle_dir(v["verifier_id"]) / "final")
+        return places
+
+    def final_bundle(self, v: dict) -> Path:
+        """The first of bundle_places that is a directory, else the store's own place (then missing)."""
+        places = self.bundle_places(v)
+        return next((p for p in places if p.is_dir()), places[-1])
+
     def replay_out(self, verifier_id: str) -> Path:
         """A replay output path none of whose files (bridge.replay's out, .decisions, .log) exist."""
         _check_vid(verifier_id)

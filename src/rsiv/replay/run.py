@@ -102,13 +102,14 @@ def replay_all(run_dir: Path, views: Path = paths.DATA_DIR / "views", workers: i
 
     First a preflight replays the known-good always_pass checker on the first such verifier's task
     and raises ReplayInfraError, before any verifier is replayed, unless every verdict is PASS.
-    Then verifiers run in parallel on `workers` threads. A success appends all the verifier's
+    Then verifiers run in parallel on `workers` threads, each from store.final_bundle (its
+    bundle_path, else the store's bundle dir of a moved run dir). A success appends all the verifier's
     DecisionRows in one batch. A ReplayInfraError appends {verifier_id, task_id, error, attempt,
     sentinel_ok} to replay_errors instead; the next call retries the verifier at a fresh
     store.replay_out path. sentinel_ok is True when the always_pass sentinel replays fine on the
     same task (checked once per task per call): the host is sound, so the checker itself caused the
-    infrastructure classification (e.g. its stderr began with "bwrap:"). Any other exception stops
-    the call; verifiers already replayed keep their rows.
+    infrastructure classification (e.g. its stderr began with "bwrap:", or its bundle is missing or
+    corrupt). Any other exception stops the call; verifiers already replayed keep their rows.
     """
     store = RunStore(run_dir)
     pending = _unreplayed(store)
@@ -129,7 +130,7 @@ def replay_all(run_dir: Path, views: Path = paths.DATA_DIR / "views", workers: i
     def work(v: dict) -> tuple[bool, str]:
         vid, task_id = v["verifier_id"], v["task_id"]
         try:
-            decisions = replay(Path(v["bundle_path"]), task_id, views, store.replay_out(vid), deny)
+            decisions = replay(store.final_bundle(v), task_id, views, store.replay_out(vid), deny)
         except ReplayInfraError as e:
             row = {"verifier_id": vid, "task_id": task_id, "error": str(e), "attempt": attempts[vid] + 1,
                    "sentinel_ok": sentinel_ok(task_id)}

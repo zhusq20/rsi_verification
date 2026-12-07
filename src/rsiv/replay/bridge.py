@@ -94,9 +94,16 @@ def _tail(path: Path, n: int = 800) -> str:
 
 
 def _read_rows(out: Path) -> list[dict] | None:
-    """The runner's rows, or None if it left no readable output."""
+    """The runner's rows, or None if it left no readable output.
+
+    Lines end at "\n" only: the runner writes U+2028, U+2029 and U+0085 raw inside JSON strings (a
+    checker's stderr tail), and str.splitlines would split a row on them.
+    """
     try:
-        return [json.loads(line) for line in out.read_text().splitlines()]
+        lines = out.read_text(encoding="utf-8").split("\n")
+        if lines[-1] == "":
+            lines.pop()
+        return [json.loads(line) for line in lines]
     except (OSError, ValueError):
         return None
 
@@ -137,7 +144,11 @@ def replay(bundle: Path, task_id: str, views: Path, out: Path, deny_roots: list[
     expected = sorted(p.stem for p in cand_dir.glob("*.json"))
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    staged = _stage_bundle(Path(bundle))
+    try:
+        staged = _stage_bundle(Path(bundle))
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as e:
+        # A missing or corrupt bundle: this verifier's replay fails, not the batch.
+        raise ReplayInfraError(f"unreadable bundle {bundle}: {type(e).__name__}: {e}") from e
     no_sources = Path(tempfile.mkdtemp(prefix="rsiv-nosrc-"))
     try:
         argv = [sys.executable, str(RUNNER), str(staged), "--views", str(views), "--task", task_id,

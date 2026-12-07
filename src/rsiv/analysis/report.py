@@ -280,11 +280,9 @@ def _analysis(scope: Scope, run: _Run, exclude: frozenset[str]) -> dict:
 
 def _checker_source(v: dict, store: RunStore) -> bytes | None:
     """checker.py at the VerifierRow's bundle_path, else in the store's bundle dir (a moved run dir)."""
-    places = [Path(v["bundle_path"]) / "checker.py"] if v.get("bundle_path") else []
-    places.append(store.bundle_dir(v["verifier_id"]) / "final" / "checker.py")
-    for p in places:
+    for p in store.bundle_places(v):
         try:
-            return p.read_bytes()
+            return (p / "checker.py").read_bytes()
         except OSError:
             continue
     return None
