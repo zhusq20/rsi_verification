@@ -28,13 +28,16 @@ class Proxy:
 
 def _load_proxy(name: str, config: str) -> Proxy:
     path = Path(config).expanduser()
-    doc = yaml.safe_load(path.read_text())
+    # Errors are raised outside the except blocks so no key-bearing cause/context is chained.
+    port = key = None
     try:
+        doc = yaml.safe_load(path.read_text())
         port = int(doc["server"]["port"])
-        key = str(doc["access"]["api-keys"][0])
-    except (KeyError, IndexError, TypeError, ValueError):
-        # Never echo YAML content: it holds the key.
-        raise ValueError(f"proxy {name!r}: {path} lacks server.port or access.api-keys[0]") from None
+        key = doc["access"]["api-keys"][0]
+    except Exception:  # YAMLError messages quote source lines, which may hold the key
+        pass
+    if port is None or not isinstance(key, str) or not key.strip():
+        raise ValueError(f"proxy {name!r}: {path} is unreadable or lacks server.port / access.api-keys[0]")
     return Proxy(name=name, base_url=f"http://127.0.0.1:{port}", config_path=str(path), api_key=key)
 
 

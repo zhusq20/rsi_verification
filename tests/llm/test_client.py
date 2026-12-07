@@ -200,3 +200,20 @@ def test_production_registry_loads():
 def test_live_ping():
     from rsiv.llm.ping import main
     assert main(["--models", "claude-sonnet-5-5"]) == 0
+
+
+@pytest.mark.parametrize("body", [
+    f"server: {{port: 1}}\naccess:\n  api-keys: [{KEY}\n  - : bad: [\n",   # malformed, key next to the error
+    "server: {port: 1}\naccess: {api-keys: []}\n",
+    "server: {port: 1}\naccess: {api-keys: [null]}\n",
+    "server: {port: 1}\naccess: {api-keys: ['']}\n",
+])
+def test_load_registry_bad_proxy_yaml_hides_key(tmp_path, body):
+    (tmp_path / "p.yaml").write_text(body)
+    (tmp_path / "m.yaml").write_text(f"proxies:\n  codex: {{config: {tmp_path}/p.yaml}}\nmodels: {{}}\n")
+    with pytest.raises(ValueError) as e:
+        load_registry(tmp_path / "m.yaml")
+    exc = e.value
+    assert exc.__cause__ is None and exc.__context__ is None
+    for text in (str(exc), repr(exc)):
+        assert KEY not in text
