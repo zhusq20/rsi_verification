@@ -1,0 +1,68 @@
+records with >=1 completed repeat: 229; (acc,other) PP=38 PF=25 FP=38 FF=128; agreement=0.725 kappa=0.352
+  bootstrap 95% CI agreement [0.668,0.782]  kappa [0.220,0.479]
+  discordant: accepted PASS/other FAIL = 25, accepted FAIL/other PASS = 38
+  score pairs 229: median |diff| 7.38, mean diff (acc-oth) -0.94
+{'model': 'glm', 'name': 'GLM 5.3 (ZCode)', 'records_with_repeat': 37, 'PP': 5, 'PF': 5, 'FP': 7, 'FF': 20, 'agreement': 0.676, 'kappa': 0.226, 'pass_accepted': 11, 'pass_if_earliest_repeat': 13, 'n_tasks': 48, 'first_repeat_created': '2026-10-06', 'last_repeat_created': '2026-10-13'}
+{'model': 'astra', 'name': 'GPT-6 Astra', 'records_with_repeat': 28, 'PP': 8, 'PF': 7, 'FP': 7, 'FF': 6, 'agreement': 0.5, 'kappa': -0.005, 'pass_accepted': 22, 'pass_if_earliest_repeat': 22, 'n_tasks': 48, 'first_repeat_created': '2026-10-10', 'last_repeat_created': '2026-10-13'}
+{'model': 'ds', 'name': 'DeepSeek V4.1 Flash (DSH)', 'records_with_repeat': 27, 'PP': 3, 'PF': 2, 'FP': 4, 'FF': 18, 'agreement': 0.778, 'kappa': 0.362, 'pass_accepted': 6, 'pass_if_earliest_repeat': 8, 'n_tasks': 48, 'first_repeat_created': '2026-10-10', 'last_repeat_created': '2026-10-13'}
+{'model': 'k3', 'name': 'Kimi K3', 'records_with_repeat': 27, 'PP': 2, 'PF': 4, 'FP': 6, 'FF': 15, 'agreement': 0.63, 'kappa': 0.043, 'pass_accepted': 10, 'pass_if_earliest_repeat': 12, 'n_tasks': 48, 'first_repeat_created': '2026-10-10', 'last_repeat_created': '2026-10-13'}
+{'model': 'sol', 'name': 'GPT-6.1 Sol', 'records_with_repeat': 25, 'PP': 7, 'PF': 3, 'FP': 9, 'FF': 6, 'agreement': 0.52, 'kappa': 0.091, 'pass_accepted': 18, 'pass_if_earliest_repeat': 24, 'n_tasks': 48, 'first_repeat_created': '2026-10-10', 'last_repeat_created': '2026-10-13'}
+{'model': 'muse', 'name': 'Muse Code - Muse Spark 1.3', 'records_with_repeat': 21, 'PP': 2, 'PF': 1, 'FP': 4, 'FF': 14, 'agreement': 0.762, 'kappa': 0.314, 'pass_accepted': 6, 'pass_if_earliest_repeat': 9, 'n_tasks': 48, 'first_repeat_created': '2026-10-11', 'last_repeat_created': '2026-10-13'}
+{'model': 'qwen', 'name': 'Qwen Code CLI · Qwen 3.8 Max', 'records_with_repeat': 16, 'PP': 0, 'PF': 0, 'FP': 1, 'FF': 15, 'agreement': 0.938, 'kappa': 0.0, 'pass_accepted': 5, 'pass_if_earliest_repeat': 6, 'n_tasks': 48, 'first_repeat_created': '2026-10-14', 'last_repeat_created': '2026-10-14'}
+{'model': 'k27', 'name': 'Kimi K2.7 Code', 'records_with_repeat': 12, 'PP': 1, 'PF': 1, 'FP': 0, 'FF': 10, 'agreement': 0.917, 'kappa': 0.625, 'pass_accepted': 4, 'pass_if_earliest_repeat': 3, 'n_tasks': 48, 'first_repeat_created': '2026-10-12', 'last_repeat_created': '2026-10-13'}
+{'model': 'opus', 'name': 'Claude Code · Opus 5.5 (Subscription, max effort)', 'records_with_repeat': 9, 'PP': 7, 'PF': 0, 'FP': 0, 'FF': 2, 'agreement': 1.0, 'kappa': 1.0, 'pass_accepted': 28, 'pass_if_earliest_repeat': 28, 'n_tasks': 48, 'first_repeat_created': '2026-10-12', 'last_repeat_created': '2026-10-13'}
+{'model': 'glmf', 'name': 'GLM 5.3 Flash (ZCode)', 'records_with_repeat': 9, 'PP': 0, 'PF': 0, 'FP': 0, 'FF': 9, 'agreement': 1.0, 'kappa': nan, 'pass_accepted': 6, 'pass_if_earliest_repeat': 6, 'n_tasks': 48, 'first_repeat_created': '2026-10-13', 'last_repeat_created': '2026-10-13'}
+{'model': 'gemini', 'name': 'pi · Gemini 4', 'records_with_repeat': 8, 'PP': 1, 'PF': 2, 'FP': 0, 'FF': 5, 'agreement': 0.75, 'kappa': 0.385, 'pass_accepted': 19, 'pass_if_earliest_repeat': 17, 'n_tasks': 48, 'first_repeat_created': '2026-10-14', 'last_repeat_created': '2026-10-14'}
+{'model': 'wonder', 'name': 'Muse Code · Muse Wonder 1.0', 'records_with_repeat': 7, 'PP': 1, 'PF': 0, 'FP': 0, 'FF': 6, 'agreement': 1.0, 'kappa': 1.0, 'pass_accepted': 11, 'pass_if_earliest_repeat': 11, 'n_tasks': 48, 'first_repeat_created': '2026-10-13', 'last_repeat_created': '2026-10-13'}
+{'model': 'step', 'name': 'Step Code - Step 5 Preview', 'records_with_repeat': 2, 'PP': 0, 'PF': 0, 'FP': 0, 'FF': 2, 'agreement': 1.0, 'kappa': nan, 'pass_accepted': 5, 'pass_if_earliest_repeat': 5, 'n_tasks': 48, 'first_repeat_created': '2026-10-16', 'last_repeat_created': '2026-10-16'}
+{'model': 'gemini-agy', 'name': 'Antigravity · Gemini 4 Argon', 'records_with_repeat': 1, 'PP': 1, 'PF': 0, 'FP': 0, 'FF': 0, 'agreement': 1.0, 'kappa': nan, 'pass_accepted': 26, 'pass_if_earliest_repeat': 26, 'n_tasks': 48, 'first_repeat_created': '2026-10-25', 'last_repeat_created': '2026-10-25'}
+
+per task (records with repeat, agreement):
+  sparse_video_attention_policy            n=11 PP=0 PF=0 FP=1 FF=10
+  hypergraph_core_numbers                  n=11 PP=3 PF=1 FP=2 FF=5
+  approximate_mips_query_stopping          n=11 PP=3 PF=1 FP=0 FF=7
+  clusterwise_spgemm                       n=11 PP=6 PF=3 FP=2 FF=0
+  bbq_packet_scheduling                    n=10 PP=2 PF=0 FP=5 FF=3
+  lejepa_world_model                       n=10 PP=1 PF=1 FP=2 FF=6
+  runlts_predictor                         n=10 PP=0 PF=0 FP=0 FF=10
+  join_tree_rewriting                      n= 8 PP=0 PF=0 FP=0 FF=8
+  parbutterfly                             n= 8 PP=7 PF=0 FP=1 FF=0
+  dynamic_tanh                             n= 8 PP=1 PF=3 FP=0 FF=4
+  ragen_multi_turn_rl                      n= 8 PP=0 PF=0 FP=2 FF=6
+  kmeans_gpu_kernel_optimization           n= 7 PP=1 PF=2 FP=2 FF=2
+  nano_world_model                         n= 7 PP=0 PF=0 FP=5 FF=2
+  ivf_pq_gpu_kernel_optimization           n= 7 PP=3 PF=1 FP=0 FF=3
+  dbscan_gpu_kernel_optimization           n= 7 PP=1 PF=1 FP=2 FF=3
+  binary_fuse_filter                       n= 7 PP=0 PF=1 FP=0 FF=6
+  quarter_pir                              n= 7 PP=1 PF=3 FP=0 FF=3
+  edlib_exact_alignment                    n= 7 PP=0 PF=0 FP=2 FF=5
+  ckks_composable_noise                    n= 7 PP=3 PF=1 FP=2 FF=1
+  mujoco_playground_cpu                    n= 6 PP=0 PF=0 FP=1 FF=5
+  residual_state_advancement               n= 6 PP=3 PF=1 FP=2 FF=0
+  detok_latent_denoising                   n= 6 PP=0 PF=0 FP=0 FF=6
+  knn_gpu_kernel_optimization              n= 6 PP=0 PF=0 FP=3 FF=3
+  metaopt_combined_te_gap_search           n= 5 PP=0 PF=2 FP=0 FF=3
+  flow_opd                                 n= 5 PP=0 PF=0 FP=0 FF=5
+  polar_express                            n= 3 PP=0 PF=0 FP=1 FF=2
+  representation_frechet_loss              n= 3 PP=0 PF=0 FP=0 FF=3
+  polygon                                  n= 3 PP=0 PF=0 FP=1 FF=2
+  kami_fp64_block_gemm                     n= 3 PP=1 PF=1 FP=0 FF=1
+  bounded_evm_path_prediction              n= 2 PP=0 PF=0 FP=1 FF=1
+  lwe_structured_recovery                  n= 2 PP=0 PF=0 FP=0 FF=2
+  egraph_invariant_restoration             n= 2 PP=0 PF=0 FP=0 FF=2
+  parallel_dbscan                          n= 2 PP=0 PF=1 FP=1 FF=0
+  parallel_radix_sort                      n= 2 PP=0 PF=1 FP=0 FF=1
+  approximate_mips_global_probing          n= 2 PP=1 PF=0 FP=0 FF=1
+  shockwave_dynamic_gpu_allocation         n= 2 PP=0 PF=0 FP=0 FF=2
+  batch_local_counting                     n= 2 PP=0 PF=0 FP=0 FF=2
+  persistent_treap_update_engine           n= 1 PP=0 PF=1 FP=0 FF=0
+  diffusion_policy_cpu                     n= 1 PP=0 PF=0 FP=0 FF=1
+  glenside                                 n= 1 PP=1 PF=0 FP=0 FF=0
+  babble_anti_unification                  n= 1 PP=0 PF=0 FP=0 FF=1
+  evm_state_checkpoints                    n= 1 PP=0 PF=0 FP=0 FF=1
+
+== split by whether the accepted run was part of a per-task batch rerun ==
+  batch(>=3 models same task+minute): n=151 PP=26 PF=13 FP=32 FF=80 agreement=0.702 kappa=0.329
+     of which scores within 10%: n=66 PP=14 PF=6 FP=9 FF=37 agreement=0.773
+  individual: n=78 PP=12 PF=12 FP=6 FF=48 agreement=0.769 kappa=0.418
+     of which scores within 10%: n=27 PP=5 PF=4 FP=2 FF=16 agreement=0.778

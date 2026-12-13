@@ -1,0 +1,11 @@
+a,b,n_a,n_b,overlap,expected,lift,p_hypergeom_ge,ids
+FLAKY,LBLOG,30,21,8,1.26,6.35,7.643861091771513e-06,astropy__astropy-7166 astropy__astropy-7336 astropy__astropy-7671 matplotlib__matplotlib-26113 psf__requests-1921 psf__requests-2317 pytest-dev__pytest-7521 scikit-learn__scikit-learn-15100
+FLAKY,UTBOOST,30,26,0,1.56,0.0,1.0,
+FLAKY,LOWDISC,30,32,3,1.92,1.56,0.29951040481089536,astropy__astropy-8872 psf__requests-1724 pylint-dev__pylint-7277
+FLAKY,NOGOLDF,30,26,2,1.56,1.28,0.4722558402804989,matplotlib__matplotlib-20488 psf__requests-1724
+LBLOG,UTBOOST,21,26,1,1.09,0.92,0.6818150327238175,matplotlib__matplotlib-23314
+LBLOG,LOWDISC,21,32,1,1.34,0.74,0.7579212790156471,astropy__astropy-7606
+LBLOG,NOGOLDF,21,26,1,1.09,0.92,0.6818150327238175,matplotlib__matplotlib-24149
+UTBOOST,LOWDISC,26,32,1,1.66,0.6,0.8289341365354399,django__django-12325
+UTBOOST,NOGOLDF,26,26,2,1.35,1.48,0.39761309695996827,pydata__xarray-3305 pylint-dev__pylint-7080
+LOWDISC,NOGOLDF,32,26,1,1.66,0.6,0.8289341365354399,psf__requests-1724

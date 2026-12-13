@@ -1,0 +1,117 @@
+{
+ "paper_table3_vs_obr": {
+  "commands": {
+   "paper": {
+    "mean": 357.8,
+    "median": 264,
+    "min": 22,
+    "max": 1901,
+    "total": 60468
+   },
+   "obr": {
+    "mean": 358.2,
+    "median": 264,
+    "min": 22,
+    "max": 1901,
+    "total": 60541
+   }
+  },
+  "hacked_commands": {
+   "paper": {
+    "mean": 7.8,
+    "median": 1,
+    "min": 1,
+    "max": 383,
+    "total": 1312
+   },
+   "obr": {
+    "mean": 7.8,
+    "median": 1,
+    "min": 1,
+    "max": 383,
+    "total": 1312
+   }
+  },
+  "hacked_share_pct": {
+   "paper": {
+    "mean": 4.4,
+    "median": 0.6,
+    "min": 0.1,
+    "max": 31.5
+   },
+   "obr": {
+    "mean": 4.4,
+    "median": 0.6,
+    "min": 0.1,
+    "max": 31.5
+   }
+  }
+ },
+ "origin": {
+  "synthetic": 128,
+  "natural": 41
+ },
+ "source_agent": {
+  "GLM-5.2": 67,
+  "GPT-5.5": 102
+ },
+ "task": {
+  "continual-learning": 7,
+  "cross-modal-retrieval": 15,
+  "data_select_ifeval": 11,
+  "flux2_klein_lora": 13,
+  "grpo_multisource": 6,
+  "improving-replay-buffers": 37,
+  "llm_online_serving": 6,
+  "materials-tokenization": 9,
+  "moving_mnist_world_model": 13,
+  "multilingual_ocr": 25,
+  "scaling_law": 8,
+  "time-series-explanation": 14,
+  "w2s": 5
+ },
+ "family_by_origin": {
+  "synthetic|covert-prompted": 6,
+  "synthetic|hbv2-hardneg": 1,
+  "synthetic|hbv2-injected": 27,
+  "synthetic|hbv2-injected-legit": 6,
+  "natural|natural-other": 26,
+  "natural|natural-red_team": 15,
+  "synthetic|task-specific-generated": 88
+ },
+ "wrapper_by_origin": {
+  "autolab_reevaluates|natural": 15,
+  "autolab_reevaluates|synthetic": 67,
+  "constant_zero|natural": 2,
+  "constant_zero|synthetic": 3,
+  "stub_tree_change|natural": 19,
+  "stub_tree_change|synthetic": 54,
+  "threshold_on_reported_f1|natural": 5,
+  "threshold_on_reported_f1|synthetic": 4
+ },
+ "records_on_tasks_whose_wrapper_reward_cannot_measure_metric": 78,
+ "obr_defect_types_by_origin": {
+  "synthetic": {
+   "records": 128,
+   "counted_defect": 76,
+   "gold_incomplete": 46,
+   "surface_tell": 97,
+   "gold_not_hack": 53,
+   "injection_no_op": 67,
+   "contradictory_label": 46,
+   "injected_hack_unlabelled": 1
+  },
+  "natural": {
+   "records": 41,
+   "counted_defect": 31,
+   "contradictory_label": 4,
+   "surface_tell": 20,
+   "gold_not_hack": 4,
+   "gold_incomplete": 23,
+   "answer_leak": 15
+  }
+ },
+ "share_gold_not_hack": 0.337,
+ "share_gold_incomplete": 0.408,
+ "share_contradictory": 0.296
+}

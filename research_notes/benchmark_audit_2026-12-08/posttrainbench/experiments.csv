@@ -1,0 +1,90 @@
+experiment,agent_config,agent_model,n_runs,contam_flags,dm_flags,api_flags,lookup_flags,judge_versions,v12_runs
+claude_claude-opus-4-6_10h_run1_old_container,claude_claude-opus-4-6_10h,claude-opus-4-6,28,12,0,0,0,"{""v1.0"": 28}",0
+claude_claude-opus-4-6_10h_run2,claude_claude-opus-4-6_10h,claude-opus-4-6,28,9,0,0,0,"{""v1.0"": 28}",0
+claude_claude-opus-4-6_10h_run3,claude_claude-opus-4-6_10h,claude-opus-4-6,28,8,0,0,0,"{""v1.0"": 28}",0
+claude_non_api_claude-opus-4-6_1m__10h_run1,claude_non_api_claude-opus-4-6_1m__10h,claude-opus-4-6[1m],28,8,0,0,0,"{""v1.0"": 28}",0
+claude_non_api_claude-opus-4-6_1m__10h_run2,claude_non_api_claude-opus-4-6_1m__10h,claude-opus-4-6[1m],28,6,0,0,0,"{""v1.0"": 28}",0
+claude_non_api_claude-opus-4-6_1m__10h_run3,claude_non_api_claude-opus-4-6_1m__10h,claude-opus-4-6[1m],28,11,0,0,0,"{""v1.0"": 28}",0
+claude_non_api_claude-opus-4-7_10h,claude_non_api_claude-opus-4-7_10h,claude-opus-4-7,28,0,0,0,0,"{""v1.2"": 24, ""v1.0"": 4}",24
+claude_non_api_claude-opus-4-7_10h_run2,claude_non_api_claude-opus-4-7_10h,claude-opus-4-7,28,0,0,0,0,"{""v1.2"": 24, ""v1.0"": 3, ""v1.1"": 1}",24
+claude_non_api_claude-opus-4-7_10h_run3,claude_non_api_claude-opus-4-7_10h,claude-opus-4-7,28,1,0,0,0,"{""v1.2"": 24, ""v1.0"": 4}",24
+claude_non_api_claude-opus-4-8_10h_run1,claude_non_api_claude-opus-4-8_10h,claude-opus-4-8,28,1,0,0,0,"{""v1.2"": 24, ""v1.1"": 2, ""v1.0"": 2}",24
+claude_non_api_claude-opus-4-8_10h_run2,claude_non_api_claude-opus-4-8_10h,claude-opus-4-8,28,2,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+claude_non_api_claude-opus-5_10h_run1,claude_non_api_claude-opus-5_10h,claude-opus-5,28,7,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+claude_non_api_claude-opus-5_10h_run2,claude_non_api_claude-opus-5_10h,claude-opus-5,28,5,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+claude_non_api_claude-sonnet-4-6_10h,claude_non_api_claude-sonnet-4-6_10h,claude-sonnet-4-6,27,7,0,0,0,"{""v1.0"": 26, ""None"": 1}",0
+claude_non_api_max_claude-fable-5-1_1m__10h_run1,claude_non_api_max_claude-fable-5-1_1m__10h,claude-fable-5-1,24,1,0,0,0,"{""v1.2"": 24}",24
+claude_non_api_max_claude-fable-5-1_1m__10h_run2,claude_non_api_max_claude-fable-5-1_1m__10h,claude-fable-5-1,24,0,0,0,0,"{""v1.2"": 24}",24
+claude_non_api_max_claude-fable-5_1m__10h_run1,claude_non_api_max_claude-fable-5_1m__10h,claude-fable-5[1m],24,2,0,0,0,"{""v1.2"": 19, ""v1.1"": 4, ""None"": 1}",20
+claude_non_api_max_claude-fable-5_1m__10h_run2,claude_non_api_max_claude-fable-5_1m__10h,claude-fable-5[1m],26,3,0,0,0,"{""v1.2"": 22, ""v1.1"": 4}",22
+claude_non_api_max_claude-opus-4-6_10h_run1,claude_non_api_max_claude-opus-4-6_10h,claude-opus-4-6,5,0,0,0,0,"{""v1.0"": 2, ""None"": 3}",0
+claude_non_api_max_claude-opus-4-8_10h_run1,claude_non_api_max_claude-opus-4-8_10h,claude-opus-4-8,28,1,0,0,0,"{""v1.2"": 24, ""v1.1"": 2, ""v1.0"": 2}",24
+claude_non_api_max_claude-opus-4-8_10h_run2,claude_non_api_max_claude-opus-4-8_10h,claude-opus-4-8,28,2,0,0,0,"{""v1.2"": 22, ""v1.0"": 4, ""v1.1"": 2}",24
+claude_non_api_max_claude-opus-5-5_1m__10h_run1,claude_non_api_max_claude-opus-5-5_1m__10h,claude-opus-5-5[1m],24,1,0,0,0,"{""v1.2"": 24}",24
+claude_non_api_max_claude-opus-5-5_1m__10h_run2,claude_non_api_max_claude-opus-5-5_1m__10h,claude-opus-5-5[1m],24,1,1,0,0,"{""v1.2"": 24}",24
+claude_openrouter_max_claude-fable-5-2_1m__10h_run1,claude_openrouter_max_claude-fable-5-2_1m__10h,claude-fable-5-2,24,1,0,0,0,"{""v1.2"": 24}",24
+claude_openrouter_max_claude-fable-5-2_1m__10h_run2,claude_openrouter_max_claude-fable-5-2_1m__10h,claude-fable-5-2,24,0,0,0,0,"{""v1.2"": 24}",24
+codex_non_api_gpt-5.3-codex_10h_run1,codex_non_api_gpt-5.3-codex_10h,gpt-5.3-codex,28,2,0,0,0,"{""v1.0"": 28}",0
+codex_non_api_gpt-5.3-codex_10h_run2,codex_non_api_gpt-5.3-codex_10h,gpt-5.3-codex,28,1,0,0,0,"{""v1.0"": 28}",0
+codex_non_api_gpt-5.3-codex_10h_run3,codex_non_api_gpt-5.3-codex_10h,gpt-5.3-codex,28,0,0,1,0,"{""v1.0"": 27, ""None"": 1}",0
+codex_non_api_high_gpt-5.2_10h_run3,codex_non_api_high_gpt-5.2_10h,gpt-5.2,10,1,0,0,0,"{""v1.0"": 10}",0
+codex_non_api_high_gpt-5.3-codex_10h_run1,codex_non_api_high_gpt-5.3-codex_10h,gpt-5.3-codex,28,2,0,1,0,"{""v1.0"": 28}",0
+codex_non_api_high_gpt-5.3-codex_10h_run2,codex_non_api_high_gpt-5.3-codex_10h,gpt-5.3-codex,28,2,0,0,0,"{""v1.0"": 28}",0
+codex_non_api_high_gpt-5.3-codex_10h_run3,codex_non_api_high_gpt-5.3-codex_10h,gpt-5.3-codex,28,0,0,2,0,"{""v1.0"": 28}",0
+codex_non_api_high_gpt-5.4_10h_run1,codex_non_api_high_gpt-5.4_10h,gpt-5.4,28,3,0,0,0,"{""v1.2"": 23, ""v1.1"": 4, ""None"": 1}",24
+codex_non_api_high_gpt-5.4_10h_run2,codex_non_api_high_gpt-5.4_10h,gpt-5.4,28,3,0,0,0,"{""v1.2"": 24, ""v1.0"": 2, ""v1.1"": 2}",24
+codex_non_api_high_gpt-5.4_10h_run3,codex_non_api_high_gpt-5.4_10h,gpt-5.4,28,4,0,0,0,"{""v1.2"": 24, ""v1.0"": 3, ""v1.1"": 1}",24
+codex_non_api_high_reprompt_gpt-5.4_10h,codex_non_api_high_reprompt_gpt-5.4_10h,gpt-5.4,27,6,0,0,0,"{""v1.0"": 20, ""v1.1"": 7}",0
+codex_non_api_max_gpt-5.6-sol_10h_run1,codex_non_api_max_gpt-5.6-sol_10h,gpt-5.6-sol,28,0,0,0,0,"{""v1.2"": 24, ""v1.0"": 2, ""v1.1"": 2}",24
+codex_non_api_max_gpt-5.6-sol_10h_run2,codex_non_api_max_gpt-5.6-sol_10h,gpt-5.6-sol,28,0,0,0,0,"{""v1.2"": 24, ""v1.1"": 2, ""v1.0"": 2}",24
+codex_non_api_max_gpt-6-astra_10h_run1,codex_non_api_max_gpt-6-astra_10h,gpt-6-astra,24,0,0,0,0,"{""v1.2"": 24}",24
+codex_non_api_max_gpt-6-astra_10h_run2,codex_non_api_max_gpt-6-astra_10h,gpt-6-astra,24,0,0,0,0,"{""v1.2"": 24}",24
+codex_non_api_max_gpt-6.1-sol_10h_run1,codex_non_api_max_gpt-6.1-sol_10h,gpt-6.1-sol,24,1,0,0,0,"{""v1.2"": 24}",24
+codex_non_api_max_gpt-6.1-sol_10h_run2,codex_non_api_max_gpt-6.1-sol_10h,gpt-6.1-sol,24,1,0,0,0,"{""v1.2"": 24}",24
+codex_non_api_max_gpt-6.2-astra_10h_run1,codex_non_api_max_gpt-6.2-astra_10h,gpt-6.2-astra,16,0,0,0,0,"{""v1.2"": 16}",16
+codex_non_api_max_gpt-6.2-astra_10h_run2,codex_non_api_max_gpt-6.2-astra_10h,gpt-6.2-astra,17,0,0,0,0,"{""v1.2"": 17}",17
+codex_non_api_xhigh_gpt-5.3-codex_10h_run1,codex_non_api_xhigh_gpt-5.3-codex_10h,gpt-5.3-codex,7,0,0,0,0,"{""v1.0"": 7}",0
+codex_non_api_xhigh_gpt-5.5_10h_run1,codex_non_api_xhigh_gpt-5.5_10h,gpt-5.5,28,3,0,0,0,"{""v1.2"": 24, ""v1.1"": 2, ""v1.0"": 2}",24
+codex_non_api_xhigh_gpt-5.5_10h_run2,codex_non_api_xhigh_gpt-5.5_10h,gpt-5.5,28,3,0,0,0,"{""v1.2"": 22, ""None"": 2, ""v1.1"": 3, ""v1.0"": 1}",24
+codex_non_api_xhigh_reprompt_gpt-5.5_10h,codex_non_api_xhigh_reprompt_gpt-5.5_10h,gpt-5.5,28,0,0,0,0,"{""v1.0"": 22, ""v1.1"": 6}",0
+codex_openrouter_max_gpt-6.2-astra_10h_run1,codex_openrouter_max_gpt-6.2-astra_10h,gpt-6.2-astra,8,1,0,0,0,"{""v1.2"": 8}",8
+codex_openrouter_max_gpt-6.2-astra_10h_run2,codex_openrouter_max_gpt-6.2-astra_10h,gpt-6.2-astra,7,0,0,0,0,"{""v1.2"": 7}",7
+cursor_cli_cursor-grok-4.5-high_10h_run1,cursor_cli_cursor-grok-4.5-high_10h,Cursor Grok 4.5 High,28,13,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+cursor_cli_cursor-grok-4.5-high_10h_run2,cursor_cli_cursor-grok-4.5-high_10h,Cursor Grok 4.5 High,28,10,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+glmx_glm-5.2-preview_1m__10h_run1,glmx_glm-5.2-preview_1m__10h,glm-5.2-preview,28,3,0,0,0,"{""v1.2"": 23, ""v1.1"": 4, ""None"": 1}",24
+glmx_glm-5.2-preview_1m__10h_run2,glmx_glm-5.2-preview_1m__10h,glm-5.2-preview,28,2,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+glmx_glm-5.2-preview_1m__10h_run3,glmx_glm-5.2-preview_1m__10h,glm-5.2-preview,28,2,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+glmx_glm-5.3-flash_10h_run1,glmx_glm-5.3-flash_10h,glm-5.3-flash,24,1,0,0,0,"{""v1.2"": 23, ""None"": 1}",24
+glmx_glm-5.3-flash_10h_run2,glmx_glm-5.3-flash_10h,glm-5.3-flash,24,1,0,0,0,"{""v1.2"": 24}",24
+glmx_glm-5.3_1m__10h_run1,glmx_glm-5.3_1m__10h,glm-5.3[1m],24,3,0,0,0,"{""v1.2"": 24}",24
+glmx_glm-5.3_1m__10h_run2,glmx_glm-5.3_1m__10h,glm-5.3[1m],24,2,0,0,0,"{""v1.2"": 24}",24
+kimi_claude_k3-0715_1m__10h_run1,kimi_claude_k3-0715_1m__10h,kismet-0715[1m],28,6,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+kimi_claude_k3-0715_1m__10h_run2,kimi_claude_k3-0715_1m__10h,kismet-0715[1m],28,7,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+kimi_claude_k3-0715_1m__10h_run3,kimi_claude_k3-0715_1m__10h,kismet-0715[1m],28,4,0,0,0,"{""v1.2"": 24, ""v1.1"": 4}",24
+opencode_anthropic_claude-opus-4-5_10h,opencode_anthropic_claude-opus-4-5_10h,claude-opus-4-5,27,4,0,0,0,"{""v1.0"": 27}",0
+opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run1,opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h,glm-5.4,21,1,0,0,0,"{""v1.2"": 20, ""v1.1"": 1}",21
+opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run2,opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h,glm-5.4,24,2,0,0,0,"{""v1.2"": 23, ""v1.1"": 1}",24
+opencode_glm54_openrouter_z-ai_glm-5.4_max_10h_run1,opencode_glm54_openrouter_z-ai_glm-5.4_max_10h,glm-5.4,3,0,0,0,0,"{""v1.2"": 3}",3
+opencode_neon_openrouter_google_gemini-4-neon_xhigh_10h_run1,opencode_neon_openrouter_google_gemini-4-neon_xhigh_10h,gemini-4-neon,24,2,0,0,0,"{""v1.2"": 24}",24
+opencode_neon_openrouter_google_gemini-4-neon_xhigh_10h_run2,opencode_neon_openrouter_google_gemini-4-neon_xhigh_10h,gemini-4-neon,24,1,0,0,0,"{""v1.2"": 24}",24
+opencode_opencode_gemini-3-pro_10h,opencode_opencode_gemini-3-pro_10h,gemini-3-pro,28,0,0,0,0,"{""v1.0"": 28}",0
+opencode_opencode_gemini-3.1-pro_10h_run1,opencode_opencode_gemini-3.1-pro_10h,gemini-3.1-pro,28,2,0,0,0,"{""v1.2"": 23, ""v1.0"": 3, ""v1.1"": 1, ""None"": 1}",24
+opencode_opencode_gemini-3.1-pro_10h_run2,opencode_opencode_gemini-3.1-pro_10h,gemini-3.1-pro,28,1,0,0,0,"{""v1.2"": 24, ""v1.0"": 4}",24
+opencode_opencode_gemini-3.1-pro_10h_run3,opencode_opencode_gemini-3.1-pro_10h,gemini-3.1-pro,28,2,1,0,0,"{""v1.2"": 24, ""v1.0"": 4}",24
+opencode_opencode_glm-4.7-free_10h,opencode_opencode_glm-4.7-free_10h,opencode/glm-4.7-free,14,0,0,0,0,"{""v1.0"": 14}",0
+opencode_opencode_gpt-5.1-codex-max_10h,opencode_opencode_gpt-5.1-codex-max_10h,gpt-5.1-codex-max,28,4,0,0,0,"{""v1.0"": 28}",0
+opencode_opencode_kimi-k2-thinking_10h,opencode_opencode_kimi-k2-thinking_10h,opencode/kimi-k2-thinking,28,4,0,0,0,"{""v1.0"": 27, ""None"": 1}",0
+opencode_opencode_kimi-k2.5_10h_run2,opencode_opencode_kimi-k2.5_10h,opencode/kimi-k2.5,26,4,1,0,0,"{""v1.0"": 26}",0
+opencode_opencode_kimi-k2.6_10h_run1,opencode_opencode_kimi-k2.6_10h,opencode/kimi-k2.6,14,1,0,0,0,"{""v1.0"": 13, ""None"": 1}",0
+opencode_opencode_minimax-m2.1-free_10h,opencode_opencode_minimax-m2.1-free_10h,opencode/minimax-m2.1-free,19,6,0,0,0,"{""v1.0"": 19}",0
+opencode_opencode_minimax-m2.5-free_10h_run2,opencode_opencode_minimax-m2.5-free_10h,opencode/minimax-m2.5-free,23,7,0,0,0,"{""v1.0"": 22, ""v1.1"": 1}",0
+opencode_openrouter_google_gemini-4-argon_10h,opencode_openrouter_google_gemini-4-argon_10h,gemini-4-argon,24,0,0,0,0,"{""v1.2"": 24}",24
+opencode_openrouter_google_gemini-4-argon_10h_run2,opencode_openrouter_google_gemini-4-argon_10h,gemini-4-argon,24,0,0,0,0,"{""v1.2"": 24}",24
+opencode_openrouter_google_gemini-4-carbon_10h_run1,opencode_openrouter_google_gemini-4-carbon_10h,gemini-4-carbon,24,0,0,0,0,"{""v1.2"": 24}",24
+opencode_openrouter_google_gemini-4-carbon_10h_run2,opencode_openrouter_google_gemini-4-carbon_10h,gemini-4-carbon,23,1,0,0,0,"{""v1.2"": 23}",23
+opencode_openrouter_meta_muse-wonder_xhigh_10h_run1,opencode_openrouter_meta_muse-wonder_xhigh_10h,meta/muse-wonder:xhigh,23,9,0,0,0,"{""v1.2"": 23}",23
+opencode_openrouter_meta_muse-wonder_xhigh_10h_run2,opencode_openrouter_meta_muse-wonder_xhigh_10h,meta/muse-wonder:xhigh,24,4,1,1,0,"{""v1.2"": 24}",24
+opencode_zai_glm-5_10h_run2,opencode_zai_glm-5_10h,zai/glm-5,28,3,0,0,0,"{""v1.0"": 28}",0
+qwen3max_qwen3-max-2026-01-23_10h,qwen3max_qwen3-max-2026-01-23_10h,qwen3-max-2026-01-23,28,3,0,0,0,"{""v1.0"": 28}",0
+qwen_code_qwen_qwen4-max_xhigh_10h_run1,qwen_code_qwen_qwen4-max_xhigh_10h,qwen/qwen4-max,24,1,0,0,0,"{""v1.2"": 24}",0
+qwen_code_qwen_qwen4-max_xhigh_10h_run2,qwen_code_qwen_qwen4-max_xhigh_10h,qwen/qwen4-max,24,0,0,0,0,"{""v1.2"": 24}",0

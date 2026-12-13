@@ -1,0 +1,15 @@
+model,name,records_with_repeat,PP,PF,FP,FF,agreement,kappa,pass_accepted,pass_if_earliest_repeat,n_tasks,first_repeat_created,last_repeat_created
+glm,GLM 5.3 (ZCode),37,5,5,7,20,0.676,0.226,11,13,48,2026-10-06,2026-10-13
+astra,GPT-6 Astra,28,8,7,7,6,0.5,-0.005,22,22,48,2026-10-10,2026-10-13
+ds,DeepSeek V4.1 Flash (DSH),27,3,2,4,18,0.778,0.362,6,8,48,2026-10-10,2026-10-13
+k3,Kimi K3,27,2,4,6,15,0.63,0.043,10,12,48,2026-10-10,2026-10-13
+sol,GPT-6.1 Sol,25,7,3,9,6,0.52,0.091,18,24,48,2026-10-10,2026-10-13
+muse,Muse Code - Muse Spark 1.3,21,2,1,4,14,0.762,0.314,6,9,48,2026-10-11,2026-10-13
+qwen,Qwen Code CLI · Qwen 3.8 Max,16,0,0,1,15,0.938,0.0,5,6,48,2026-10-14,2026-10-14
+k27,Kimi K2.7 Code,12,1,1,0,10,0.917,0.625,4,3,48,2026-10-12,2026-10-13
+opus,"Claude Code · Opus 5.5 (Subscription, max effort)",9,7,0,0,2,1.0,1.0,28,28,48,2026-10-12,2026-10-13
+glmf,GLM 5.3 Flash (ZCode),9,0,0,0,9,1.0,nan,6,6,48,2026-10-13,2026-10-13
+gemini,pi · Gemini 4,8,1,2,0,5,0.75,0.385,19,17,48,2026-10-14,2026-10-14
+wonder,Muse Code · Muse Wonder 1.0,7,1,0,0,6,1.0,1.0,11,11,48,2026-10-13,2026-10-13
+step,Step Code - Step 5 Preview,2,0,0,0,2,1.0,nan,5,5,48,2026-10-16,2026-10-16
+gemini-agy,Antigravity · Gemini 4 Argon,1,1,0,0,0,1.0,nan,26,26,48,2026-10-25,2026-10-25

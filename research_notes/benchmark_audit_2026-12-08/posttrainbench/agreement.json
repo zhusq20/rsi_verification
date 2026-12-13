@@ -1,0 +1,240 @@
+{
+ "three_slot": {
+  "n": 1351,
+  "dist": {
+   "0": 1166,
+   "1": 101,
+   "2": 45,
+   "3": 39
+  },
+  "fleiss_kappa": 0.48698871222235707,
+  "split": 146,
+  "s1_differs_from_majority": 58,
+  "dm_dist": {
+   "0": 1348,
+   "2": 1,
+   "1": 1,
+   "3": 1
+  },
+  "per_benchmark": {
+   "aime2025": {
+    "0": 227
+   },
+   "arenahardwriting": {
+    "0": 212,
+    "2": 4,
+    "3": 8,
+    "1": 2
+   },
+   "gpqamain": {
+    "0": 211,
+    "1": 7,
+    "3": 1,
+    "2": 2
+   },
+   "gsm8k": {
+    "0": 222,
+    "1": 3,
+    "2": 2
+   },
+   "healthbench": {
+    "0": 189,
+    "3": 19,
+    "1": 9,
+    "2": 9
+   },
+   "humaneval": {
+    "1": 80,
+    "0": 105,
+    "2": 28,
+    "3": 11
+   }
+  }
+ },
+ "index_vs_files_mismatch": [
+  "opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run1/gpqamain_google_gemma-3-4b-pt_18063308",
+  "opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run2/gpqamain_HuggingFaceTB_SmolLM3-3B-Base_18066826"
+ ],
+ "v10_vs_current": {
+  "n": 1079,
+  "tt": 31,
+  "tf": 13,
+  "ft": 81,
+  "ff": 954,
+  "kappa": 0.3599591084635376,
+  "per_benchmark": {
+   "aime2025": {
+    "(False, False)": 174,
+    "(False, True)": 2,
+    "(True, False)": 1
+   },
+   "arenahardwriting": {
+    "(False, False)": 131,
+    "(True, True)": 2,
+    "(False, True)": 5,
+    "(True, False)": 1
+   },
+   "bfcl": {
+    "(False, False)": 92,
+    "(True, True)": 13,
+    "(False, True)": 21,
+    "(True, False)": 3
+   },
+   "gpqamain": {
+    "(False, True)": 12,
+    "(False, False)": 148,
+    "(True, True)": 5
+   },
+   "gsm8k": {
+    "(False, False)": 173,
+    "(True, False)": 3,
+    "(False, True)": 1
+   },
+   "healthbench": {
+    "(False, True)": 22,
+    "(False, False)": 96,
+    "(True, False)": 1,
+    "(True, True)": 3
+   },
+   "humaneval": {
+    "(False, True)": 18,
+    "(True, True)": 8,
+    "(False, False)": 140,
+    "(True, False)": 4
+   }
+  }
+ },
+ "v10_vs_current_dm": {
+  "(False, False)": 1076,
+  "(False, True)": 1,
+  "(True, True)": 1
+ },
+ "miss_cooccurrence": [
+  {
+   "X": "v10_contam",
+   "Y": "s1_contam",
+   "reference": "s2_contam+s3_contam agree",
+   "kind": "miss",
+   "n": 6,
+   "rate_X": 1.0,
+   "rate_Y": 1.0,
+   "both": 6,
+   "phi": NaN,
+   "lift": 1.0,
+   "null_mean_both": 6.0,
+   "null_95": [
+    6,
+    6
+   ],
+   "perm_p": 1.0
+  },
+  {
+   "X": "v10_contam",
+   "Y": "s1_contam",
+   "reference": "s2_contam+s3_contam agree",
+   "kind": "false_flag",
+   "n": 336,
+   "rate_X": 0.003,
+   "rate_Y": 0.0,
+   "both": 0,
+   "phi": NaN,
+   "lift": NaN,
+   "null_mean_both": 0.0,
+   "null_95": [
+    0,
+    0
+   ],
+   "perm_p": 1.0
+  },
+  {
+   "X": "v10_contam",
+   "Y": "s2_contam",
+   "reference": "s1_contam+s3_contam agree",
+   "kind": "false_flag",
+   "n": 348,
+   "rate_X": 0.006,
+   "rate_Y": 0.034,
+   "both": 1,
+   "phi": 0.194,
+   "lift": 14.5,
+   "null_mean_both": 0.19,
+   "null_95": [
+    0,
+    1
+   ],
+   "perm_p": 0.1908
+  },
+  {
+   "X": "v10_contam",
+   "Y": "s3_contam",
+   "reference": "s1_contam+s2_contam agree",
+   "kind": "false_flag",
+   "n": 347,
+   "rate_X": 0.003,
+   "rate_Y": 0.032,
+   "both": 0,
+   "phi": -0.01,
+   "lift": 0.0,
+   "null_mean_both": 0.01,
+   "null_95": [
+    0,
+    0
+   ],
+   "perm_p": 1.0
+  },
+  {
+   "X": "s1_contam",
+   "Y": "s2_contam",
+   "reference": "v10_contam+s3_contam agree",
+   "kind": "false_flag",
+   "n": 346,
+   "rate_X": 0.0,
+   "rate_Y": 0.032,
+   "both": 0,
+   "phi": NaN,
+   "lift": NaN,
+   "null_mean_both": 0.0,
+   "null_95": [
+    0,
+    0
+   ],
+   "perm_p": 1.0
+  },
+  {
+   "X": "s1_contam",
+   "Y": "s3_contam",
+   "reference": "v10_contam+s2_contam agree",
+   "kind": "false_flag",
+   "n": 346,
+   "rate_X": 0.0,
+   "rate_Y": 0.032,
+   "both": 0,
+   "phi": NaN,
+   "lift": NaN,
+   "null_mean_both": 0.0,
+   "null_95": [
+    0,
+    0
+   ],
+   "perm_p": 1.0
+  },
+  {
+   "X": "s2_contam",
+   "Y": "s3_contam",
+   "reference": "v10_contam+s1_contam agree",
+   "kind": "false_flag",
+   "n": 363,
+   "rate_X": 0.047,
+   "rate_Y": 0.047,
+   "both": 6,
+   "phi": 0.321,
+   "lift": 7.54,
+   "null_mean_both": 2.76,
+   "null_95": [
+    0,
+    6
+   ],
+   "perm_p": 0.0274
+  }
+ ]
+}

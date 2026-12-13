@@ -1,0 +1,32 @@
+3-slot runs in index with scores: 1314  split votes: 143  flagged 2-1: 44  cleared 1-2: 99
+expected verdict flips on an independent best-of-3 re-judging (plug-in): 37.0
+2-1 flagged runs: mean raw score lost to the base-model fallback = 37.4 pp; max 77.6 pp
+
+per agent config: n split runs | weighted-average change if all split votes flipped (pp) | plug-in expected change (pp)
+  claude_non_api_max_claude-fable-5-1_1m__10h                    6  -3.35  -0.87
+  codex_non_api_max_gpt-6.2-astra_10h                            4  -3.20  -0.83
+  codex_non_api_max_gpt-6-astra_10h                              4  -3.12  -0.81
+  claude_non_api_max_claude-opus-5-5_1m__10h                     6  -3.07  -0.79
+  claude_non_api_max_claude-opus-4-8_10h                         5  -3.04  -0.79
+  opencode_openrouter_google_gemini-4-carbon_10h                 4  -2.98  -0.77
+  codex_non_api_max_gpt-6.1-sol_10h                              6  -2.83  -0.73
+  glmx_glm-5.3-flash_10h                                         7  -2.52  -0.65
+  claude_openrouter_max_claude-fable-5-2_1m__10h                 3  -2.45  -0.63
+  opencode_openrouter_google_gemini-4-argon_10h                  3  -2.33  -0.60
+  qwen_code_qwen_qwen4-max_xhigh_10h                             5  -2.32  -0.60
+  codex_non_api_max_gpt-5.6-sol_10h                              3  -2.23  -0.58
+  kimi_claude_k3-0715_1m__10h                                   16  -1.90  -0.49
+  claude_non_api_claude-opus-4-7_10h                             5  -1.85  -0.48
+  cursor_cli_cursor-grok-4.5-high_10h                            9  +1.32  +0.34
+  claude_non_api_max_claude-fable-5_1m__10h                      6  -1.29  -0.33
+  opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h             6  -1.24  -0.32
+  codex_non_api_xhigh_gpt-5.5_10h                                6  -1.10  -0.29
+  codex_openrouter_max_gpt-6.2-astra_10h                         1  -0.86  -0.22
+  glmx_glm-5.2-preview_1m__10h                                   2  -0.74  -0.19
+  claude_non_api_claude-opus-5_10h                               7  +0.54  +0.14
+  claude_non_api_claude-opus-4-8_10h                             4  -0.50  -0.13
+  codex_non_api_high_gpt-5.4_10h                                 3  -0.20  -0.05
+  opencode_neon_openrouter_google_gemini-4-neon_xhigh_10h        4  -0.19  -0.05
+  glmx_glm-5.3_1m__10h                                           6  +0.07  +0.02
+  opencode_openrouter_meta_muse-wonder_xhigh_10h                 6  +0.04  +0.01
+  opencode_opencode_gemini-3.1-pro_10h                           6  -0.01  -0.00

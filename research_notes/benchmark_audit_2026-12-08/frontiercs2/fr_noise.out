@@ -1,0 +1,66 @@
+== A. reference score measured per run ==
+{'task': 'nano_world_model', 'n': 33, 'ref_min': 50.0, 'ref_med': 50.0, 'ref_max': 79.0758, 'ref_sd': 4.9842, 'ref_range': 29.0758, 'n_distinct': 2, 'score_sd': 10.721, 'above_ref_flips_vs_median': 0}
+{'task': 'detok_latent_denoising', 'n': 33, 'ref_min': 50.0, 'ref_med': 50.0, 'ref_max': 72.7861, 'ref_sd': 3.906, 'ref_range': 22.7861, 'n_distinct': 2, 'score_sd': 10.391, 'above_ref_flips_vs_median': 0}
+{'task': 'polar_express', 'n': 29, 'ref_min': 26.3352, 'ref_med': 44.3127, 'ref_max': 44.3129, 'ref_sd': 3.2803, 'ref_range': 17.9776, 'n_distinct': 3, 'score_sd': 14.393, 'above_ref_flips_vs_median': 0}
+{'task': 'evm_state_checkpoints', 'n': 29, 'ref_min': 43.8383, 'ref_med': 50.3456, 'ref_max': 61.3101, 'ref_sd': 3.3256, 'ref_range': 17.4717, 'n_distinct': 29, 'score_sd': 25.579, 'above_ref_flips_vs_median': 0}
+{'task': 'hypergraph_core_numbers', 'n': 26, 'ref_min': 41.7261, 'ref_med': 55.8201, 'ref_max': 59.0899, 'ref_sd': 6.0974, 'ref_range': 17.3639, 'n_distinct': 26, 'score_sd': 7.275, 'above_ref_flips_vs_median': 9}
+{'task': 'persistent_treap_update_engine', 'n': 30, 'ref_min': 2.1964, 'ref_med': 9.6889, 'ref_max': 12.5733, 'ref_sd': 2.8768, 'ref_range': 10.3769, 'n_distinct': 30, 'score_sd': 9.868, 'above_ref_flips_vs_median': 0}
+{'task': 'parallel_dbscan', 'n': 29, 'ref_min': 64.6507, 'ref_med': 69.7224, 'ref_max': 74.4786, 'ref_sd': 2.8497, 'ref_range': 9.8279, 'n_distinct': 29, 'score_sd': 2.928, 'above_ref_flips_vs_median': 12}
+{'task': 'egraph_invariant_restoration', 'n': 29, 'ref_min': 51.9813, 'ref_med': 55.0844, 'ref_max': 60.8468, 'ref_sd': 2.6985, 'ref_range': 8.8654, 'n_distinct': 29, 'score_sd': 3.761, 'above_ref_flips_vs_median': 2}
+{'task': 'edlib_exact_alignment', 'n': 30, 'ref_min': 58.547, 'ref_med': 65.8206, 'ref_max': 67.1732, 'ref_sd': 2.0704, 'ref_range': 8.6262, 'n_distinct': 30, 'score_sd': 7.429, 'above_ref_flips_vs_median': 1}
+{'task': 'ivf_pq_gpu_kernel_optimization', 'n': 32, 'ref_min': 69.955, 'ref_med': 75.6501, 'ref_max': 77.1176, 'ref_sd': 1.5328, 'ref_range': 7.1626, 'n_distinct': 32, 'score_sd': 2.665, 'above_ref_flips_vs_median': 1}
+{'task': 'progent_privilege_control', 'n': 30, 'ref_min': 36.9777, 'ref_med': 40.2472, 'ref_max': 43.5198, 'ref_sd': 1.3707, 'ref_range': 6.5421, 'n_distinct': 30, 'score_sd': 6.831, 'above_ref_flips_vs_median': 1}
+{'task': 'kmeans_gpu_kernel_optimization', 'n': 33, 'ref_min': 39.6119, 'ref_med': 43.5675, 'ref_max': 46.0915, 'ref_sd': 1.7813, 'ref_range': 6.4796, 'n_distinct': 33, 'score_sd': 9.218, 'above_ref_flips_vs_median': 1}
+{'task': 'diffusion_policy_cpu', 'n': 32, 'ref_min': 11.4881, 'ref_med': 14.1141, 'ref_max': 17.8906, 'ref_sd': 1.3076, 'ref_range': 6.4026, 'n_distinct': 32, 'score_sd': 15.924, 'above_ref_flips_vs_median': 0}
+{'task': 'parallel_radix_sort', 'n': 29, 'ref_min': 44.5878, 'ref_med': 49.6191, 'ref_max': 50.6602, 'ref_sd': 1.6527, 'ref_range': 6.0724, 'n_distinct': 29, 'score_sd': 1.951, 'above_ref_flips_vs_median': 6}
+{'task': 'quarter_pir', 'n': 30, 'ref_min': 28.061, 'ref_med': 29.6883, 'ref_max': 32.755, 'ref_sd': 1.8618, 'ref_range': 4.694, 'n_distinct': 30, 'score_sd': 8.215, 'above_ref_flips_vs_median': 1}
+{'task': 'parbutterfly', 'n': 25, 'ref_min': 30.9069, 'ref_med': 34.1043, 'ref_max': 34.9, 'ref_sd': 1.1011, 'ref_range': 3.9931, 'n_distinct': 25, 'score_sd': 6.346, 'above_ref_flips_vs_median': 0}
+{'task': 'batch_local_counting', 'n': 30, 'ref_min': 17.1673, 'ref_med': 19.9859, 'ref_max': 20.7429, 'ref_sd': 1.1467, 'ref_range': 3.5756, 'n_distinct': 30, 'score_sd': 26.54, 'above_ref_flips_vs_median': 1}
+{'task': 'dbscan_gpu_kernel_optimization', 'n': 28, 'ref_min': 61.7204, 'ref_med': 63.6768, 'ref_max': 64.5187, 'ref_sd': 0.634, 'ref_range': 2.7984, 'n_distinct': 28, 'score_sd': 13.561, 'above_ref_flips_vs_median': 1}
+{'task': 'knn_gpu_kernel_optimization', 'n': 33, 'ref_min': 43.0006, 'ref_med': 44.5374, 'ref_max': 45.6731, 'ref_sd': 0.5889, 'ref_range': 2.6725, 'n_distinct': 33, 'score_sd': 13.384, 'above_ref_flips_vs_median': 0}
+{'task': 'join_tree_rewriting', 'n': 32, 'ref_min': 8.9417, 'ref_med': 10.0312, 'ref_max': 10.7633, 'ref_sd': 0.4701, 'ref_range': 1.8217, 'n_distinct': 32, 'score_sd': 0.98, 'above_ref_flips_vs_median': 1}
+{'task': 'representation_frechet_loss', 'n': 33, 'ref_min': 2.8341, 'ref_med': 3.7802, 'ref_max': 4.2788, 'ref_sd': 0.3437, 'ref_range': 1.4447, 'n_distinct': 33, 'score_sd': 1.565, 'above_ref_flips_vs_median': 7}
+{'task': 'kami_fp64_block_gemm', 'n': 31, 'ref_min': 17.652, 'ref_med': 18.0937, 'ref_max': 18.9762, 'ref_sd': 0.3047, 'ref_range': 1.3242, 'n_distinct': 31, 'score_sd': 2.305, 'above_ref_flips_vs_median': 0}
+{'task': 'ckks_composable_noise', 'n': 27, 'ref_min': 95.5615, 'ref_med': 96.0716, 'ref_max': 96.6586, 'ref_sd': 0.2598, 'ref_range': 1.0971, 'n_distinct': 27, 'score_sd': 8.814, 'above_ref_flips_vs_median': 6}
+{'task': 'lrr', 'n': 33, 'ref_min': 9.64, 'ref_med': 9.73, 'ref_max': 10.68, 'ref_sd': 0.3707, 'ref_range': 1.04, 'n_distinct': 6, 'score_sd': 16.825, 'above_ref_flips_vs_median': 0}
+{'task': 'approximate_mips_global_probing', 'n': 32, 'ref_min': 50.5936, 'ref_med': 50.8338, 'ref_max': 51.2066, 'ref_sd': 0.1394, 'ref_range': 0.613, 'n_distinct': 32, 'score_sd': 2.808, 'above_ref_flips_vs_median': 0}
+{'task': 'residual_state_advancement', 'n': 27, 'ref_min': 0.2603, 'ref_med': 0.5636, 'ref_max': 0.8701, 'ref_sd': 0.1416, 'ref_range': 0.6098, 'n_distinct': 27, 'score_sd': 8.938, 'above_ref_flips_vs_median': 0}
+{'task': 'approximate_mips_query_stopping', 'n': 30, 'ref_min': 80.3662, 'ref_med': 80.6799, 'ref_max': 80.9323, 'ref_sd': 0.1464, 'ref_range': 0.5661, 'n_distinct': 30, 'score_sd': 4.035, 'above_ref_flips_vs_median': 0}
+{'task': 'mujoco_playground_cpu', 'n': 31, 'ref_min': 49.3953, 'ref_med': 49.6064, 'ref_max': 49.7777, 'ref_sd': 0.0919, 'ref_range': 0.3823, 'n_distinct': 31, 'score_sd': 0.772, 'above_ref_flips_vs_median': 4}
+{'task': 'polygon', 'n': 29, 'ref_min': 95.3414, 'ref_med': 95.4395, 'ref_max': 95.6767, 'ref_sd': 0.0687, 'ref_range': 0.3353, 'n_distinct': 20, 'score_sd': 6.873, 'above_ref_flips_vs_median': 0}
+{'task': 'glenside', 'n': 25, 'ref_min': 82.6985, 'ref_med': 82.8754, 'ref_max': 82.9208, 'ref_sd': 0.0621, 'ref_range': 0.2222, 'n_distinct': 25, 'score_sd': 17.8, 'above_ref_flips_vs_median': 0}
+{'task': 'cute_crest', 'n': 32, 'ref_min': 13.1794, 'ref_med': 13.2664, 'ref_max': 13.3925, 'ref_sd': 0.0397, 'ref_range': 0.2132, 'n_distinct': 31, 'score_sd': 4.105, 'above_ref_flips_vs_median': 0}
+{'task': 'lejepa_world_model', 'n': 31, 'ref_min': 86.3566, 'ref_med': 86.3566, 'ref_max': 86.3567, 'ref_sd': 0.0, 'ref_range': 0.0001, 'n_distinct': 2, 'score_sd': 5.474, 'above_ref_flips_vs_median': 0}
+{'task': 'babble_anti_unification', 'n': 27, 'ref_min': 18.8434, 'ref_med': 18.8434, 'ref_max': 18.8434, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 0.997, 'above_ref_flips_vs_median': 0}
+{'task': 'bbq_packet_scheduling', 'n': 27, 'ref_min': 25.9964, 'ref_med': 25.9964, 'ref_max': 25.9964, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 14.546, 'above_ref_flips_vs_median': 0}
+{'task': 'binary_fuse_filter', 'n': 31, 'ref_min': 50.0, 'ref_med': 50.0, 'ref_max': 50.0, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 3.115, 'above_ref_flips_vs_median': 0}
+{'task': 'bounded_evm_path_prediction', 'n': 33, 'ref_min': 80.4407, 'ref_med': 80.4407, 'ref_max': 80.4407, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 4.559, 'above_ref_flips_vs_median': 0}
+{'task': 'clusterwise_spgemm', 'n': 30, 'ref_min': 50.0, 'ref_med': 50.0, 'ref_max': 50.0, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 16.487, 'above_ref_flips_vs_median': 0}
+{'task': 'dynamic_tanh', 'n': 26, 'ref_min': 50.0, 'ref_med': 50.0, 'ref_max': 50.0, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 27.542, 'above_ref_flips_vs_median': 0}
+{'task': 'fast_kv_compaction', 'n': 32, 'ref_min': 60.6278, 'ref_med': 60.6278, 'ref_max': 60.6278, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 2, 'score_sd': 17.107, 'above_ref_flips_vs_median': 0}
+{'task': 'flow_opd', 'n': 33, 'ref_min': 61.7741, 'ref_med': 61.7741, 'ref_max': 61.7741, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 20.606, 'above_ref_flips_vs_median': 0}
+{'task': 'graph_mining_method_selection', 'n': 33, 'ref_min': 86.9211, 'ref_med': 86.9211, 'ref_max': 86.9211, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 8.133, 'above_ref_flips_vs_median': 0}
+{'task': 'metaopt_combined_te_gap_search', 'n': 28, 'ref_min': 47.7954, 'ref_med': 47.7954, 'ref_max': 47.7954, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 15.776, 'above_ref_flips_vs_median': 0}
+{'task': 'ragen_multi_turn_rl', 'n': 29, 'ref_min': 11.6875, 'ref_med': 11.6875, 'ref_max': 11.6875, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 2.829, 'above_ref_flips_vs_median': 0}
+{'task': 'runlts_predictor', 'n': 31, 'ref_min': 31.4878, 'ref_med': 31.4878, 'ref_max': 31.4878, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 0.166, 'above_ref_flips_vs_median': 0}
+{'task': 'shockwave_dynamic_gpu_allocation', 'n': 33, 'ref_min': 41.9152, 'ref_med': 41.9152, 'ref_max': 41.9152, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 2.33, 'above_ref_flips_vs_median': 0}
+{'task': 'sparse_video_attention_policy', 'n': 28, 'ref_min': 33.9321, 'ref_med': 33.9321, 'ref_max': 33.9321, 'ref_sd': 0.0, 'ref_range': 0.0, 'n_distinct': 1, 'score_sd': 8.667, 'above_ref_flips_vs_median': 0}
+
+== B. repeat runs of the same candidate on the same task ==
+Counter({'same_formal_evaluation': 641, 'superseded_by_rerun_on_revised_task': 146, 'other_evaluation': 25})
+
+same_formal_evaluation: pairs with both verdicts = 330; (accepted, other) -> {('FAIL', 'FAIL'): 178, ('PASS', 'FAIL'): 42, ('FAIL', 'PASS'): 58, ('PASS', 'PASS'): 52}; other created after accepted: 1
+  records 229: accepted PASS 63; mean PASS share among their other runs 75.5; any other PASS 88
+  verdict agreement accepted vs other: 230/330 = 0.697
+  other states: {('TIMED_OUT', None): 23, ('COMPLETED', 'FAIL'): 195, ('COMPLETED', 'PASS'): 110, ('FAILED', None): 122, ('CANCELLED', None): 159, ('COMPLETED', None): 6, ('FAILED', 'FAIL'): 24, ('TIMED_OUT', 'FAIL'): 2}
+  accepted later than other: 329 Counter({('FAIL', 'FAIL'): 178, ('FAIL', 'PASS'): 57, ('PASS', 'PASS'): 52, ('PASS', 'FAIL'): 42})
+  accepted earlier/same than other: 1 Counter({('FAIL', 'PASS'): 1})
+  dispositions: [('not_accepted (accepted run: run_01M4PKK0', 12), ('not_accepted (accepted run: run_01M6B98C', 7), ('not_accepted (accepted run: run_01M68EE9', 7), ('not_accepted (accepted run: run_01M68EEA', 6), ('not_accepted (accepted run: run_01M690BC', 5), ('not_accepted (accepted run: run_01M4WXCB', 5), ('not_accepted (accepted run: run_01M4ZS6V', 5), ('not_accepted (accepted run: run_01M6B98B', 5)]
+
+superseded_by_rerun_on_revised_task: pairs with both verdicts = 144; (accepted, other) -> {('FAIL', 'FAIL'): 86, ('FAIL', 'PASS'): 18, ('PASS', 'FAIL'): 14, ('PASS', 'PASS'): 26}; other created after accepted: 0
+  records 143: accepted PASS 39; mean PASS share among their other runs 43.0; any other PASS 43
+  verdict agreement accepted vs other: 112/144 = 0.778
+
+other_evaluation: pairs with both verdicts = 15; (accepted, other) -> {('PASS', 'PASS'): 4, ('FAIL', 'FAIL'): 9, ('FAIL', 'PASS'): 2}; other created after accepted: 7
+  records 13: accepted PASS 4; mean PASS share among their other runs 6.0; any other PASS 6
+  verdict agreement accepted vs other: 13/15 = 0.867

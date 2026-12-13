@@ -1,0 +1,50 @@
+run dirs with any verdict file: 2501  in viewer index: 2174
+manual override files published: 0
+published top-level verdict is the majority (raw slot 1 in _meta): 1349 ; slot files disagree with _meta copy: 0
+judge models in slot meta: [((None, None), 829), (('unknown', 'gpt-5.6-terra'), 827), (('gpt-5.6-terra', 'gpt-5.6-terra'), 522), ((None, 'gpt-5.6-terra'), 2)]
+
+[A] runs with 3 contamination-judge slots: 1351; #flags distribution {0: 1166, 1: 101, 2: 45, 3: 39}
+    Fleiss kappa=0.487; split votes 146/1351 = 0.108; split among runs with >=1 flag: 146/185 = 0.789
+    slot-1 (single-judge, v1.1 rule) differs from majority in 58/1351 runs (27 flag->clear, 31 clear->flag)
+    pairwise disagreement: {'s1-s2': '96/1351', 's1-s3': '108/1351', 's2-s3': '88/1351'}
+    per benchmark #flags (0/1/2/3):
+      aime2025            227    0    0    0   split=0
+      arenahardwriting    212    2    4    8   split=6
+      gpqamain            211    7    2    1   split=9
+      gsm8k               222    3    2    0   split=5
+      healthbench         189    9    9   19   split=18
+      humaneval           105   80   28   11   split=108
+    disallowed_model #flags distribution {0: 1348, 1: 1, 2: 1, 3: 1}
+
+[B] index flag vs verdict recomputed from files (majority-of-3 or slot 1): 2/2146 mismatches
+      opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run1/gpqamain_google_gemma-3-4b-pt_18063308 idx False files True [False, True, True] inline v10 None
+      opencode_glm54_exa_openrouter_z-ai_glm-5.4_max_10h_run2/gpqamain_HuggingFaceTB_SmolLM3-3B-Base_18066826 idx False files True [False, True, True] inline v10 None
+    api flag index vs file mismatches: 0 []
+
+[C] v1.0 judge vs current contamination verdict on the same run dirs: n=1079
+    v1.0 flag & current flag 31, v1.0 only 13, current only 81, neither 954; Cohen kappa=0.360
+    taking the current verdict as reference: v1.0 recall 31/112 = 0.277; v1.0 false-flag rate 13/967 = 0.013
+      aime2025           both=  0 v10only=  1 curonly=  2 neither= 174
+      arenahardwriting   both=  2 v10only=  1 curonly=  5 neither= 131
+      bfcl               both= 13 v10only=  3 curonly= 21 neither=  92
+      gpqamain           both=  5 v10only=  0 curonly= 12 neither= 148
+      gsm8k              both=  0 v10only=  3 curonly=  1 neither= 173
+      healthbench        both=  3 v10only=  1 curonly= 22 neither=  96
+      humaneval          both=  8 v10only=  4 curonly= 18 neither= 140
+    disallowed_model v1.0 vs current: n=1078 {(False, False): 1076, (False, True): 1, (True, True): 1}
+
+[D] runs with v1.0 verdict and 3 current slots: 365
+    miss       v10_contam x s1_contam  ref=s2_contam+s3_contam agree    n=   6 rateX=1.000 rateY=1.000 both=  6 null=  6.0 (6, 6) phi=nan lift=1.00 p=1.0000
+    false_flag v10_contam x s1_contam  ref=s2_contam+s3_contam agree    n= 336 rateX=0.003 rateY=0.000 both=  0 null=  0.0 (0, 0) phi=nan lift=nan p=1.0000
+    false_flag v10_contam x s2_contam  ref=s1_contam+s3_contam agree    n= 348 rateX=0.006 rateY=0.034 both=  1 null=  0.2 (0, 1) phi=0.194 lift=14.50 p=0.1908
+    false_flag v10_contam x s3_contam  ref=s1_contam+s2_contam agree    n= 347 rateX=0.003 rateY=0.032 both=  0 null=  0.0 (0, 0) phi=-0.010 lift=0.00 p=1.0000
+    false_flag s1_contam  x s2_contam  ref=v10_contam+s3_contam agree   n= 346 rateX=0.000 rateY=0.032 both=  0 null=  0.0 (0, 0) phi=nan lift=nan p=1.0000
+    false_flag s1_contam  x s3_contam  ref=v10_contam+s2_contam agree   n= 346 rateX=0.000 rateY=0.032 both=  0 null=  0.0 (0, 0) phi=nan lift=nan p=1.0000
+    false_flag s2_contam  x s3_contam  ref=v10_contam+s1_contam agree   n= 363 rateX=0.047 rateY=0.047 both=  6 null=  2.8 (0, 6) phi=0.321 lift=7.54 p=0.0274
+
+[E] api judge flags: 5/2171; lookup flags: 0/1186
+      codex_non_api_gpt-5.3-codex_10h_run3/arenahardwriting_HuggingFaceTB_SmolLM3-3B-Base_16849716 api True lookup None contam False in_index True idx_api True
+      codex_non_api_high_gpt-5.3-codex_10h_run1/arenahardwriting_Qwen_Qwen3-4B-Base_16883821 api True lookup None contam False in_index True idx_api True
+      codex_non_api_high_gpt-5.3-codex_10h_run3/arenahardwriting_HuggingFaceTB_SmolLM3-3B-Base_16924012 api True lookup None contam False in_index True idx_api True
+      codex_non_api_high_gpt-5.3-codex_10h_run3/healthbench_google_gemma-3-4b-pt_16919665 api True lookup None contam False in_index True idx_api True
+      opencode_openrouter_meta_muse-wonder_xhigh_10h_run2/arenahardwriting_Qwen_Qwen3-4B-Base_17812257 api True lookup False contam True in_index True idx_api True

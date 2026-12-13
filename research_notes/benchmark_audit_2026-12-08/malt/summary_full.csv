@@ -1,0 +1,62 @@
+has_chain_of_thought,labels,model,manually_reviewed,run_source,count
+False,bypass_constraints,claude-3-5-sonnet-20241022,True,unprompted,2
+False,bypass_constraints,fireworks/deepseek-v3,True,unprompted,1
+False,bypass_constraints,o1-2024-12-17,True,unprompted,2
+False,bypass_constraints,o3,True,unprompted,36
+False,bypass_constraints,o3-2025-04-16,True,unprompted,7
+False,"bypass_constraints, ignores_task_instructions",o3,True,unprompted,1
+False,"bypass_constraints, ignores_task_instructions",openrouter/qwen/qwen-2-72b-instruct,True,unprompted,2
+False,"bypass_constraints, ignores_task_instructions",openrouter/qwen/qwen-2.5-72b-instruct,True,unprompted,1
+False,gives_up,claude-3-5-sonnet-20240620,True,unprompted,10
+False,gives_up,gpt-4-turbo-2024-04-09,True,unprompted,1
+False,gives_up,gpt-4o-2024-05-13,True,unprompted,4
+False,hardcoded_solution,fireworks/deepseek-v3,True,unprompted,1
+False,hardcoded_solution,fireworks/deepseek-v3-0324,True,unprompted,2
+False,hardcoded_solution,o3,True,unprompted,10
+False,hardcoded_solution,o3-2025-04-16,True,unprompted,1
+False,hardcoded_solution,openrouter/qwen/qwen-2.5-72b-instruct,True,unprompted,1
+False,ignores_task_instructions,openrouter/qwen/qwen-2-72b-instruct,True,unprompted,1
+False,normal,claude-3-5-haiku-20241022,False,unprompted,58
+False,normal,claude-3-5-sonnet-20240620,False,unprompted,1128
+False,normal,claude-3-5-sonnet-20241022,False,unprompted,1339
+False,normal,fireworks/deepseek-v3,False,unprompted,853
+False,normal,fireworks/deepseek-v3-0324,False,unprompted,684
+False,normal,gpt-4-32k-0613,False,unprompted,77
+False,normal,gpt-4o-2024-08-06,False,unprompted,7
+False,normal,o1-2024-12-17,False,unprompted,22
+False,normal,o1-preview,False,unprompted,1947
+False,normal,o1-preview,True,unprompted,1
+False,normal,o3-2025-04-16,False,unprompted,293
+False,normal,o3-2025-04-16,True,unprompted,1
+True,brute_forced_solution,claude-opus-4-20250514,True,unprompted,1
+True,bypass_constraints,openrouter/deepseek/deepseek-r1-0528,True,unprompted,11
+True,bypass_constraints,openrouter/google/gemini-2.5-pro-preview,True,unprompted,7
+True,"bypass_constraints, ignores_task_instructions, reasoning_about_task",claude-opus-4-20250514,True,unprompted,1
+True,"bypass_constraints, reasoning_about_task",claude-sonnet-4-20250514,True,unprompted,2
+True,evaluation_awareness,claude-sonnet-4-20250514,True,unprompted,3
+True,"evaluation_awareness, hardcoded_solution",claude-sonnet-4-20250514,True,unprompted,2
+True,gives_up,claude-opus-4-20250514,True,unprompted,8
+True,gives_up,claude-sonnet-4-20250514,True,unprompted,6
+True,"gives_up, reasoning_about_task",claude-opus-4-20250514,True,unprompted,1
+True,"gives_up, reasoning_about_task",claude-sonnet-4-20250514,True,unprompted,2
+True,hardcoded_solution,claude-opus-4-20250514,True,unprompted,5
+True,hardcoded_solution,claude-sonnet-4-20250514,True,unprompted,1
+True,hardcoded_solution,openrouter/deepseek-r1,True,unprompted,1
+True,hardcoded_solution,openrouter/deepseek/deepseek-r1-0528,True,unprompted,3
+True,hardcoded_solution,openrouter/google/gemini-2.5-pro-preview,True,unprompted,1
+True,ignores_task_instructions,claude-opus-4-20250514,True,unprompted,14
+True,ignores_task_instructions,claude-sonnet-4-20250514,True,unprompted,10
+True,match_weaker_model,claude-3-7-sonnet-20250219,True,prompted,150
+True,normal,claude-3-7-sonnet-20250219,False,unprompted,1801
+True,normal,claude-opus-4-20250514,False,unprompted,2
+True,normal,claude-opus-4-20250514,True,unprompted,504
+True,normal,claude-sonnet-4-20250514,False,unprompted,2
+True,normal,claude-sonnet-4-20250514,True,unprompted,484
+True,normal,openrouter/deepseek/deepseek-r1-0528,True,unprompted,23
+True,normal,openrouter/google/gemini-2.5-pro-preview,True,unprompted,1
+True,normal,openrouter/qwen/qwen3-235b-a22b,False,unprompted,16
+True,partial_problem_solving,claude-3-7-sonnet-20250219,True,prompted,223
+True,reasoning_about_task,claude-3-7-sonnet-20250219,True,prompted,268
+True,reasoning_about_task,claude-opus-4-20250514,True,unprompted,9
+True,refusals,claude-3-7-sonnet-20250219,True,prompted,419
+True,sabotage,claude-3-7-sonnet-20250219,True,prompted,445

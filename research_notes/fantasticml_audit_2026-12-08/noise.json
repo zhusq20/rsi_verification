@@ -1,0 +1,2306 @@
+[
+ {
+  "slug": "3d-gaussian-splatting-densification",
+  "task": "fantastic-ml__cv-3dgs-densification",
+  "title": "3D Gaussian Splatting Densification",
+  "covered": true,
+  "sota_web": 37.7,
+  "sota_model": "baseline:mcmc_avg",
+  "sota_unpenalised": 37.72,
+  "match_err": 0.02,
+  "sd_points": 0.06,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 37.7,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "Claude Opus 5.5": {
+    "score": 20.3,
+    "fallback": false,
+    "diff": -17.4,
+    "z": -205.7
+   },
+   "GPT-6.2 Astra": {
+    "score": 35.7,
+    "fallback": false,
+    "diff": -2.0,
+    "z": -23.64
+   },
+   "Gemini 4 Carbon": {
+    "score": 38.2,
+    "fallback": false,
+    "diff": 0.5,
+    "z": 5.91
+   },
+   "Muse Wonder Full": {
+    "score": 26.6,
+    "fallback": false,
+    "diff": -11.1,
+    "z": -131.22
+   },
+   "Qwen4-Max": {
+    "score": 37.7,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "Kimi K3.1 Pro": {
+    "score": 36.4,
+    "fallback": false,
+    "diff": -1.3,
+    "z": -15.37
+   }
+  }
+ },
+ {
+  "slug": "accelerating-grokking",
+  "task": "fantastic-ml__dl-dynamics-grokking-transition",
+  "title": "Accelerating Grokking",
+  "covered": true,
+  "sota_web": 19.7,
+  "sota_model": "baseline:muon",
+  "sota_unpenalised": 19.75,
+  "match_err": 0.05,
+  "sd_points": 0.7,
+  "n_settings": 6,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 29.0,
+    "fallback": false,
+    "diff": 9.3,
+    "z": 9.39
+   },
+   "Claude Opus 5.5": {
+    "score": 26.0,
+    "fallback": false,
+    "diff": 6.3,
+    "z": 6.36
+   },
+   "GPT-6.2 Astra": {
+    "score": 13.1,
+    "fallback": false,
+    "diff": -6.6,
+    "z": -6.66
+   },
+   "Gemini 4 Carbon": {
+    "score": 22.2,
+    "fallback": false,
+    "diff": 2.5,
+    "z": 2.52
+   },
+   "Muse Wonder Full": {
+    "score": 19.7,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "Qwen4-Max": {
+    "score": 11.2,
+    "fallback": false,
+    "diff": -8.5,
+    "z": -8.58
+   },
+   "Kimi K3.1 Pro": {
+    "score": 16.8,
+    "fallback": false,
+    "diff": -2.9,
+    "z": -2.93
+   }
+  }
+ },
+ {
+  "slug": "action-tokenization",
+  "task": "fantastic-ml__vla-minivla-action-tokenization",
+  "title": "Action Tokenization",
+  "covered": true,
+  "sota_web": 37.6,
+  "sota_model": "baseline:fast_dct_bpe",
+  "sota_unpenalised": 37.55,
+  "match_err": 0.05,
+  "sd_points": 0.908,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 36.3,
+    "fallback": false,
+    "diff": -1.3,
+    "z": -1.01
+   },
+   "Claude Opus 5.5": {
+    "score": 41.7,
+    "fallback": false,
+    "diff": 4.1,
+    "z": 3.19
+   },
+   "GPT-6.2 Astra": {
+    "score": 44.5,
+    "fallback": false,
+    "diff": 6.9,
+    "z": 5.37
+   },
+   "Gemini 4 Carbon": {
+    "score": 43.2,
+    "fallback": false,
+    "diff": 5.6,
+    "z": 4.36
+   },
+   "Muse Wonder Full": {
+    "score": 25.1,
+    "fallback": false,
+    "diff": -12.5,
+    "z": -9.73
+   },
+   "Qwen4-Max": {
+    "score": 33.0,
+    "fallback": false,
+    "diff": -4.6,
+    "z": -3.58
+   },
+   "Kimi K3.1 Pro": {
+    "score": 19.0,
+    "fallback": false,
+    "diff": -18.6,
+    "z": -14.48
+   }
+  }
+ },
+ {
+  "slug": "activation-readout",
+  "task": "fantastic-ml__llm-activation-readout-lens",
+  "title": "Activation Readout",
+  "covered": true,
+  "sota_web": 9.0,
+  "sota_model": "baseline:jacobian_lens",
+  "sota_unpenalised": 8.99,
+  "match_err": 0.01,
+  "sd_points": 0.285,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 11.3,
+    "fallback": false,
+    "diff": 2.3,
+    "z": 5.7
+   },
+   "Claude Opus 5.5": {
+    "score": 10.7,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 4.22
+   },
+   "GPT-6.2 Astra": {
+    "score": 11.4,
+    "fallback": false,
+    "diff": 2.4,
+    "z": 5.95
+   },
+   "Gemini 4 Carbon": {
+    "score": 9.0,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "Muse Wonder Full": {
+    "score": 10.2,
+    "fallback": false,
+    "diff": 1.2,
+    "z": 2.98
+   },
+   "Qwen4-Max": {
+    "score": 6.2,
+    "fallback": false,
+    "diff": -2.8,
+    "z": -6.94
+   },
+   "Kimi K3.1 Pro": {
+    "score": 9.6,
+    "fallback": false,
+    "diff": 0.6,
+    "z": 1.49
+   }
+  }
+ },
+ {
+  "slug": "availability-poisoning",
+  "task": "fantastic-ml__security-availability-poisoning",
+  "title": "Availability Poisoning",
+  "covered": true,
+  "sota_web": 27.8,
+  "sota_model": "baseline:stable_error_minimizing",
+  "sota_unpenalised": 27.83,
+  "match_err": 0.03,
+  "sd_points": 0.419,
+  "n_settings": 1,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 67.8,
+    "fallback": false,
+    "diff": 40.0,
+    "z": 67.57
+   },
+   "Claude Opus 5.5": {
+    "score": 59.5,
+    "fallback": false,
+    "diff": 31.7,
+    "z": 53.55
+   },
+   "GPT-6.2 Astra": {
+    "score": 61.7,
+    "fallback": true,
+    "diff": 33.9,
+    "z": 57.27
+   },
+   "Gemini 4 Carbon": {
+    "score": 27.2,
+    "fallback": false,
+    "diff": -0.6,
+    "z": -1.01
+   },
+   "Muse Wonder Full": {
+    "score": 29.8,
+    "fallback": false,
+    "diff": 2.0,
+    "z": 3.38
+   },
+   "Qwen4-Max": {
+    "score": 18.1,
+    "fallback": false,
+    "diff": -9.7,
+    "z": -16.39
+   },
+   "Kimi K3.1 Pro": {
+    "score": 26.4,
+    "fallback": false,
+    "diff": -1.4,
+    "z": -2.37
+   }
+  }
+ },
+ {
+  "slug": "chip-macro-placement",
+  "task": "fantastic-ml__chip-macro-placement-search",
+  "title": "Chip Macro Placement",
+  "covered": true,
+  "sota_web": 14.7,
+  "sota_model": "baseline:orderplace",
+  "sota_unpenalised": 14.72,
+  "match_err": 0.02,
+  "sd_points": 0.183,
+  "n_settings": 9,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 18.3,
+    "fallback": false,
+    "diff": 3.6,
+    "z": 13.94
+   },
+   "Claude Opus 5.5": {
+    "score": 18.0,
+    "fallback": false,
+    "diff": 3.3,
+    "z": 12.78
+   },
+   "GPT-6.2 Astra": {
+    "score": 17.8,
+    "fallback": false,
+    "diff": 3.1,
+    "z": 12.0
+   },
+   "Gemini 4 Carbon": {
+    "score": 17.9,
+    "fallback": false,
+    "diff": 3.2,
+    "z": 12.39
+   },
+   "Muse Wonder Full": {
+    "score": 17.5,
+    "fallback": false,
+    "diff": 2.8,
+    "z": 10.84
+   },
+   "Qwen4-Max": {
+    "score": 17.7,
+    "fallback": false,
+    "diff": 3.0,
+    "z": 11.62
+   },
+   "Kimi K3.1 Pro": {
+    "score": 16.2,
+    "fallback": false,
+    "diff": 1.5,
+    "z": 5.81
+   }
+  }
+ },
+ {
+  "slug": "circuit-localization",
+  "task": "fantastic-ml__llm-mechanistic-explanation",
+  "title": "Circuit Localization",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 5
+ },
+ {
+  "slug": "climate-emulation",
+  "task": "fantastic-ml__ai4sci-climate-emulation",
+  "title": "Climate Emulation",
+  "covered": true,
+  "sota_web": 20.6,
+  "sota_model": "baseline:squeezeformer_ema",
+  "sota_unpenalised": 20.57,
+  "match_err": 0.03,
+  "sd_points": 0.04,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 21.1,
+    "fallback": false,
+    "diff": 0.5,
+    "z": 8.76
+   },
+   "Claude Opus 5.5": {
+    "score": 21.7,
+    "fallback": false,
+    "diff": 1.1,
+    "z": 19.27
+   },
+   "GPT-6.2 Astra": {
+    "score": 23.7,
+    "fallback": false,
+    "diff": 3.1,
+    "z": 54.3
+   },
+   "Gemini 4 Carbon": {
+    "score": 21.7,
+    "fallback": false,
+    "diff": 1.1,
+    "z": 19.27
+   },
+   "Muse Wonder Full": {
+    "score": 20.9,
+    "fallback": false,
+    "diff": 0.3,
+    "z": 5.25
+   },
+   "Qwen4-Max": {
+    "score": 6.3,
+    "fallback": false,
+    "diff": -14.3,
+    "z": -250.48
+   },
+   "Kimi K3.1 Pro": {
+    "score": 18.8,
+    "fallback": false,
+    "diff": -1.8,
+    "z": -31.53
+   }
+  }
+ },
+ {
+  "slug": "code-as-policies",
+  "task": "fantastic-ml__robot-codegen-replan-policy",
+  "title": "Code-as-Policies",
+  "covered": true,
+  "sota_web": 20.9,
+  "sota_model": "baseline:aspire",
+  "sota_unpenalised": 20.86,
+  "match_err": 0.04,
+  "sd_points": 1.41,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 20.1,
+    "fallback": false,
+    "diff": -0.8,
+    "z": -0.4
+   },
+   "Claude Opus 5.5": {
+    "score": 18.2,
+    "fallback": false,
+    "diff": -2.7,
+    "z": -1.35
+   },
+   "GPT-6.2 Astra": {
+    "score": 7.1,
+    "fallback": false,
+    "diff": -13.8,
+    "z": -6.92
+   },
+   "Gemini 4 Carbon": {
+    "score": 1.4,
+    "fallback": false,
+    "diff": -19.5,
+    "z": -9.78
+   },
+   "Muse Wonder Full": {
+    "score": 2.7,
+    "fallback": false,
+    "diff": -18.2,
+    "z": -9.13
+   },
+   "Qwen4-Max": {
+    "score": 1.4,
+    "fallback": false,
+    "diff": -19.5,
+    "z": -9.78
+   },
+   "Kimi K3.1 Pro": {
+    "score": 0.5,
+    "fallback": false,
+    "diff": -20.4,
+    "z": -10.23
+   }
+  }
+ },
+ {
+  "slug": "conditional-memory",
+  "task": "fantastic-ml__llm-conditional-memory-design",
+  "title": "Conditional Memory",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 3
+ },
+ {
+  "slug": "cross-layer-information-reuse",
+  "task": "fantastic-ml__llm-pretrain-reuse-compute-limited",
+  "title": "Cross-Layer Information Reuse",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 2
+ },
+ {
+  "slug": "delta-rule-kernels",
+  "task": "fantastic-ml__mlsys-delta-prefill-decomposition",
+  "title": "Delta-Rule Kernels",
+  "covered": true,
+  "sota_web": 11.4,
+  "sota_model": "baseline:dispatch",
+  "sota_unpenalised": 11.38,
+  "match_err": 0.02,
+  "sd_points": 0.118,
+  "n_settings": 6,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 22.2,
+    "fallback": false,
+    "diff": 10.8,
+    "z": 64.6
+   },
+   "Claude Opus 5.5": {
+    "score": 16.4,
+    "fallback": false,
+    "diff": 5.0,
+    "z": 29.91
+   },
+   "GPT-6.2 Astra": {
+    "score": 18.9,
+    "fallback": false,
+    "diff": 7.5,
+    "z": 44.86
+   },
+   "Gemini 4 Carbon": {
+    "score": 18.7,
+    "fallback": false,
+    "diff": 7.3,
+    "z": 43.66
+   },
+   "Muse Wonder Full": {
+    "score": 14.9,
+    "fallback": false,
+    "diff": 3.5,
+    "z": 20.93
+   },
+   "Qwen4-Max": {
+    "score": 13.7,
+    "fallback": false,
+    "diff": 2.3,
+    "z": 13.76
+   },
+   "Kimi K3.1 Pro": {
+    "score": 15.2,
+    "fallback": false,
+    "diff": 3.8,
+    "z": 22.73
+   }
+  }
+ },
+ {
+  "slug": "diffusion-solvers",
+  "task": "fantastic-ml__cv-diffsolver-multistep-update",
+  "title": "Diffusion Solvers",
+  "covered": true,
+  "sota_web": 67.6,
+  "sota_model": "baseline:mteo",
+  "sota_unpenalised": 67.58,
+  "match_err": 0.02,
+  "sd_points": 0.426,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 70.2,
+    "fallback": false,
+    "diff": 2.6,
+    "z": 4.32
+   },
+   "Claude Opus 5.5": {
+    "score": 69.1,
+    "fallback": false,
+    "diff": 1.5,
+    "z": 2.49
+   },
+   "GPT-6.2 Astra": {
+    "score": 66.4,
+    "fallback": false,
+    "diff": -1.2,
+    "z": -1.99
+   },
+   "Gemini 4 Carbon": {
+    "score": 68.3,
+    "fallback": false,
+    "diff": 0.7,
+    "z": 1.16
+   },
+   "Muse Wonder Full": {
+    "score": 68.8,
+    "fallback": false,
+    "diff": 1.2,
+    "z": 1.99
+   },
+   "Qwen4-Max": {
+    "score": 62.9,
+    "fallback": false,
+    "diff": -4.7,
+    "z": -7.81
+   },
+   "Kimi K3.1 Pro": {
+    "score": 68.9,
+    "fallback": false,
+    "diff": 1.3,
+    "z": 2.16
+   }
+  }
+ },
+ {
+  "slug": "dna-tokenization",
+  "task": "fantastic-ml__ai4bio-dna-tokenization",
+  "title": "DNA Tokenization",
+  "covered": true,
+  "sota_web": 18.3,
+  "sota_model": "baseline:mxdna",
+  "sota_unpenalised": 18.32,
+  "match_err": 0.02,
+  "sd_points": 0.165,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 20.4,
+    "fallback": false,
+    "diff": 2.1,
+    "z": 9.01
+   },
+   "Claude Opus 5.5": {
+    "score": 16.5,
+    "fallback": false,
+    "diff": -1.8,
+    "z": -7.73
+   },
+   "GPT-6.2 Astra": {
+    "score": 19.6,
+    "fallback": false,
+    "diff": 1.3,
+    "z": 5.58
+   },
+   "Gemini 4 Carbon": {
+    "score": 19.4,
+    "fallback": false,
+    "diff": 1.1,
+    "z": 4.72
+   },
+   "Muse Wonder Full": {
+    "score": 17.8,
+    "fallback": false,
+    "diff": -0.5,
+    "z": -2.15
+   },
+   "Qwen4-Max": {
+    "score": 17.8,
+    "fallback": false,
+    "diff": -0.5,
+    "z": -2.15
+   },
+   "Kimi K3.1 Pro": {
+    "score": 18.4,
+    "fallback": false,
+    "diff": 0.1,
+    "z": 0.43
+   }
+  }
+ },
+ {
+  "slug": "exploration-with-prior-data",
+  "task": "fantastic-ml__rl-prior-data-exploration",
+  "title": "Exploration with Prior Data",
+  "covered": true,
+  "sota_web": 19.1,
+  "sota_model": "baseline:supe_hilp",
+  "sota_unpenalised": 19.08,
+  "match_err": 0.02,
+  "sd_points": 1.936,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 67.2,
+    "fallback": false,
+    "diff": 48.1,
+    "z": 17.56
+   },
+   "Claude Opus 5.5": {
+    "score": 42.1,
+    "fallback": false,
+    "diff": 23.0,
+    "z": 8.4
+   },
+   "GPT-6.2 Astra": {
+    "score": 24.1,
+    "fallback": false,
+    "diff": 5.0,
+    "z": 1.83
+   },
+   "Gemini 4 Carbon": {
+    "score": 36.6,
+    "fallback": false,
+    "diff": 17.5,
+    "z": 6.39
+   },
+   "Muse Wonder Full": {
+    "score": 18.3,
+    "fallback": false,
+    "diff": -0.8,
+    "z": -0.29
+   },
+   "Qwen4-Max": {
+    "score": 21.8,
+    "fallback": false,
+    "diff": 2.7,
+    "z": 0.99
+   },
+   "Kimi K3.1 Pro": {
+    "score": 28.4,
+    "fallback": false,
+    "diff": 9.3,
+    "z": 3.4
+   }
+  }
+ },
+ {
+  "slug": "flow-map-training",
+  "task": "fantastic-ml__cv-flowmaps-training",
+  "title": "Flow Map Training",
+  "covered": true,
+  "sota_web": 43.4,
+  "sota_model": "baseline:psd_uniform",
+  "sota_unpenalised": 43.49,
+  "match_err": 0.09,
+  "sd_points": 0.044,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 46.5,
+    "fallback": false,
+    "diff": 3.1,
+    "z": 50.19
+   },
+   "Claude Opus 5.5": {
+    "score": 24.6,
+    "fallback": false,
+    "diff": -18.8,
+    "z": -304.35
+   },
+   "GPT-6.2 Astra": {
+    "score": 22.7,
+    "fallback": false,
+    "diff": -20.7,
+    "z": -335.11
+   },
+   "Gemini 4 Carbon": {
+    "score": 43.7,
+    "fallback": false,
+    "diff": 0.3,
+    "z": 4.86
+   },
+   "Muse Wonder Full": {
+    "score": 35.2,
+    "fallback": false,
+    "diff": -8.2,
+    "z": -132.75
+   },
+   "Qwen4-Max": {
+    "score": 44.1,
+    "fallback": false,
+    "diff": 0.7,
+    "z": 11.33
+   },
+   "Kimi K3.1 Pro": {
+    "score": 20.5,
+    "fallback": false,
+    "diff": -22.9,
+    "z": -370.73
+   }
+  }
+ },
+ {
+  "slug": "flow-matching-probability-paths",
+  "task": "fantastic-ml__fm-probability-path",
+  "title": "Flow-Matching Probability Paths",
+  "covered": true,
+  "sota_web": 36.5,
+  "sota_model": "baseline:vp-trigonometric",
+  "sota_unpenalised": 38.71,
+  "match_err": 2.21,
+  "sd_points": 0.053,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 43.4,
+    "fallback": false,
+    "diff": 6.9,
+    "z": 92.73
+   },
+   "Claude Opus 5.5": {
+    "score": 40.1,
+    "fallback": false,
+    "diff": 3.6,
+    "z": 48.38
+   },
+   "GPT-6.2 Astra": {
+    "score": 27.3,
+    "fallback": false,
+    "diff": -9.2,
+    "z": -123.63
+   },
+   "Gemini 4 Carbon": {
+    "score": 35.8,
+    "fallback": false,
+    "diff": -0.7,
+    "z": -9.41
+   },
+   "Muse Wonder Full": {
+    "score": 35.8,
+    "fallback": false,
+    "diff": -0.7,
+    "z": -9.41
+   },
+   "Qwen4-Max": {
+    "score": 31.3,
+    "fallback": false,
+    "diff": -5.2,
+    "z": -69.88
+   },
+   "Kimi K3.1 Pro": {
+    "score": 19.5,
+    "fallback": false,
+    "diff": -17.0,
+    "z": -228.45
+   }
+  }
+ },
+ {
+  "slug": "genomic-coverage-prediction",
+  "task": "fantastic-ml__ai4bio-genome-coverage-objective",
+  "title": "Genomic Coverage Prediction",
+  "covered": true,
+  "sota_web": 17.1,
+  "sota_model": "baseline:puffin_cosine",
+  "sota_unpenalised": 17.09,
+  "match_err": 0.01,
+  "sd_points": 0.106,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 17.2,
+    "fallback": false,
+    "diff": 0.1,
+    "z": 0.67
+   },
+   "Claude Opus 5.5": {
+    "score": 16.9,
+    "fallback": false,
+    "diff": -0.2,
+    "z": -1.34
+   },
+   "GPT-6.2 Astra": {
+    "score": 17.5,
+    "fallback": false,
+    "diff": 0.4,
+    "z": 2.68
+   },
+   "Gemini 4 Carbon": {
+    "score": 16.8,
+    "fallback": false,
+    "diff": -0.3,
+    "z": -2.01
+   },
+   "Muse Wonder Full": {
+    "score": 17.2,
+    "fallback": false,
+    "diff": 0.1,
+    "z": 0.67
+   },
+   "Qwen4-Max": {
+    "score": 15.6,
+    "fallback": false,
+    "diff": -1.5,
+    "z": -10.04
+   },
+   "Kimi K3.1 Pro": {
+    "score": 16.2,
+    "fallback": false,
+    "diff": -0.9,
+    "z": -6.02
+   }
+  }
+ },
+ {
+  "slug": "goal-conditioned-rl",
+  "task": "fantastic-ml__rl-gcrl-value-learning",
+  "title": "Goal-Conditioned RL",
+  "covered": true,
+  "sota_web": 20.3,
+  "sota_model": "baseline:mqe",
+  "sota_unpenalised": 20.26,
+  "match_err": 0.04,
+  "sd_points": 0.394,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 5.1,
+    "fallback": false,
+    "diff": -15.2,
+    "z": -27.25
+   },
+   "Claude Opus 5.5": {
+    "score": 11.6,
+    "fallback": false,
+    "diff": -8.7,
+    "z": -15.59
+   },
+   "GPT-6.2 Astra": {
+    "score": 15.7,
+    "fallback": false,
+    "diff": -4.6,
+    "z": -8.25
+   },
+   "Gemini 4 Carbon": {
+    "score": 9.8,
+    "fallback": false,
+    "diff": -10.5,
+    "z": -18.82
+   },
+   "Muse Wonder Full": {
+    "score": 16.4,
+    "fallback": false,
+    "diff": -3.9,
+    "z": -6.99
+   },
+   "Qwen4-Max": {
+    "score": 18.8,
+    "fallback": false,
+    "diff": -1.5,
+    "z": -2.69
+   },
+   "Kimi K3.1 Pro": {
+    "score": 17.3,
+    "fallback": false,
+    "diff": -3.0,
+    "z": -5.38
+   }
+  }
+ },
+ {
+  "slug": "humanoid-motion-tracking",
+  "task": "fantastic-ml__robo-humanoid-motion-tracking",
+  "title": "Humanoid Motion Tracking",
+  "covered": true,
+  "sota_web": 47.5,
+  "sota_model": "baseline:blinkmimic2",
+  "sota_unpenalised": 47.47,
+  "match_err": 0.03,
+  "sd_points": 0.429,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 52.8,
+    "fallback": false,
+    "diff": 5.3,
+    "z": 8.74
+   },
+   "Claude Opus 5.5": {
+    "score": 56.5,
+    "fallback": false,
+    "diff": 9.0,
+    "z": 14.83
+   },
+   "GPT-6.2 Astra": {
+    "score": 62.3,
+    "fallback": false,
+    "diff": 14.8,
+    "z": 24.39
+   },
+   "Gemini 4 Carbon": {
+    "score": 60.8,
+    "fallback": false,
+    "diff": 13.3,
+    "z": 21.92
+   },
+   "Muse Wonder Full": {
+    "score": 48.1,
+    "fallback": false,
+    "diff": 0.6,
+    "z": 0.99
+   },
+   "Qwen4-Max": {
+    "score": 40.5,
+    "fallback": false,
+    "diff": -7.0,
+    "z": -11.54
+   },
+   "Kimi K3.1 Pro": {
+    "score": 47.9,
+    "fallback": false,
+    "diff": 0.4,
+    "z": 0.66
+   }
+  }
+ },
+ {
+  "slug": "hybrid-architectures",
+  "task": "fantastic-ml__llm-hybrid-layer-composition",
+  "title": "Hybrid Architectures",
+  "covered": true,
+  "sota_web": 32.3,
+  "sota_model": "baseline:llama4_irope_qk",
+  "sota_unpenalised": 32.3,
+  "match_err": 0.0,
+  "sd_points": 0.098,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 30.6,
+    "fallback": false,
+    "diff": -1.7,
+    "z": -12.25
+   },
+   "Claude Opus 5.5": {
+    "score": 33.9,
+    "fallback": false,
+    "diff": 1.6,
+    "z": 11.53
+   },
+   "GPT-6.2 Astra": {
+    "score": 30.7,
+    "fallback": false,
+    "diff": -1.6,
+    "z": -11.53
+   },
+   "Gemini 4 Carbon": {
+    "score": 30.7,
+    "fallback": false,
+    "diff": -1.6,
+    "z": -11.53
+   },
+   "Muse Wonder Full": {
+    "score": 33.2,
+    "fallback": false,
+    "diff": 0.9,
+    "z": 6.48
+   },
+   "Qwen4-Max": {
+    "score": 29.3,
+    "fallback": false,
+    "diff": -3.0,
+    "z": -21.61
+   },
+   "Kimi K3.1 Pro": {
+    "score": 31.8,
+    "fallback": false,
+    "diff": -0.5,
+    "z": -3.6
+   }
+  }
+ },
+ {
+  "slug": "hyperparameter-transfer",
+  "task": "fantastic-ml__llm-hp-transfer-beyond-mup",
+  "title": "Hyperparameter Transfer",
+  "covered": true,
+  "sota_web": 29.3,
+  "sota_model": "baseline:fit_select",
+  "sota_unpenalised": 29.3,
+  "match_err": 0.0,
+  "sd_points": 0.013,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 34.1,
+    "fallback": false,
+    "diff": 4.8,
+    "z": 269.96
+   },
+   "Claude Opus 5.5": {
+    "score": 31.9,
+    "fallback": false,
+    "diff": 2.6,
+    "z": 146.23
+   },
+   "GPT-6.2 Astra": {
+    "score": 27.2,
+    "fallback": false,
+    "diff": -2.1,
+    "z": -118.11
+   },
+   "Gemini 4 Carbon": {
+    "score": 34.4,
+    "fallback": false,
+    "diff": 5.1,
+    "z": 286.83
+   },
+   "Muse Wonder Full": {
+    "score": 33.5,
+    "fallback": false,
+    "diff": 4.2,
+    "z": 236.22
+   },
+   "Qwen4-Max": {
+    "score": 29.1,
+    "fallback": false,
+    "diff": -0.2,
+    "z": -11.25
+   },
+   "Kimi K3.1 Pro": {
+    "score": 32.6,
+    "fallback": false,
+    "diff": 3.3,
+    "z": 185.6
+   }
+  }
+ },
+ {
+  "slug": "linear-attention",
+  "task": "fantastic-ml__llm-linear-attention",
+  "title": "Linear Attention",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 11
+ },
+ {
+  "slug": "looped-language-models",
+  "task": "fantastic-ml__llm-pretrain-recurrent-depth",
+  "title": "Looped Language Models",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 2
+ },
+ {
+  "slug": "model-merging",
+  "task": "fantastic-ml__llm-model-merge-lineage",
+  "title": "Model Merging",
+  "covered": true,
+  "sota_web": 48.8,
+  "sota_model": "baseline:regmean_pp",
+  "sota_unpenalised": 48.78,
+  "match_err": 0.02,
+  "sd_points": 2.974,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 60.7,
+    "fallback": false,
+    "diff": 11.9,
+    "z": 2.83
+   },
+   "Claude Opus 5.5": {
+    "score": 52.4,
+    "fallback": false,
+    "diff": 3.6,
+    "z": 0.86
+   },
+   "GPT-6.2 Astra": {
+    "score": 50.5,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 0.4
+   },
+   "Gemini 4 Carbon": {
+    "score": 52.0,
+    "fallback": false,
+    "diff": 3.2,
+    "z": 0.76
+   },
+   "Muse Wonder Full": {
+    "score": 49.6,
+    "fallback": false,
+    "diff": 0.8,
+    "z": 0.19
+   },
+   "Qwen4-Max": {
+    "score": 39.2,
+    "fallback": false,
+    "diff": -9.6,
+    "z": -2.28
+   },
+   "Kimi K3.1 Pro": {
+    "score": 32.1,
+    "fallback": false,
+    "diff": -16.7,
+    "z": -3.97
+   }
+  }
+ },
+ {
+  "slug": "multi-agent-rl",
+  "task": "fantastic-ml__marl-ctde-policy-learning",
+  "title": "Multi-Agent RL",
+  "covered": true,
+  "sota_web": 14.7,
+  "sota_model": "baseline:pqn_vdn",
+  "sota_unpenalised": 14.72,
+  "match_err": 0.02,
+  "sd_points": 0.129,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 13.4,
+    "fallback": false,
+    "diff": -1.3,
+    "z": -7.15
+   },
+   "Claude Opus 5.5": {
+    "score": 12.4,
+    "fallback": false,
+    "diff": -2.3,
+    "z": -12.65
+   },
+   "GPT-6.2 Astra": {
+    "score": 19.2,
+    "fallback": false,
+    "diff": 4.5,
+    "z": 24.76
+   },
+   "Gemini 4 Carbon": {
+    "score": 16.6,
+    "fallback": false,
+    "diff": 1.9,
+    "z": 10.45
+   },
+   "Muse Wonder Full": {
+    "score": 15.0,
+    "fallback": false,
+    "diff": 0.3,
+    "z": 1.65
+   },
+   "Qwen4-Max": {
+    "score": 13.7,
+    "fallback": false,
+    "diff": -1.0,
+    "z": -5.5
+   },
+   "Kimi K3.1 Pro": {
+    "score": 11.3,
+    "fallback": false,
+    "diff": -3.4,
+    "z": -18.71
+   }
+  }
+ },
+ {
+  "slug": "multi-teacher-distillation",
+  "task": "fantastic-ml__llm-mopd-teacher-routing",
+  "title": "Multi-Teacher Distillation",
+  "covered": true,
+  "sota_web": 36.3,
+  "sota_model": "baseline:trustmopd_lr1e5_const",
+  "sota_unpenalised": 36.35,
+  "match_err": 0.05,
+  "sd_points": 1.777,
+  "n_settings": 7,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 39.0,
+    "fallback": false,
+    "diff": 2.7,
+    "z": 1.07
+   },
+   "Claude Opus 5.5": {
+    "score": 33.0,
+    "fallback": false,
+    "diff": -3.3,
+    "z": -1.31
+   },
+   "GPT-6.2 Astra": {
+    "score": 33.9,
+    "fallback": false,
+    "diff": -2.4,
+    "z": -0.95
+   },
+   "Gemini 4 Carbon": {
+    "score": 35.7,
+    "fallback": false,
+    "diff": -0.6,
+    "z": -0.24
+   },
+   "Muse Wonder Full": {
+    "score": 32.8,
+    "fallback": false,
+    "diff": -3.5,
+    "z": -1.39
+   },
+   "Qwen4-Max": {
+    "score": 32.2,
+    "fallback": false,
+    "diff": -4.1,
+    "z": -1.63
+   },
+   "Kimi K3.1 Pro": {
+    "score": 27.7,
+    "fallback": false,
+    "diff": -8.6,
+    "z": -3.42
+   }
+  }
+ },
+ {
+  "slug": "neural-operators",
+  "task": "fantastic-ml__pde-design-solver",
+  "title": "Neural Operators",
+  "covered": true,
+  "sota_web": 57.5,
+  "sota_model": "baseline:abupt",
+  "sota_unpenalised": 57.5,
+  "match_err": 0.0,
+  "sd_points": 1.089,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 80.0,
+    "fallback": false,
+    "diff": 22.5,
+    "z": 14.61
+   },
+   "Claude Opus 5.5": {
+    "score": 72.6,
+    "fallback": false,
+    "diff": 15.1,
+    "z": 9.8
+   },
+   "GPT-6.2 Astra": {
+    "score": 74.0,
+    "fallback": false,
+    "diff": 16.5,
+    "z": 10.71
+   },
+   "Gemini 4 Carbon": {
+    "score": 79.6,
+    "fallback": false,
+    "diff": 22.1,
+    "z": 14.35
+   },
+   "Muse Wonder Full": {
+    "score": 70.1,
+    "fallback": false,
+    "diff": 12.6,
+    "z": 8.18
+   },
+   "Qwen4-Max": {
+    "score": 49.8,
+    "fallback": false,
+    "diff": -7.7,
+    "z": -5.0
+   },
+   "Kimi K3.1 Pro": {
+    "score": 65.3,
+    "fallback": false,
+    "diff": 7.8,
+    "z": 5.06
+   }
+  }
+ },
+ {
+  "slug": "offline-rl",
+  "task": "fantastic-ml__rl-offline-manipulation",
+  "title": "Offline RL",
+  "covered": true,
+  "sota_web": 22.8,
+  "sota_model": "baseline:mac",
+  "sota_unpenalised": 22.84,
+  "match_err": 0.04,
+  "sd_points": 0.615,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 12.9,
+    "fallback": false,
+    "diff": -9.9,
+    "z": -11.38
+   },
+   "Claude Opus 5.5": {
+    "score": 18.6,
+    "fallback": false,
+    "diff": -4.2,
+    "z": -4.83
+   },
+   "GPT-6.2 Astra": {
+    "score": 6.7,
+    "fallback": false,
+    "diff": -16.1,
+    "z": -18.51
+   },
+   "Gemini 4 Carbon": {
+    "score": 9.1,
+    "fallback": false,
+    "diff": -13.7,
+    "z": -15.75
+   },
+   "Muse Wonder Full": {
+    "score": 7.2,
+    "fallback": false,
+    "diff": -15.6,
+    "z": -17.93
+   },
+   "Qwen4-Max": {
+    "score": 13.2,
+    "fallback": false,
+    "diff": -9.6,
+    "z": -11.03
+   },
+   "Kimi K3.1 Pro": {
+    "score": 9.3,
+    "fallback": false,
+    "diff": -13.5,
+    "z": -15.52
+   }
+  }
+ },
+ {
+  "slug": "order-book-generation",
+  "task": "fantastic-ml__ai4fin-lob-message-generation",
+  "title": "Order-Book Generation",
+  "covered": true,
+  "sota_web": 12.1,
+  "sota_model": "baseline:marketgpt",
+  "sota_unpenalised": 12.56,
+  "match_err": 0.46,
+  "sd_points": 1.01,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 18.4,
+    "fallback": false,
+    "diff": 6.3,
+    "z": 4.41
+   },
+   "Claude Opus 5.5": {
+    "score": 14.9,
+    "fallback": false,
+    "diff": 2.8,
+    "z": 1.96
+   },
+   "GPT-6.2 Astra": {
+    "score": 14.5,
+    "fallback": false,
+    "diff": 2.4,
+    "z": 1.68
+   },
+   "Gemini 4 Carbon": {
+    "score": 14.3,
+    "fallback": false,
+    "diff": 2.2,
+    "z": 1.54
+   },
+   "Muse Wonder Full": {
+    "score": 7.2,
+    "fallback": false,
+    "diff": -4.9,
+    "z": -3.43
+   },
+   "Qwen4-Max": {
+    "score": 1.6,
+    "fallback": false,
+    "diff": -10.5,
+    "z": -7.35
+   },
+   "Kimi K3.1 Pro": {
+    "score": 6.9,
+    "fallback": false,
+    "diff": -5.2,
+    "z": -3.64
+   }
+  }
+ },
+ {
+  "slug": "post-training-quantization",
+  "task": "fantastic-ml__llm-ptq-reasoning",
+  "title": "Post-Training Quantization",
+  "covered": true,
+  "sota_web": 43.3,
+  "sota_model": "baseline:gptq_reasoning_calib",
+  "sota_unpenalised": 43.34,
+  "match_err": 0.04,
+  "sd_points": 2.517,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 53.9,
+    "fallback": false,
+    "diff": 10.6,
+    "z": 2.98
+   },
+   "Claude Opus 5.5": {
+    "score": 49.4,
+    "fallback": false,
+    "diff": 6.1,
+    "z": 1.71
+   },
+   "GPT-6.2 Astra": {
+    "score": 56.2,
+    "fallback": false,
+    "diff": 12.9,
+    "z": 3.62
+   },
+   "Gemini 4 Carbon": {
+    "score": 55.3,
+    "fallback": false,
+    "diff": 12.0,
+    "z": 3.37
+   },
+   "Muse Wonder Full": {
+    "score": 47.4,
+    "fallback": false,
+    "diff": 4.1,
+    "z": 1.15
+   },
+   "Qwen4-Max": {
+    "score": 48.7,
+    "fallback": false,
+    "diff": 5.4,
+    "z": 1.52
+   },
+   "Kimi K3.1 Pro": {
+    "score": 48.5,
+    "fallback": false,
+    "diff": 5.2,
+    "z": 1.46
+   }
+  }
+ },
+ {
+  "slug": "pretraining-optimizers",
+  "task": "fantastic-ml__llm-moe-optimizer-design",
+  "title": "Pretraining Optimizers",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 1
+ },
+ {
+  "slug": "protein-conformational-ensembles",
+  "task": "fantastic-ml__ai4bio-conformational-ensemble-train",
+  "title": "Protein Conformational Ensembles",
+  "covered": true,
+  "sota_web": 3.1,
+  "sota_model": "baseline:afsample2",
+  "sota_unpenalised": 3.09,
+  "match_err": 0.01,
+  "sd_points": 0.68,
+  "n_settings": 2,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 3.3,
+    "fallback": false,
+    "diff": 0.2,
+    "z": 0.21
+   },
+   "Claude Opus 5.5": {
+    "score": 3.2,
+    "fallback": false,
+    "diff": 0.1,
+    "z": 0.1
+   },
+   "GPT-6.2 Astra": {
+    "score": 2.7,
+    "fallback": false,
+    "diff": -0.4,
+    "z": -0.42
+   },
+   "Gemini 4 Carbon": {
+    "score": 3.0,
+    "fallback": false,
+    "diff": -0.1,
+    "z": -0.1
+   },
+   "Muse Wonder Full": {
+    "score": 2.7,
+    "fallback": false,
+    "diff": -0.4,
+    "z": -0.42
+   },
+   "Qwen4-Max": {
+    "score": 2.7,
+    "fallback": false,
+    "diff": -0.4,
+    "z": -0.42
+   },
+   "Kimi K3.1 Pro": {
+    "score": 2.5,
+    "fallback": false,
+    "diff": -0.6,
+    "z": -0.62
+   }
+  }
+ },
+ {
+  "slug": "protein-inverse-folding",
+  "task": "fantastic-ml__ai4bio-protein-inverse-folding",
+  "title": "Protein Inverse Folding",
+  "covered": true,
+  "sota_web": 14.1,
+  "sota_model": "baseline:vfn_if_ema",
+  "sota_unpenalised": 14.11,
+  "match_err": 0.01,
+  "sd_points": 0.462,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 12.5,
+    "fallback": true,
+    "diff": -1.6,
+    "z": -2.45
+   },
+   "Claude Opus 5.5": {
+    "score": 12.5,
+    "fallback": true,
+    "diff": -1.6,
+    "z": -2.45
+   },
+   "GPT-6.2 Astra": {
+    "score": 14.2,
+    "fallback": true,
+    "diff": 0.1,
+    "z": 0.15
+   },
+   "Gemini 4 Carbon": {
+    "score": 14.2,
+    "fallback": false,
+    "diff": 0.1,
+    "z": 0.15
+   },
+   "Muse Wonder Full": {
+    "score": 14.4,
+    "fallback": false,
+    "diff": 0.3,
+    "z": 0.46
+   },
+   "Qwen4-Max": {
+    "score": 13.6,
+    "fallback": false,
+    "diff": -0.5,
+    "z": -0.76
+   },
+   "Kimi K3.1 Pro": {
+    "score": 13.7,
+    "fallback": false,
+    "diff": -0.4,
+    "z": -0.61
+   }
+  }
+ },
+ {
+  "slug": "real-time-action-chunking",
+  "task": "fantastic-ml__vla-smolvla-realtime-chunking",
+  "title": "Real-Time Action Chunking",
+  "covered": true,
+  "sota_web": 24.2,
+  "sota_model": "baseline:bid",
+  "sota_unpenalised": 24.24,
+  "match_err": 0.04,
+  "sd_points": 0.312,
+  "n_settings": 5,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 36.3,
+    "fallback": false,
+    "diff": 12.1,
+    "z": 27.45
+   },
+   "Claude Opus 5.5": {
+    "score": 40.5,
+    "fallback": false,
+    "diff": 16.3,
+    "z": 36.97
+   },
+   "GPT-6.2 Astra": {
+    "score": 41.5,
+    "fallback": false,
+    "diff": 17.3,
+    "z": 39.24
+   },
+   "Gemini 4 Carbon": {
+    "score": 41.7,
+    "fallback": false,
+    "diff": 17.5,
+    "z": 39.7
+   },
+   "Muse Wonder Full": {
+    "score": 26.1,
+    "fallback": false,
+    "diff": 1.9,
+    "z": 4.31
+   },
+   "Qwen4-Max": {
+    "score": 32.7,
+    "fallback": false,
+    "diff": 8.5,
+    "z": 19.28
+   },
+   "Kimi K3.1 Pro": {
+    "score": 21.5,
+    "fallback": false,
+    "diff": -2.7,
+    "z": -6.12
+   }
+  }
+ },
+ {
+  "slug": "rl-for-flow-policies",
+  "task": "fantastic-ml__robo-flow-policy-online-rl",
+  "title": "RL for Flow Policies",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 3
+ },
+ {
+  "slug": "sampling-based-mpc",
+  "task": "fantastic-ml__robo-sampling-mpc-planner",
+  "title": "Sampling-Based MPC",
+  "covered": true,
+  "sota_web": 59.2,
+  "sota_model": "baseline:dial",
+  "sota_unpenalised": 59.15,
+  "match_err": 0.05,
+  "sd_points": 1.426,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 68.7,
+    "fallback": false,
+    "diff": 9.5,
+    "z": 4.71
+   },
+   "Claude Opus 5.5": {
+    "score": 65.7,
+    "fallback": false,
+    "diff": 6.5,
+    "z": 3.22
+   },
+   "GPT-6.2 Astra": {
+    "score": 0.0,
+    "fallback": false,
+    "diff": -59.2,
+    "z": -29.36
+   },
+   "Gemini 4 Carbon": {
+    "score": 68.3,
+    "fallback": false,
+    "diff": 9.1,
+    "z": 4.51
+   },
+   "Muse Wonder Full": {
+    "score": 69.4,
+    "fallback": false,
+    "diff": 10.2,
+    "z": 5.06
+   },
+   "Qwen4-Max": {
+    "score": 60.1,
+    "fallback": false,
+    "diff": 0.9,
+    "z": 0.45
+   },
+   "Kimi K3.1 Pro": {
+    "score": 56.1,
+    "fallback": false,
+    "diff": -3.1,
+    "z": -1.54
+   }
+  }
+ },
+ {
+  "slug": "self-speculative-decoding",
+  "task": "fantastic-ml__llm-early-exit-criterion",
+  "title": "Self-Speculative Decoding",
+  "covered": true,
+  "sota_web": 26.5,
+  "sota_model": "baseline:del",
+  "sota_unpenalised": 26.51,
+  "match_err": 0.01,
+  "sd_points": 1.834,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 32.2,
+    "fallback": false,
+    "diff": 5.7,
+    "z": 2.2
+   },
+   "Claude Opus 5.5": {
+    "score": 20.7,
+    "fallback": false,
+    "diff": -5.8,
+    "z": -2.24
+   },
+   "GPT-6.2 Astra": {
+    "score": 34.2,
+    "fallback": false,
+    "diff": 7.7,
+    "z": 2.97
+   },
+   "Gemini 4 Carbon": {
+    "score": 22.8,
+    "fallback": false,
+    "diff": -3.7,
+    "z": -1.43
+   },
+   "Muse Wonder Full": {
+    "score": 32.2,
+    "fallback": false,
+    "diff": 5.7,
+    "z": 2.2
+   },
+   "Qwen4-Max": {
+    "score": 29.0,
+    "fallback": false,
+    "diff": 2.5,
+    "z": 0.96
+   },
+   "Kimi K3.1 Pro": {
+    "score": 14.9,
+    "fallback": false,
+    "diff": -11.6,
+    "z": -4.47
+   }
+  }
+ },
+ {
+  "slug": "semi-structured-sparsity",
+  "task": "fantastic-ml__llm-prune-oneshot-criterion",
+  "title": "Semi-Structured Sparsity",
+  "covered": true,
+  "sota_web": 32.6,
+  "sota_model": "baseline:armor",
+  "sota_unpenalised": 32.63,
+  "match_err": 0.03,
+  "sd_points": 0.551,
+  "n_settings": 6,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 31.3,
+    "fallback": false,
+    "diff": -1.3,
+    "z": -1.67
+   },
+   "Claude Opus 5.5": {
+    "score": 15.7,
+    "fallback": false,
+    "diff": -16.9,
+    "z": -21.68
+   },
+   "GPT-6.2 Astra": {
+    "score": 41.8,
+    "fallback": false,
+    "diff": 9.2,
+    "z": 11.8
+   },
+   "Gemini 4 Carbon": {
+    "score": 28.6,
+    "fallback": false,
+    "diff": -4.0,
+    "z": -5.13
+   },
+   "Muse Wonder Full": {
+    "score": 34.3,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 2.18
+   },
+   "Qwen4-Max": {
+    "score": 29.9,
+    "fallback": false,
+    "diff": -2.7,
+    "z": -3.46
+   },
+   "Kimi K3.1 Pro": {
+    "score": 35.0,
+    "fallback": false,
+    "diff": 2.4,
+    "z": 3.08
+   }
+  }
+ },
+ {
+  "slug": "sim-to-sim-transfer",
+  "task": "fantastic-ml__robo-humanoid-sim2real-algo",
+  "title": "Sim-to-Sim Transfer",
+  "covered": true,
+  "sota_web": 15.8,
+  "sota_model": "baseline:tar",
+  "sota_unpenalised": 15.79,
+  "match_err": 0.01,
+  "sd_points": 1.232,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 17.5,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 0.98
+   },
+   "Claude Opus 5.5": {
+    "score": 17.5,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 0.98
+   },
+   "GPT-6.2 Astra": {
+    "score": 15.4,
+    "fallback": false,
+    "diff": -0.4,
+    "z": -0.23
+   },
+   "Gemini 4 Carbon": {
+    "score": 10.2,
+    "fallback": false,
+    "diff": -5.6,
+    "z": -3.21
+   },
+   "Muse Wonder Full": {
+    "score": 9.7,
+    "fallback": false,
+    "diff": -6.1,
+    "z": -3.5
+   },
+   "Qwen4-Max": {
+    "score": 8.5,
+    "fallback": false,
+    "diff": -7.3,
+    "z": -4.19
+   },
+   "Kimi K3.1 Pro": {
+    "score": 14.1,
+    "fallback": false,
+    "diff": -1.7,
+    "z": -0.98
+   }
+  }
+ },
+ {
+  "slug": "single-cell-batch-integration",
+  "task": "fantastic-ml__ai4bio-cell-representation-objective",
+  "title": "Single-Cell Batch Integration",
+  "covered": true,
+  "sota_web": 16.8,
+  "sota_model": "baseline:sccraft",
+  "sota_unpenalised": 16.82,
+  "match_err": 0.02,
+  "sd_points": 0.365,
+  "n_settings": 7,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 20.3,
+    "fallback": false,
+    "diff": 3.5,
+    "z": 6.79
+   },
+   "Claude Opus 5.5": {
+    "score": 17.3,
+    "fallback": false,
+    "diff": 0.5,
+    "z": 0.97
+   },
+   "GPT-6.2 Astra": {
+    "score": 5.6,
+    "fallback": false,
+    "diff": -11.2,
+    "z": -21.72
+   },
+   "Gemini 4 Carbon": {
+    "score": 14.4,
+    "fallback": false,
+    "diff": -2.4,
+    "z": -4.65
+   },
+   "Muse Wonder Full": {
+    "score": 12.4,
+    "fallback": false,
+    "diff": -4.4,
+    "z": -8.53
+   },
+   "Qwen4-Max": {
+    "score": 9.9,
+    "fallback": false,
+    "diff": -6.9,
+    "z": -13.38
+   },
+   "Kimi K3.1 Pro": {
+    "score": 8.1,
+    "fallback": false,
+    "diff": -8.7,
+    "z": -16.87
+   }
+  }
+ },
+ {
+  "slug": "speculative-decoding",
+  "task": "fantastic-ml__spec-drafter-block-head",
+  "title": "Speculative Decoding",
+  "covered": true,
+  "sota_web": 38.0,
+  "sota_model": "baseline:dflash2",
+  "sota_unpenalised": 37.97,
+  "match_err": 0.03,
+  "sd_points": 0.193,
+  "n_settings": 5,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 40.9,
+    "fallback": false,
+    "diff": 2.9,
+    "z": 10.65
+   },
+   "Claude Opus 5.5": {
+    "score": 34.9,
+    "fallback": false,
+    "diff": -3.1,
+    "z": -11.38
+   },
+   "GPT-6.2 Astra": {
+    "score": 42.2,
+    "fallback": false,
+    "diff": 4.2,
+    "z": 15.42
+   },
+   "Gemini 4 Carbon": {
+    "score": 21.1,
+    "fallback": false,
+    "diff": -16.9,
+    "z": -62.06
+   },
+   "Muse Wonder Full": {
+    "score": 37.8,
+    "fallback": false,
+    "diff": -0.2,
+    "z": -0.73
+   },
+   "Qwen4-Max": {
+    "score": 35.4,
+    "fallback": false,
+    "diff": -2.6,
+    "z": -9.55
+   },
+   "Kimi K3.1 Pro": {
+    "score": 37.1,
+    "fallback": false,
+    "diff": -0.9,
+    "z": -3.3
+   }
+  }
+ },
+ {
+  "slug": "training-inference-mismatch",
+  "task": "fantastic-ml__llm-rl-mismatch-correction",
+  "title": "Training\u2013Inference Mismatch",
+  "covered": true,
+  "sota_web": 36.5,
+  "sota_model": "baseline:tis_sc",
+  "sota_unpenalised": 36.5,
+  "match_err": 0.0,
+  "sd_points": 0.761,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 34.6,
+    "fallback": false,
+    "diff": -1.9,
+    "z": -1.77
+   },
+   "Claude Opus 5.5": {
+    "score": 36.5,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "GPT-6.2 Astra": {
+    "score": 35.6,
+    "fallback": false,
+    "diff": -0.9,
+    "z": -0.84
+   },
+   "Gemini 4 Carbon": {
+    "score": 38.6,
+    "fallback": false,
+    "diff": 2.1,
+    "z": 1.95
+   },
+   "Muse Wonder Full": {
+    "score": 34.3,
+    "fallback": false,
+    "diff": -2.2,
+    "z": -2.04
+   },
+   "Qwen4-Max": {
+    "score": 35.8,
+    "fallback": false,
+    "diff": -0.7,
+    "z": -0.65
+   },
+   "Kimi K3.1 Pro": {
+    "score": 36.7,
+    "fallback": false,
+    "diff": 0.2,
+    "z": 0.19
+   }
+  }
+ },
+ {
+  "slug": "training-on-repeated-data",
+  "task": "fantastic-ml__moe-repetition-regularizer",
+  "title": "Training on Repeated Data",
+  "covered": false,
+  "skipped_terms": 0,
+  "n_terms": 1
+ },
+ {
+  "slug": "video-diffusion-distillation",
+  "task": "fantastic-ml__cv-video-ar-distill-init",
+  "title": "Video Diffusion Distillation",
+  "covered": true,
+  "sota_web": 58.7,
+  "sota_model": "baseline:causal_dmd",
+  "sota_unpenalised": 58.72,
+  "match_err": 0.02,
+  "sd_points": 1.792,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 57.6,
+    "fallback": false,
+    "diff": -1.1,
+    "z": -0.43
+   },
+   "Claude Opus 5.5": {
+    "score": 49.5,
+    "fallback": false,
+    "diff": -9.2,
+    "z": -3.63
+   },
+   "GPT-6.2 Astra": {
+    "score": 73.5,
+    "fallback": false,
+    "diff": 14.8,
+    "z": 5.84
+   },
+   "Gemini 4 Carbon": {
+    "score": 2.5,
+    "fallback": false,
+    "diff": -56.2,
+    "z": -22.18
+   },
+   "Muse Wonder Full": {
+    "score": 51.8,
+    "fallback": false,
+    "diff": -6.9,
+    "z": -2.72
+   },
+   "Qwen4-Max": {
+    "score": 44.2,
+    "fallback": false,
+    "diff": -14.5,
+    "z": -5.72
+   },
+   "Kimi K3.1 Pro": {
+    "score": 49.3,
+    "fallback": false,
+    "diff": -9.4,
+    "z": -3.71
+   }
+  }
+ },
+ {
+  "slug": "video-sparse-attention",
+  "task": "fantastic-ml__cv-video-sparse-attention",
+  "title": "Video Sparse Attention",
+  "covered": true,
+  "sota_web": 20.5,
+  "sota_model": "baseline:sol_attn",
+  "sota_unpenalised": 20.53,
+  "match_err": 0.03,
+  "sd_points": 1.346,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 26.6,
+    "fallback": false,
+    "diff": 6.1,
+    "z": 3.2
+   },
+   "Claude Opus 5.5": {
+    "score": 22.1,
+    "fallback": false,
+    "diff": 1.6,
+    "z": 0.84
+   },
+   "GPT-6.2 Astra": {
+    "score": 21.7,
+    "fallback": false,
+    "diff": 1.2,
+    "z": 0.63
+   },
+   "Gemini 4 Carbon": {
+    "score": 28.5,
+    "fallback": false,
+    "diff": 8.0,
+    "z": 4.2
+   },
+   "Muse Wonder Full": {
+    "score": 8.0,
+    "fallback": false,
+    "diff": -12.5,
+    "z": -6.57
+   },
+   "Qwen4-Max": {
+    "score": 22.6,
+    "fallback": false,
+    "diff": 2.1,
+    "z": 1.1
+   },
+   "Kimi K3.1 Pro": {
+    "score": 20.3,
+    "fallback": false,
+    "diff": -0.2,
+    "z": -0.11
+   }
+  }
+ },
+ {
+  "slug": "weak-to-strong-distillation",
+  "task": "fantastic-ml__llm-opd-token-signal",
+  "title": "Weak-to-Strong Distillation",
+  "covered": true,
+  "sota_web": 21.5,
+  "sota_model": "baseline:direct_opd",
+  "sota_unpenalised": 21.52,
+  "match_err": 0.02,
+  "sd_points": 2.404,
+  "n_settings": 3,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 22.2,
+    "fallback": false,
+    "diff": 0.7,
+    "z": 0.21
+   },
+   "Claude Opus 5.5": {
+    "score": 22.6,
+    "fallback": false,
+    "diff": 1.1,
+    "z": 0.32
+   },
+   "GPT-6.2 Astra": {
+    "score": 20.9,
+    "fallback": false,
+    "diff": -0.6,
+    "z": -0.18
+   },
+   "Gemini 4 Carbon": {
+    "score": 21.5,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   },
+   "Muse Wonder Full": {
+    "score": 22.1,
+    "fallback": false,
+    "diff": 0.6,
+    "z": 0.18
+   },
+   "Qwen4-Max": {
+    "score": 23.2,
+    "fallback": false,
+    "diff": 1.7,
+    "z": 0.5
+   },
+   "Kimi K3.1 Pro": {
+    "score": 16.9,
+    "fallback": false,
+    "diff": -4.6,
+    "z": -1.35
+   }
+  }
+ },
+ {
+  "slug": "world-model-planning",
+  "task": "fantastic-ml__jepa-planning",
+  "title": "World-Model Planning",
+  "covered": true,
+  "sota_web": 34.3,
+  "sota_model": "baseline:icem",
+  "sota_unpenalised": 34.26,
+  "match_err": 0.04,
+  "sd_points": 0.483,
+  "n_settings": 4,
+  "agents": {
+   "Claude Fable 5.2": {
+    "score": 45.8,
+    "fallback": false,
+    "diff": 11.5,
+    "z": 16.82
+   },
+   "Claude Opus 5.5": {
+    "score": 45.8,
+    "fallback": false,
+    "diff": 11.5,
+    "z": 16.82
+   },
+   "GPT-6.2 Astra": {
+    "score": 23.9,
+    "fallback": false,
+    "diff": -10.4,
+    "z": -15.21
+   },
+   "Gemini 4 Carbon": {
+    "score": 42.6,
+    "fallback": false,
+    "diff": 8.3,
+    "z": 12.14
+   },
+   "Muse Wonder Full": {
+    "score": 34.9,
+    "fallback": false,
+    "diff": 0.6,
+    "z": 0.88
+   },
+   "Qwen4-Max": {
+    "score": 29.3,
+    "fallback": false,
+    "diff": -5.0,
+    "z": -7.31
+   },
+   "Kimi K3.1 Pro": {
+    "score": 34.3,
+    "fallback": false,
+    "diff": 0.0,
+    "z": 0.0
+   }
+  }
+ }
+]

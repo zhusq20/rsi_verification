@@ -1,0 +1,5 @@
+approximate_mips_query_stopping gemini 2026-10-15 84 vs 96 PASS original run's own final verification
+detok_latent_denoising gemini 2026-10-15 9 vs 15 PASS original run's own final verification
+evm_state_checkpoints gemini 2026-10-14 15 vs 30 FAIL original run's own final verification
+quarter_pir gemini 2026-10-14 8012 vs 10 PASS original run's own final verification
+records off the modal checks_total: 4 tasks: 4

@@ -1,0 +1,41 @@
+analysis,n,judge_a,judge_b,n_a,n_b,both,phi,lift,lift_ci95,null1_mean_both,p_null1_ge,null2_mean_both,p_null2_ge,p_null2_le
+misses_on_positives@fixed0.5,194,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-maverick,162,159,147,0.514,1.107,"(1.06, 1.16)",132.8,0.0,143.57,0.058,0.978
+misses_on_positives@fixed0.5,194,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-scout,162,183,156,0.191,1.021,"(1.0, 1.05)",152.85,0.02,157.95,0.99,0.108
+misses_on_positives@fixed0.5,194,google/gemini-3.1-flash-lite-preview,openai/gpt-5-nano,162,155,139,0.332,1.074,"(1.03, 1.12)",129.39,0.0,140.92,0.9,0.24
+misses_on_positives@fixed0.5,194,google/gemini-3.1-flash-lite-preview,qwen/qwen3.5-flash-02-23,162,162,152,0.626,1.124,"(1.07, 1.19)",135.27,0.0,145.7,0.0,1.0
+misses_on_positives@fixed0.5,194,meta-llama/llama-4-maverick,meta-llama/llama-4-scout,159,183,154,0.233,1.027,"(1.0, 1.06)",150.01,0.0065,155.36,0.936,0.254
+misses_on_positives@fixed0.5,194,meta-llama/llama-4-maverick,openai/gpt-5-nano,159,155,136,0.3,1.071,"(1.03, 1.13)",127.01,0.0,139.06,0.96,0.106
+misses_on_positives@fixed0.5,194,meta-llama/llama-4-maverick,qwen/qwen3.5-flash-02-23,159,162,143,0.369,1.077,"(1.04, 1.13)",132.77,0.0,143.76,0.738,0.436
+misses_on_positives@fixed0.5,194,meta-llama/llama-4-scout,openai/gpt-5-nano,183,155,152,0.322,1.04,"(1.01, 1.07)",146.22,0.0005,151.67,0.566,0.742
+misses_on_positives@fixed0.5,194,meta-llama/llama-4-scout,qwen/qwen3.5-flash-02-23,183,162,156,0.191,1.021,"(1.0, 1.05)",152.82,0.0195,158.04,0.988,0.094
+misses_on_positives@fixed0.5,194,openai/gpt-5-nano,qwen/qwen3.5-flash-02-23,155,162,142,0.436,1.097,"(1.05, 1.15)",129.43,0.0,140.96,0.388,0.77
+false_alarms_on_negatives@fixed0.5,226,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-maverick,0,2,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,226,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-scout,0,3,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,226,google/gemini-3.1-flash-lite-preview,openai/gpt-5-nano,0,18,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,226,google/gemini-3.1-flash-lite-preview,qwen/qwen3.5-flash-02-23,0,1,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,226,meta-llama/llama-4-maverick,meta-llama/llama-4-scout,2,3,0,-0.011,0.0,"(0.0, 0.0)",0.02,1.0,0.16,1.0,0.842
+false_alarms_on_negatives@fixed0.5,226,meta-llama/llama-4-maverick,openai/gpt-5-nano,2,18,1,0.147,6.278,"(0.0, 17.38)",0.17,0.168,0.86,0.706,0.842
+false_alarms_on_negatives@fixed0.5,226,meta-llama/llama-4-maverick,qwen/qwen3.5-flash-02-23,2,1,0,-0.006,0.0,"(0.0, 0.0)",0.01,1.0,0.08,1.0,0.92
+false_alarms_on_negatives@fixed0.5,226,meta-llama/llama-4-scout,openai/gpt-5-nano,3,18,2,0.251,8.37,"(0.0, 17.38)",0.27,0.0175,1.31,0.382,0.996
+false_alarms_on_negatives@fixed0.5,226,meta-llama/llama-4-scout,qwen/qwen3.5-flash-02-23,3,1,0,-0.008,0.0,"(0.0, 0.0)",0.01,1.0,0.03,1.0,0.966
+false_alarms_on_negatives@fixed0.5,226,openai/gpt-5-nano,qwen/qwen3.5-flash-02-23,18,1,0,-0.02,0.0,"(0.0, 0.0)",0.07,1.0,0.55,1.0,0.454
+misses_on_positives@fpr5,194,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-maverick,118,134,101,0.445,1.239,"(1.15, 1.34)",81.37,0.0,102.29,0.852,0.366
+misses_on_positives@fpr5,194,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-scout,118,179,114,0.203,1.047,"(1.01, 1.09)",108.86,0.0045,115.28,0.914,0.262
+misses_on_positives@fpr5,194,google/gemini-3.1-flash-lite-preview,openai/gpt-5-nano,118,177,112,0.162,1.04,"(1.01, 1.08)",107.66,0.022,114.72,0.974,0.072
+misses_on_positives@fpr5,194,google/gemini-3.1-flash-lite-preview,qwen/qwen3.5-flash-02-23,118,144,111,0.565,1.267,"(1.18, 1.37)",87.47,0.0,105.82,0.002,1.0
+misses_on_positives@fpr5,194,meta-llama/llama-4-maverick,meta-llama/llama-4-scout,134,179,126,0.099,1.019,"(0.99, 1.05)",123.64,0.1375,129.86,0.998,0.012
+misses_on_positives@fpr5,194,meta-llama/llama-4-maverick,openai/gpt-5-nano,134,177,130,0.305,1.063,"(1.03, 1.11)",122.3,0.0,129.07,0.402,0.836
+misses_on_positives@fpr5,194,meta-llama/llama-4-maverick,qwen/qwen3.5-flash-02-23,134,144,120,0.524,1.206,"(1.13, 1.29)",99.39,0.0,116.76,0.09,0.958
+misses_on_positives@fpr5,194,meta-llama/llama-4-scout,openai/gpt-5-nano,179,177,168,0.32,1.029,"(1.01, 1.06)",163.28,0.0005,167.16,0.332,0.92
+misses_on_positives@fpr5,194,meta-llama/llama-4-scout,qwen/qwen3.5-flash-02-23,179,144,137,0.182,1.031,"(1.0, 1.07)",132.87,0.018,138.56,0.93,0.236
+misses_on_positives@fpr5,194,openai/gpt-5-nano,qwen/qwen3.5-flash-02-23,177,144,138,0.276,1.05,"(1.02, 1.09)",131.37,0.001,137.48,0.47,0.74
+false_alarms_on_negatives@fpr5,226,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-maverick,7,11,4,0.434,11.74,"(4.11, 25.11)",0.35,0.0005,1.95,0.036,0.988
+false_alarms_on_negatives@fpr5,226,google/gemini-3.1-flash-lite-preview,meta-llama/llama-4-scout,7,5,2,0.32,12.914,"(0.0, 37.67)",0.15,0.007,0.86,0.19,0.988
+false_alarms_on_negatives@fpr5,226,google/gemini-3.1-flash-lite-preview,openai/gpt-5-nano,7,9,0,-0.036,0.0,"(0.0, 0.0)",0.28,1.0,1.62,1.0,0.076
+false_alarms_on_negatives@fpr5,226,google/gemini-3.1-flash-lite-preview,qwen/qwen3.5-flash-02-23,7,1,0,-0.012,0.0,"(0.0, 0.0)",0.03,1.0,0.16,1.0,0.838
+false_alarms_on_negatives@fpr5,226,meta-llama/llama-4-maverick,meta-llama/llama-4-scout,11,5,3,0.385,12.327,"(0.0, 28.25)",0.26,0.0005,1.46,0.12,0.988
+false_alarms_on_negatives@fpr5,226,meta-llama/llama-4-maverick,openai/gpt-5-nano,11,9,0,-0.046,0.0,"(0.0, 0.0)",0.45,1.0,2.32,1.0,0.024
+false_alarms_on_negatives@fpr5,226,meta-llama/llama-4-maverick,qwen/qwen3.5-flash-02-23,11,1,0,-0.015,0.0,"(0.0, 0.0)",0.04,1.0,0.24,1.0,0.756
+false_alarms_on_negatives@fpr5,226,meta-llama/llama-4-scout,openai/gpt-5-nano,5,9,1,0.123,5.022,"(0.0, 18.45)",0.21,0.199,1.07,0.75,0.718
+false_alarms_on_negatives@fpr5,226,meta-llama/llama-4-scout,qwen/qwen3.5-flash-02-23,5,1,0,-0.01,0.0,"(0.0, 0.0)",0.02,1.0,0.09,1.0,0.91
+false_alarms_on_negatives@fpr5,226,openai/gpt-5-nano,qwen/qwen3.5-flash-02-23,9,1,0,-0.014,0.0,"(0.0, 0.0)",0.05,1.0,0.22,1.0,0.778

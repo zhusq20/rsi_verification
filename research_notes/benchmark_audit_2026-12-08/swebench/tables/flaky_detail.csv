@@ -1,0 +1,17 @@
+instance_id,group_size,n_resolved,verdicts_by_date,first,last,failing_tests_in_unresolved
+psf__requests-1766,67,50,1011111011111111111111111111111011010111010000001010010101111111111,20240728,20260217,test_requests.py::RequestsTestCase::test_user_agent_transfers x14; test_requests.py::RequestsTestCase::test_set_cookie_on_301 x14; test_requests.py::RequestsTestCase::test_unicode_multipart_post x14; test_requests.py::RequestsTestCase::test_uppercase_scheme_redirect x14
+scikit-learn__scikit-learn-14710,50,46,11111111011110111111111101111011111111111111111111,20240820,20260217,
+sphinx-doc__sphinx-8595,35,29,11111111111111111110100001111111101,20241025,20260217,tests/test_ext_autodoc_automodule.py::test_empty_all x6
+psf__requests-2317,25,15,1011111110101101101000001,20240620,20260217,test_requests.py::RequestsTestCase::test_session_pickling x7; test_requests.py::RequestsTestCase::test_request_cookie_overrides_session_cookie x7; test_requests.py::RequestsTestCase::test_urlencoded_get_query_multivalued_param x7; test_requests.py::RequestsTestCase::test_POSTBIN_GET_POST_FILES_WITH_DATA x6
+psf__requests-1724,25,15,1101110110000110000111111,20240920,20260217,test_requests.py::RequestsTestCase::test_unicode_multipart_post x8; test_requests.py::RequestsTestCase::test_cookie_persists_via_api x7; test_requests.py::RequestsTestCase::test_DIGEST_HTTP_200_OK_GET x7; test_requests.py::RequestsTestCase::test_HTTP_302_ALLOW_REDIRECT_GET x7
+sphinx-doc__sphinx-8475,38,35,11111011111101111011111111111111111111,20241025,20260217,tests/test_build_linkcheck.py::test_defaults x2; tests/test_build_linkcheck.py::test_defaults_json x2; tests/test_build_linkcheck.py::test_anchors_ignored x2
+django__django-13410,94,93,1111111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111,20240728,20260217,
+scikit-learn__scikit-learn-15100,70,69,1111111111111111111111111111111111111011111111111111111111111111111111,20240728,20260217,
+django__django-10914,63,62,111111111111111111111111111111111111111111111111111101111111111,20240824,20260217,
+matplotlib__matplotlib-26113,42,41,111111111011111111111111111111111111111111,20240824,20260217,lib/matplotlib/tests/test_axes.py::test_label_loc_vertical[pdf] x1; lib/matplotlib/tests/test_axes.py::test_label_loc_horizontal[pdf] x1; lib/matplotlib/tests/test_axes.py::test_label_loc_rc[pdf] x1; lib/matplotlib/tests/test_axes.py::test_formatter_ticker[pdf] x1
+matplotlib__matplotlib-20488,13,10,0001111111111,20250519,20260217,lib/matplotlib/tests/test_image.py::test_https_imread_smoketest x3
+astropy__astropy-7166,34,33,1111111111111110111111111111111111,20240620,20260217,
+sphinx-doc__sphinx-8269,34,33,1111011111111111111111111111111111,20241212,20260217,tests/test_build_linkcheck.py::test_defaults x1; tests/test_build_linkcheck.py::test_defaults_json x1; tests/test_build_linkcheck.py::test_anchors_ignored x1
+pytest-dev__pytest-7521,32,31,11110111111111111111111111111111,20250214,20260217,
+pylint-dev__pylint-7277,8,5,10111001,20250804,20260217,tests/test_self.py::TestRunTC::test_jobs_score x3
+django__django-10097,7,4,1111000,20240824,20260217,test_PasswordChangeDoneView (auth_tests.test_templates.AuthTemplateTests) x3; test_PasswordResetChangeView (auth_tests.test_templates.AuthTemplateTests) x3; test_PasswordResetCompleteView (auth_tests.test_templates.AuthTemplateTests) x3; test_PasswordResetConfirmView_invalid_token (auth_tests.test_templates.AuthTemplateTests) x3

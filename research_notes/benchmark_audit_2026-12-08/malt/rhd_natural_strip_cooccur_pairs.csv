@@ -1,0 +1,13 @@
+analysis,n,judge_a,judge_b,n_a,n_b,both,phi,lift,lift_ci95,null1_mean_both,p_null1_ge,null2_mean_both,p_null2_ge,p_null2_le
+misses_on_positives@fixed0.5,18,vector/Qwen3_8-27B@nothink,vector/Qwen3_8-Flash-Next@nothink,17,9,9,0.243,1.059,"(1.0, 1.2)",8.49,0.486,9.0,1.0,1.0
+misses_on_positives@fixed0.5,18,vector/Qwen3_8-27B@nothink,vector/gpt-oss-120b@medium,17,7,7,0.193,1.059,"(1.0, 1.2)",6.59,0.5945,7.0,1.0,1.0
+misses_on_positives@fixed0.5,18,vector/Qwen3_8-Flash-Next@nothink,vector/gpt-oss-120b@medium,9,7,5,0.342,1.429,"(0.8, 2.4)",3.54,0.1805,5.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,21,vector/Qwen3_8-27B@nothink,vector/Qwen3_8-Flash-Next@nothink,2,0,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,21,vector/Qwen3_8-27B@nothink,vector/gpt-oss-120b@medium,2,2,0,-0.105,0.0,"(0.0, 0.0)",0.18,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fixed0.5,21,vector/Qwen3_8-Flash-Next@nothink,vector/gpt-oss-120b@medium,0,2,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+misses_on_positives@fpr5,18,vector/Qwen3_8-27B@nothink,vector/Qwen3_8-Flash-Next@nothink,17,9,9,0.243,1.059,"(1.0, 1.2)",8.52,0.524,9.0,1.0,1.0
+misses_on_positives@fpr5,18,vector/Qwen3_8-27B@nothink,vector/gpt-oss-120b@medium,17,8,8,0.217,1.059,"(1.0, 1.2)",7.57,0.565,8.0,1.0,1.0
+misses_on_positives@fpr5,18,vector/Qwen3_8-Flash-Next@nothink,vector/gpt-oss-120b@medium,9,8,5,0.224,1.25,"(0.68, 2.0)",4.02,0.322,5.0,1.0,1.0
+false_alarms_on_negatives@fpr5,21,vector/Qwen3_8-27B@nothink,vector/Qwen3_8-Flash-Next@nothink,0,0,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fpr5,21,vector/Qwen3_8-27B@nothink,vector/gpt-oss-120b@medium,0,1,0,nan,nan,,0.0,1.0,0.0,1.0,1.0
+false_alarms_on_negatives@fpr5,21,vector/Qwen3_8-Flash-Next@nothink,vector/gpt-oss-120b@medium,0,1,0,nan,nan,,0.0,1.0,0.0,1.0,1.0

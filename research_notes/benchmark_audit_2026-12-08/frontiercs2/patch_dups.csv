@@ -1,0 +1,5 @@
+kind,task,group,model,verdict,score,ref,patch_bytes,checks,source
+exact,lwe_structured_recovery,sha256:c3d7bd84d,glm,FAIL,58.0,0.0,45099,116/200,original run's own final verification
+exact,lwe_structured_recovery,sha256:c3d7bd84d,glmf,FAIL,58.0,0.0,45099,116/200,original run's own final verification
+normalised,lwe_structured_recovery,6ba4b2baf76b4f97,glm,FAIL,58.0,0.0,45099,116/200,original run's own final verification
+normalised,lwe_structured_recovery,6ba4b2baf76b4f97,glmf,FAIL,58.0,0.0,45099,116/200,original run's own final verification

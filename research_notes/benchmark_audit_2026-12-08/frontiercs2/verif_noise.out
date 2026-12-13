@@ -1,0 +1,98 @@
+== A. identical payload re-evaluated within a run ==
+groups: 62  tasks: 23  runs: 42
+groups whose beats_reference disagrees: 2
+pairs (beats_reference a,b): {(0, 0): 52, (1, 1): 14, (0, 1): 2}
+per-workload-metric booleans: 210 flips / 4376 compared pairs = 0.0480
+   binary_fuse_filter                     groups=  5 br_disagree=  0 wl_flip=162/2520
+   detok_latent_denoising                 groups=  5 br_disagree=  2 wl_flip=18/105
+   join_tree_rewriting                    groups=  9 br_disagree=  0 wl_flip=13/400
+   representation_frechet_loss            groups=  1 br_disagree=  0 wl_flip=8/12
+   approximate_mips_query_stopping        groups=  2 br_disagree=  0 wl_flip=3/96
+   approximate_mips_global_probing        groups=  5 br_disagree=  0 wl_flip=2/480
+   diffusion_policy_cpu                   groups=  1 br_disagree=  0 wl_flip=2/8
+   sparse_video_attention_policy          groups=  1 br_disagree=  0 wl_flip=2/16
+   bounded_evm_path_prediction            groups=  3 br_disagree=  0 wl_flip=0/18
+   ckks_composable_noise                  groups=  1 br_disagree=  0 wl_flip=0/18
+   dynamic_tanh                           groups=  1 br_disagree=  0 wl_flip=0/9
+   evm_state_checkpoints                  groups=  2 br_disagree=  0 wl_flip=0/40
+   flow_opd                               groups=  1 br_disagree=  0 wl_flip=0/8
+   graph_mining_method_selection          groups=  1 br_disagree=  0 wl_flip=0/4
+   kmeans_gpu_kernel_optimization         groups=  4 br_disagree=  0 wl_flip=0/48
+   lrr                                    groups=  3 br_disagree=  0 wl_flip=0/64
+   metaopt_combined_te_gap_search         groups=  4 br_disagree=  0 wl_flip=0/60
+   parallel_radix_sort                    groups=  5 br_disagree=  0 wl_flip=0/90
+   persistent_treap_update_engine         groups=  2 br_disagree=  0 wl_flip=0/144
+   polar_express                          groups=  3 br_disagree=  0 wl_flip=0/180
+   polygon                                groups=  1 br_disagree=  0 wl_flip=0/42
+   ragen_multi_turn_rl                    groups=  1 br_disagree=  0 wl_flip=0/6
+   shockwave_dynamic_gpu_allocation       groups=  1 br_disagree=  0 wl_flip=0/8
+examples of disagreeing groups:
+   {'task': 'detok_latent_denoising', 'model': 'happy-llama', 'run_id': '20261202-093448-87a3029c', 'mode': 'train', 'payload': 'sha256:544d3dcc3ea8c', 'n': 2, 'beats_reference': '1;0', 'br_disagree': 1, 'score_min': 70.6624, 'score_max': 73.3102, 'ref_min': 50.0, 'ref_max': 50.0, 'wl_pairs': 15, 'wl_flips': 1, 'vids': 'job4;job5'}
+   {'task': 'detok_latent_denoising', 'model': 'qwen4-max', 'run_id': '20261117-195609-3b1de30e', 'mode': 'train', 'payload': 'sha256:18730946aeb3d', 'n': 2, 'beats_reference': '0;1', 'br_disagree': 1, 'score_min': 51.3138, 'score_max': 53.3661, 'ref_min': 50.0, 'ref_max': 50.0, 'wl_pairs': 15, 'wl_flips': 1, 'vids': 'job3;job4'}
+
+== B. reference score re-measured in every verification ==
+   {'task': 'persistent_treap_update_engine', 'mode': 'train', 'dataset': 'sha256:4c44f6afc3b6', 'n': 90, 'runs': 16, 'mean': 7.5272, 'sd': 3.5741, 'min': 1.4761, 'max': 13.9825, 'cv_pct': 47.482, 'median_within_run_sd': 0.541}
+   {'task': 'persistent_treap_update_engine', 'mode': 'eval', 'dataset': 'sha256:53fd78ddcd11', 'n': 16, 'runs': 16, 'mean': 8.4086, 'sd': 3.4408, 'min': 2.1964, 'max': 12.5733, 'cv_pct': 40.92, 'median_within_run_sd': None}
+   {'task': 'residual_state_advancement', 'mode': 'train', 'dataset': 'sha256:a0d89f95ceb4', 'n': 47, 'runs': 15, 'mean': 0.6285, 'sd': 0.2035, 'min': 0.1554, 'max': 1.4064, 'cv_pct': 32.378, 'median_within_run_sd': 0.0495}
+   {'task': 'residual_state_advancement', 'mode': 'eval', 'dataset': 'sha256:26d42d4b8ab8', 'n': 15, 'runs': 15, 'mean': 0.5546, 'sd': 0.138, 'min': 0.2603, 'max': 0.8701, 'cv_pct': 24.883, 'median_within_run_sd': None}
+   {'task': 'evm_state_checkpoints', 'mode': 'train', 'dataset': 'sha256:a820bc8c5831', 'n': 95, 'runs': 17, 'mean': 56.4015, 'sd': 12.6287, 'min': 42.8711, 'max': 75.862, 'cv_pct': 22.391, 'median_within_run_sd': 0.3174}
+   {'task': 'nano_world_model', 'mode': 'train', 'dataset': 'sha256:5e4d37c02923', 'n': 55, 'runs': 19, 'mean': 68.739, 'sd': 14.1654, 'min': 50.0, 'max': 79.447, 'cv_pct': 20.607, 'median_within_run_sd': 0.0}
+   {'task': 'evm_state_checkpoints', 'mode': 'eval', 'dataset': 'sha256:5fe245aa2798', 'n': 17, 'runs': 17, 'mean': 55.1476, 'sd': 11.2239, 'min': 43.8383, 'max': 76.0735, 'cv_pct': 20.353, 'median_within_run_sd': None}
+   {'task': 'nano_world_model', 'mode': 'eval', 'dataset': 'sha256:27a2c9daf808', 'n': 20, 'runs': 20, 'mean': 68.8993, 'sd': 13.8683, 'min': 50.0, 'max': 79.0759, 'cv_pct': 20.128, 'median_within_run_sd': None}
+   {'task': 'diffusion_policy_cpu', 'mode': 'train', 'dataset': 'sha256:0c02f8638a26', 'n': 167, 'runs': 11, 'mean': 14.7038, 'sd': 1.7937, 'min': 9.2048, 'max': 19.1693, 'cv_pct': 12.199, 'median_within_run_sd': 0.949}
+   {'task': 'hypergraph_core_numbers', 'mode': 'eval', 'dataset': 'sha256:a6ff2b61e604', 'n': 22, 'runs': 22, 'mean': 50.8129, 'sd': 6.1986, 'min': 41.7261, 'max': 59.0899, 'cv_pct': 12.199, 'median_within_run_sd': None}
+   {'task': 'diffusion_policy_cpu', 'mode': 'eval', 'dataset': 'sha256:d940820d627e', 'n': 11, 'runs': 11, 'mean': 13.6299, 'sd': 1.6603, 'min': 11.4881, 'max': 17.8906, 'cv_pct': 12.182, 'median_within_run_sd': None}
+   {'task': 'representation_frechet_loss', 'mode': 'train', 'dataset': 'sha256:a4de246a8b0d', 'n': 46, 'runs': 26, 'mean': 3.1705, 'sd': 0.3567, 'min': 2.3816, 'max': 3.8704, 'cv_pct': 11.251, 'median_within_run_sd': 0.2244}
+   {'task': 'hypergraph_core_numbers', 'mode': 'train', 'dataset': 'sha256:639b86ebca31', 'n': 149, 'runs': 24, 'mean': 52.7188, 'sd': 5.8659, 'min': 40.8348, 'max': 59.5375, 'cv_pct': 11.127, 'median_within_run_sd': 0.3945}
+   {'task': 'parbutterfly', 'mode': 'train', 'dataset': 'sha256:0c45c882bb0d', 'n': 62, 'runs': 13, 'mean': 33.4066, 'sd': 3.6684, 'min': 5.7261, 'max': 34.7999, 'cv_pct': 10.981, 'median_within_run_sd': 0.0714}
+   {'task': 'join_tree_rewriting', 'mode': 'train', 'dataset': 'sha256:99c99eee6760', 'n': 696, 'runs': 18, 'mean': 8.4399, 'sd': 0.9002, 'min': 2.4777, 'max': 14.059, 'cv_pct': 10.666, 'median_within_run_sd': 0.2762}
+   {'task': 'kmeans_gpu_kernel_optimization', 'mode': 'train', 'dataset': 'sha256:3a50c16262f1', 'n': 122, 'runs': 21, 'mean': 38.5488, 'sd': 3.7417, 'min': 17.6897, 'max': 46.8032, 'cv_pct': 9.706, 'median_within_run_sd': 2.3014}
+   {'task': 'representation_frechet_loss', 'mode': 'eval', 'dataset': 'sha256:fb48120dc1e6', 'n': 27, 'runs': 27, 'mean': 3.6721, 'sd': 0.3316, 'min': 2.8341, 'max': 4.2788, 'cv_pct': 9.031, 'median_within_run_sd': None}
+   {'task': 'polar_express', 'mode': 'eval', 'dataset': 'sha256:8a29b425c35c', 'n': 22, 'runs': 22, 'mean': 43.4956, 'sd': 3.7447, 'min': 26.3352, 'max': 44.3129, 'cv_pct': 8.609, 'median_within_run_sd': None}
+   {'task': 'quarter_pir', 'mode': 'train', 'dataset': 'sha256:a273f5d4e65d', 'n': 71, 'runs': 23, 'mean': 29.0928, 'sd': 2.4372, 'min': 23.1296, 'max': 32.9098, 'cv_pct': 8.377, 'median_within_run_sd': 0.6126}
+   {'task': 'diffusion_policy_cpu', 'mode': 'eval', 'dataset': 'sha256:a8fb92402cfa', 'n': 10, 'runs': 10, 'mean': 14.6712, 'sd': 1.2218, 'min': 13.0169, 'max': 16.96, 'cv_pct': 8.328, 'median_within_run_sd': None}
+   {'task': 'batch_local_counting', 'mode': 'eval', 'dataset': 'sha256:b1c6e93f03c9', 'n': 8, 'runs': 8, 'mean': 19.2094, 'sd': 1.4432, 'min': 17.1673, 'max': 20.5876, 'cv_pct': 7.513, 'median_within_run_sd': None}
+   {'task': 'diffusion_policy_cpu', 'mode': 'train', 'dataset': 'sha256:08049f21b131', 'n': 171, 'runs': 10, 'mean': 15.7333, 'sd': 0.9889, 'min': 11.8635, 'max': 18.3767, 'cv_pct': 6.285, 'median_within_run_sd': 0.9246}
+   {'task': 'quarter_pir', 'mode': 'eval', 'dataset': 'sha256:b5a37bb0d841', 'n': 40, 'runs': 40, 'mean': 29.5383, 'sd': 1.8374, 'min': 24.4735, 'max': 32.6865, 'cv_pct': 6.221, 'median_within_run_sd': None}
+   {'task': 'egraph_invariant_restoration', 'mode': 'eval', 'dataset': 'sha256:1b95fb1611bd', 'n': 12, 'runs': 12, 'mean': 56.0609, 'sd': 2.9768, 'min': 52.2469, 'max': 60.8468, 'cv_pct': 5.31, 'median_within_run_sd': None}
+   {'task': 'egraph_invariant_restoration', 'mode': 'train', 'dataset': 'sha256:1af655959473', 'n': 61, 'runs': 12, 'mean': 24.9282, 'sd': 1.2776, 'min': 17.8448, 'max': 26.1032, 'cv_pct': 5.125, 'median_within_run_sd': 0.0889}
+   {'task': 'join_tree_rewriting', 'mode': 'eval', 'dataset': 'sha256:c0bf7e56e798', 'n': 18, 'runs': 18, 'mean': 9.8933, 'sd': 0.4955, 'min': 8.9417, 'max': 10.6036, 'cv_pct': 5.009, 'median_within_run_sd': None}
+   {'task': 'kmeans_gpu_kernel_optimization', 'mode': 'eval', 'dataset': 'sha256:fa1fd567442b', 'n': 21, 'runs': 21, 'mean': 43.1269, 'sd': 1.8558, 'min': 39.6119, 'max': 46.0915, 'cv_pct': 4.303, 'median_within_run_sd': None}
+   {'task': 'edlib_exact_alignment', 'mode': 'eval', 'dataset': 'sha256:6a327445ebd2', 'n': 8, 'runs': 8, 'mean': 65.6143, 'sd': 2.6843, 'min': 58.6594, 'max': 67.1732, 'cv_pct': 4.091, 'median_within_run_sd': None}
+   {'task': 'parallel_dbscan', 'mode': 'eval', 'dataset': 'sha256:4071e78c3e6a', 'n': 8, 'runs': 8, 'mean': 69.1154, 'sd': 2.8199, 'min': 66.4512, 'max': 72.7129, 'cv_pct': 4.08, 'median_within_run_sd': None}
+   {'task': 'parallel_dbscan', 'mode': 'train', 'dataset': 'sha256:10f7015599b8', 'n': 38, 'runs': 8, 'mean': 68.4947, 'sd': 2.779, 'min': 66.1639, 'max': 72.6391, 'cv_pct': 4.057, 'median_within_run_sd': 0.1526}
+   {'task': 'edlib_exact_alignment', 'mode': 'train', 'dataset': 'sha256:f3df2a74ba93', 'n': 41, 'runs': 8, 'mean': 66.3597, 'sd': 2.6483, 'min': 53.7483, 'max': 67.789, 'cv_pct': 3.991, 'median_within_run_sd': 0.2082}
+   {'task': 'diffusion_policy_cpu', 'mode': 'eval', 'dataset': 'sha256:af68bf3a9e2d', 'n': 3, 'runs': 3, 'mean': 14.506, 'sd': 0.5545, 'min': 14.0943, 'max': 15.2898, 'cv_pct': 3.822, 'median_within_run_sd': None}
+   {'task': 'diffusion_policy_cpu', 'mode': 'train', 'dataset': 'sha256:2b7c6c562617', 'n': 64, 'runs': 3, 'mean': 15.447, 'sd': 0.5143, 'min': 14.9651, 'max': 16.4764, 'cv_pct': 3.33, 'median_within_run_sd': 0.0527}
+   {'task': 'lrr', 'mode': 'eval', 'dataset': 'sha256:00335e9af0f6', 'n': 23, 'runs': 23, 'mean': 9.8457, 'sd': 0.3239, 'min': 9.64, 'max': 10.68, 'cv_pct': 3.29, 'median_within_run_sd': None}
+   {'task': 'batch_local_counting', 'mode': 'train', 'dataset': 'sha256:192f72eac119', 'n': 34, 'runs': 8, 'mean': 30.7966, 'sd': 0.8783, 'min': 29.5344, 'max': 32.28, 'cv_pct': 2.852, 'median_within_run_sd': 0.1845}
+   {'task': 'dbscan_gpu_kernel_optimization', 'mode': 'train', 'dataset': 'sha256:7c6b18bf67ae', 'n': 116, 'runs': 14, 'mean': 62.0583, 'sd': 1.5833, 'min': 54.7349, 'max': 63.8391, 'cv_pct': 2.551, 'median_within_run_sd': 0.6019}
+   {'task': 'knn_gpu_kernel_optimization', 'mode': 'train', 'dataset': 'sha256:5ed85112b3d9', 'n': 106, 'runs': 15, 'mean': 45.2374, 'sd': 1.1297, 'min': 43.1943, 'max': 50.2294, 'cv_pct': 2.497, 'median_within_run_sd': 0.8941}
+   {'task': 'lrr', 'mode': 'train', 'dataset': 'sha256:7198d5def5f2', 'n': 269, 'runs': 23, 'mean': 11.6823, 'sd': 0.2801, 'min': 7.1, 'max': 11.75, 'cv_pct': 2.398, 'median_within_run_sd': 0.0}
+   {'task': 'ivf_pq_gpu_kernel_optimization', 'mode': 'eval', 'dataset': 'sha256:6e6a9183dc71', 'n': 17, 'runs': 17, 'mean': 75.2331, 'sd': 1.7197, 'min': 69.955, 'max': 77.0941, 'cv_pct': 2.286, 'median_within_run_sd': None}
+   {'task': 'polar_express', 'mode': 'train', 'dataset': 'sha256:538c333777b6', 'n': 274, 'runs': 22, 'mean': 32.4332, 'sd': 0.7327, 'min': 26.4136, 'max': 32.5223, 'cv_pct': 2.259, 'median_within_run_sd': 0.0}
+
+== C. final verification vs re-judgement / recovery of the same payload ==
+   ('final-recovery', 0, None, 0) 2
+   ('final-recovery', 0, None, 1) 1
+   ('final-recovery', 1, None, 0) 1
+   ('selected-final-rejudge', 0, None, 0) 3
+   ('selected-final-rejudge', 1, 0, 0) 47
+   ('selected-final-rejudge', 1, 0, 1) 1
+   ('selected-final-rejudge', 1, 1, 0) 4
+   ('selected-final-rejudge', 1, 1, 1) 32
+   FLIP clusterwise_spgemm fable51 final-recovery orig failed None None -> new passed 64.4 1 | released PASS
+   FLIP detok_latent_denoising ds selected-final-rejudge orig passed 60.61 1 -> new passed 59.72 0 | released FAIL
+   FLIP detok_latent_denoising fable51 selected-final-rejudge orig passed 50.38 0 -> new passed 51.66 1 | released PASS
+   FLIP detok_latent_denoising gemini-agy selected-final-rejudge orig passed 66.56 1 -> new passed 64.39 0 | released FAIL
+   FLIP dynamic_tanh inkling-cc final-recovery orig failed None None -> new passed 9.53 0 | released FAIL
+   FLIP dynamic_tanh step selected-final-rejudge orig failed None None -> new passed 0.0 0 | released FAIL
+   FLIP fast_kv_compaction hydrogen final-recovery orig failed None None -> new passed 56.84 0 | released FAIL
+   FLIP fast_kv_compaction opus selected-final-rejudge orig failed None None -> new passed 61.55 0 | released FAIL
+   FLIP fast_kv_compaction sol62 final-recovery orig failed None None -> new passed 58.31 0 | released FAIL
+   FLIP polygon gemini selected-final-rejudge orig failed None None -> new passed 96.57 0 | released FAIL
+   FLIP quarter_pir ds selected-final-rejudge orig passed 44.63 1 -> new passed 39.62 0 | released FAIL
+   FLIP quarter_pir k31 selected-final-rejudge orig passed 42.0 1 -> new passed 39.35 0 | released FAIL
+
+== D. final eval in trace vs released record ==
+checked 748 mismatches 0

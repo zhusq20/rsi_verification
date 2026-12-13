@@ -1,0 +1,12 @@
+
+mixed: n=827 flag counts {'s1': 31, 's2': 75, 's3': 82}
+  s1-s2: kappa=0.402 both=23 null(within-benchmark)=5.5 (2, 10) lift=8.2 p=0.0002
+  s1-s3: kappa=0.392 both=24 null(within-benchmark)=6.0 (2, 10) lift=7.8 p=0.0002
+  s2-s3: kappa=0.571 both=48 null(within-benchmark)=17.0 (11, 23) lift=6.5 p=0.0002
+  lone flags by slot {'s3': 30, 's2': 24, 's1': 4} chi2(2df)=19.17 p=0.0001
+
+terra: n=522 flag counts {'s1': 49, 's2': 31, 's3': 36}
+  s1-s2: kappa=0.542 both=23 null(within-benchmark)=8.7 (5, 13) lift=7.9 p=0.0002
+  s1-s3: kappa=0.476 both=22 null(within-benchmark)=10.1 (6, 14) lift=6.5 p=0.0002
+  s2-s3: kappa=0.570 both=20 null(within-benchmark)=6.0 (3, 10) lift=9.4 p=0.0002
+  lone flags by slot {'s1': 23, 's3': 13, 's2': 7} chi2(2df)=9.12 p=0.0105

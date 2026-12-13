@@ -1,0 +1,8 @@
+X,Y,reference,kind,n,rate_X,rate_Y,both,phi,lift,null_mean_both,null_95,perm_p
+v10_contam,s1_contam,s2_contam+s3_contam agree,miss,6,1.0,1.0,6,nan,1.0,6.0,"(6, 6)",1.0
+v10_contam,s1_contam,s2_contam+s3_contam agree,false_flag,336,0.003,0.0,0,nan,nan,0.0,"(0, 0)",1.0
+v10_contam,s2_contam,s1_contam+s3_contam agree,false_flag,348,0.006,0.034,1,0.194,14.5,0.19,"(0, 1)",0.1908
+v10_contam,s3_contam,s1_contam+s2_contam agree,false_flag,347,0.003,0.032,0,-0.01,0.0,0.01,"(0, 0)",1.0
+s1_contam,s2_contam,v10_contam+s3_contam agree,false_flag,346,0.0,0.032,0,nan,nan,0.0,"(0, 0)",1.0
+s1_contam,s3_contam,v10_contam+s2_contam agree,false_flag,346,0.0,0.032,0,nan,nan,0.0,"(0, 0)",1.0
+s2_contam,s3_contam,v10_contam+s1_contam agree,false_flag,363,0.047,0.047,6,0.321,7.54,2.76,"(0, 6)",0.0274

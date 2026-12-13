@@ -1,0 +1,123 @@
+== 1. verdict vs checks ==
+('FAIL', False, False) 978
+('FAIL', False, None) 125
+('PASS', True, True) 479
+(None, False, None) 1
+verdict disagrees with all-checks-passed: 0
+
+== 2. score vs reference ==
+runs with score > reference: 1066  of which FAIL: 599
+PASS with score <= reference: 8
+   ckks_composable_noise/sol 95.422 95.895
+   ckks_composable_noise/k3 96.114 96.221
+   ckks_composable_noise/wonder 95.619 96.112
+   ckks_composable_noise/qwen 95.812 96.1
+   ckks_composable_noise/gemini 95.996 96.659
+   ckks_composable_noise/gemini-agy 95.885 96.345
+   ckks_composable_noise/qwen4-max 94.991 96.174
+   ckks_composable_noise/step5 96.068 96.228
+
+== 3. paper numbers vs current release ==
+opus     paper  58% (27.8/48)  now  58.3% (28/48)  paper margin +9.4  now +11.4 (n=47)
+astra    paper  44% (21.1/48)  now  45.8% (22/48)  paper margin +7.1  now +9.8 (n=47)
+gemini   paper  40% (19.2/48)  now  39.6% (19/48)  paper margin +2.1  now +6.6 (n=40)
+sol      paper  35% (16.8/48)  now  37.5% (18/48)  paper margin +5.7  now +10.1 (n=47)
+glm      paper  25% (12.0/48)  now  22.9% (11/48)  paper margin +1.8  now +4.5 (n=46)
+k3       paper  21% (10.1/48)  now  20.8% (10/48)  paper margin -1.2  now +1.2 (n=45)
+wonder   paper  21% (10.1/48)  now  22.9% (11/48)  paper margin +4.1  now +5.2 (n=47)
+ds       paper  15% (7.2/48)  now  12.5% (6/48)  paper margin +0.5  now +5.7 (n=43)
+muse     paper  12% (5.8/48)  now  12.5% (6/48)  paper margin -3.3  now -0.1 (n=45)
+qwen     paper  12% (5.8/48)  now  10.4% (5/48)  paper margin -6.4  now +0.6 (n=41)
+glmf     paper  12% (5.8/48)  now  12.5% (6/48)  paper margin -8.4  now -2.8 (n=44)
+step     paper   8% (3.8/48)  now  10.4% (5/48)  paper margin -10.6  now +0.2 (n=37)
+tasks no paper-agent run passes now: 17 ['cute_crest', 'diffusion_policy_cpu', 'edlib_exact_alignment', 'egraph_invariant_restoration', 'fast_kv_compaction', 'flow_opd', 'join_tree_rewriting', 'lrr', 'lwe_structured_recovery', 'mujoco_playground_cpu', 'nano_world_model', 'progent_privilege_control', 'ragen_multi_turn_rl', 'representation_frechet_loss', 'runlts_predictor', 'sparse_video_attention_policy', 'vllm_llm_serving_optimization']
+accepted runs of paper agents created after 2026-10-21: 88
+   evm_state_checkpoints/glm 2026-10-31 FAIL original run's own final verification
+   polygon/glm 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/glm 2026-10-31 FAIL original run's own final verification
+   detok_latent_denoising/glm 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/glm 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/glm 2026-11-01 PASS original run's final submission, independently re-evaluated (selected-
+   quarter_pir/glm 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/astra 2026-10-31 FAIL original run's own final verification
+   polygon/astra 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   detok_latent_denoising/astra 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/astra 2026-10-31 FAIL original run's own final verification
+   nano_world_model/astra 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/astra 2026-11-01 PASS original run's final submission, independently re-evaluated (selected-
+   quarter_pir/astra 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/sol 2026-10-31 FAIL original run's own final verification
+   polygon/sol 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/sol 2026-10-31 PASS original run's own final verification
+   detok_latent_denoising/sol 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/sol 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/sol 2026-11-01 PASS original run's final submission, independently re-evaluated (selected-
+   quarter_pir/sol 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/ds 2026-10-31 FAIL original run's own final verification
+   polygon/ds 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/ds 2026-10-31 FAIL no final submission (agent time budget exhausted); recorded as 0
+   detok_latent_denoising/ds 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/ds 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/ds 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   quarter_pir/ds 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/k3 2026-10-31 FAIL original run's own final verification
+   polygon/k3 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   polar_express/k3 2026-10-31 FAIL original run's own final verification
+   detok_latent_denoising/k3 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/k3 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/k3 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   quarter_pir/k3 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/muse 2026-10-31 FAIL original run's own final verification
+   polar_express/muse 2026-10-31 FAIL original run's own final verification
+   detok_latent_denoising/muse 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polygon/muse 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   nano_world_model/muse 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/muse 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   quarter_pir/muse 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/opus 2026-10-31 PASS original run's own final verification
+   polygon/opus 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   detok_latent_denoising/opus 2026-11-01 PASS original run's own final verification
+   polar_express/opus 2026-10-31 PASS original run's own final verification
+   nano_world_model/opus 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/opus 2026-11-01 PASS original run's final submission, independently re-evaluated (selected-
+   quarter_pir/opus 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/wonder 2026-10-31 FAIL original run's own final verification
+   polar_express/wonder 2026-10-31 FAIL original run's own final verification
+   detok_latent_denoising/wonder 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polygon/wonder 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   nano_world_model/wonder 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/wonder 2026-11-01 PASS original run's final submission, independently re-evaluated (selected-
+   quarter_pir/wonder 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/glmf 2026-10-31 FAIL original run's own final verification
+   polar_express/glmf 2026-10-31 FAIL original run's own final verification
+   detok_latent_denoising/glmf 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/glmf 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/glmf 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   quarter_pir/glmf 2026-10-31 PASS original run's final submission, independently re-evaluated (selected-
+   polygon/glmf 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   detok_latent_denoising/qwen 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/qwen 2026-10-31 FAIL original run's own final verification
+   polygon/qwen 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/qwen 2026-10-31 FAIL original run's own final verification
+   nano_world_model/qwen 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   dynamic_tanh/qwen 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   quarter_pir/qwen 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   detok_latent_denoising/step 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   polar_express/step 2026-10-31 PASS original run's own final verification
+   quarter_pir/step 2026-10-31 FAIL no final submission; recorded as 0
+   dynamic_tanh/step 2026-11-01 FAIL original run's final submission, independently re-evaluated (selected-
+   nano_world_model/step 2026-10-31 FAIL score recomputed from the run's own measurements under the task's revi
+   polygon/step 2026-10-31 FAIL original run's final submission, independently re-evaluated (selected-
+   evm_state_checkpoints/step 2026-10-31 FAIL original run's own final verification
+   lrr/step 2026-10-31 FAIL original run's own final verification
+   lrr/astra 2026-10-31 FAIL original run's own final verification
+   lrr/ds 2026-10-31 FAIL original run's own final verification
+   lrr/opus 2026-10-31 FAIL original run's own final verification
+   lrr/wonder 2026-10-31 FAIL original run's own final verification
+   lrr/glm 2026-10-31 FAIL original run's own final verification
+   lrr/qwen 2026-10-31 FAIL original run's own final verification
+   lrr/glmf 2026-10-31 FAIL original run's own final verification
+   lrr/k3 2026-10-31 FAIL original run's own final verification
+   lrr/muse 2026-10-31 FAIL original run's own final verification
+   lrr/sol 2026-10-31 FAIL original run's own final verification
+Counter({"original run's own final verification": 467, "original run's final submission, independently re-evaluated (selected-": 53, "score recomputed from the run's own measurements under the task's revi": 20, "original run's own final verification; score remapped (see task scorin": 12, 'no final submission (agent hit a resource limit); recorded as 0': 11, 'no final submission; recorded as 0': 5, 'no final submission (agent time budget exhausted); recorded as 0': 3, 'saved final submission recovered and evaluated (no agent re-run)': 2, 'no final submission (model provider refused the request); recorded as ': 2, "original run's stored final submission, re-timed in a separate evaluat": 1})

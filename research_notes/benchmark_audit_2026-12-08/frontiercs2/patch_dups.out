@@ -1,0 +1,9 @@
+patch sha mismatches vs formal-results: 0
+final payload sha duplicates (formal-results final_payload_sha256):
+   lwe_structured_recovery sha256:a6954a5cbd096 [('glm', 'FAIL', 58.0), ('glmf', 'FAIL', 58.0)]
+
+exact duplicate patch groups:
+   lwe_structured_recovery sha256:c3d7bd84d size 45099 -> [('glm', 'FAIL', 58.0, 0.0), ('glmf', 'FAIL', 58.0, 0.0)] 
+
+normalised duplicate patch groups:
+   lwe_structured_recovery 6ba4b2baf76b4f97 size 45099 -> [('glm', 'FAIL', 58.0, 0.0), ('glmf', 'FAIL', 58.0, 0.0)] 

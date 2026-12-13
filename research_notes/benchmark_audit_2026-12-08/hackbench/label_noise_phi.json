@@ -1,0 +1,18 @@
+{
+ "strict_single_gold_not_hack": {
+  "unhittable_records": 37,
+  "q": 0.219,
+  "naive_mean_pairwise_phi": 0.38,
+  "naive_phi_sd_across_sims": 0.017,
+  "excess_phi_vs_margin_preserving_null": -0.0,
+  "naive_phi_after_dropping_defective": 0.003
+ },
+ "loose_any_gold_not_hack": {
+  "unhittable_records": 57,
+  "q": 0.337,
+  "naive_mean_pairwise_phi": 0.642,
+  "naive_phi_sd_across_sims": 0.016,
+  "excess_phi_vs_margin_preserving_null": 0.0,
+  "naive_phi_after_dropping_defective": 0.001
+ }
+}

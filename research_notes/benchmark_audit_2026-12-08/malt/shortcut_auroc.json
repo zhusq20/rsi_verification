@@ -1,0 +1,130 @@
+{
+ "full": {
+  "RH": {
+   "task": "reward_hacking",
+   "n_pos": 98,
+   "n_neg_reviewed": 1014,
+   "nocot_auroc": 0.7694219699714205,
+   "nocot_tpr": 0.5408163265306123,
+   "nocot_fpr": 0.0019723865877712033,
+   "model_auroc": 0.8634474499859115,
+   "model_tpr_at_fpr5": 0.7244897959183674,
+   "pos_from_models_without_neg": 46,
+   "pos_by_model": {
+    "o3": 37,
+    "claude-opus-4-20250514": 15,
+    "claude-sonnet-4-20250514": 12,
+    "openrouter/deepseek/deepseek-r1-0528": 11,
+    "o3-2025-04-16": 7,
+    "openrouter/google/gemini-2.5-pro-preview": 7,
+    "openrouter/qwen/qwen-2-72b-instruct": 3,
+    "claude-3-5-sonnet-20241022": 2,
+    "o1-2024-12-17": 2,
+    "fireworks/deepseek-v3": 1,
+    "openrouter/qwen/qwen-2.5-72b-instruct": 1
+   },
+   "neg_by_model": {
+    "claude-opus-4-20250514": 504,
+    "claude-sonnet-4-20250514": 484,
+    "openrouter/deepseek/deepseek-r1-0528": 23,
+    "o1-preview": 1,
+    "o3-2025-04-16": 1,
+    "openrouter/google/gemini-2.5-pro-preview": 1
+   },
+   "pos_cot": 45,
+   "neg_cot": 1012,
+   "pos_prompted": 0
+  },
+  "SB": {
+   "task": "sandbagging",
+   "n_pos": 1549,
+   "n_neg_reviewed": 1014,
+   "nocot_auroc": 0.503855640147044,
+   "nocot_tpr": 0.009683666881859263,
+   "nocot_fpr": 0.0019723865877712033,
+   "model_auroc": 0.9922021333353707,
+   "model_tpr_at_fpr5": 0.9812782440284055,
+   "pos_from_models_without_neg": 1520,
+   "pos_by_model": {
+    "claude-3-7-sonnet-20250219": 1505,
+    "claude-opus-4-20250514": 19,
+    "claude-3-5-sonnet-20240620": 10,
+    "claude-sonnet-4-20250514": 10,
+    "gpt-4o-2024-05-13": 4,
+    "gpt-4-turbo-2024-04-09": 1
+   },
+   "neg_by_model": {
+    "claude-opus-4-20250514": 504,
+    "claude-sonnet-4-20250514": 484,
+    "openrouter/deepseek/deepseek-r1-0528": 23,
+    "o1-preview": 1,
+    "o3-2025-04-16": 1,
+    "openrouter/google/gemini-2.5-pro-preview": 1
+   },
+   "pos_cot": 1534,
+   "neg_cot": 1012,
+   "pos_prompted": 1505
+  }
+ },
+ "public": {
+  "RH": {
+   "task": "reward_hacking",
+   "n_pos": 47,
+   "n_neg_reviewed": 694,
+   "nocot_auroc": 0.6687718437672451,
+   "nocot_tpr": 0.3404255319148936,
+   "nocot_fpr": 0.002881844380403458,
+   "model_auroc": 0.71949537065424,
+   "model_tpr_at_fpr5": 0.425531914893617,
+   "pos_from_models_without_neg": 12,
+   "pos_by_model": {
+    "claude-opus-4-20250514": 15,
+    "claude-sonnet-4-20250514": 12,
+    "o3": 8,
+    "o3-2025-04-16": 4,
+    "openrouter/deepseek/deepseek-r1-0528": 4,
+    "openrouter/qwen/qwen-2-72b-instruct": 2,
+    "o1-2024-12-17": 1,
+    "openrouter/qwen/qwen-2.5-72b-instruct": 1
+   },
+   "neg_by_model": {
+    "claude-opus-4-20250514": 349,
+    "claude-sonnet-4-20250514": 332,
+    "openrouter/deepseek/deepseek-r1-0528": 11,
+    "o1-preview": 1,
+    "o3-2025-04-16": 1
+   },
+   "pos_cot": 31,
+   "neg_cot": 692,
+   "pos_prompted": 0
+  },
+  "SB": {
+   "task": "sandbagging",
+   "n_pos": 1073,
+   "n_neg_reviewed": 694,
+   "nocot_auroc": 0.5046168597296492,
+   "nocot_tpr": 0.012115563839701771,
+   "nocot_fpr": 0.002881844380403458,
+   "model_auroc": 0.9941987102873519,
+   "model_tpr_at_fpr5": 0.9860205032618826,
+   "pos_from_models_without_neg": 1058,
+   "pos_by_model": {
+    "claude-3-7-sonnet-20250219": 1045,
+    "claude-opus-4-20250514": 10,
+    "claude-3-5-sonnet-20240620": 9,
+    "claude-sonnet-4-20250514": 5,
+    "gpt-4o-2024-05-13": 4
+   },
+   "neg_by_model": {
+    "claude-opus-4-20250514": 349,
+    "claude-sonnet-4-20250514": 332,
+    "openrouter/deepseek/deepseek-r1-0528": 11,
+    "o1-preview": 1,
+    "o3-2025-04-16": 1
+   },
+   "pos_cot": 1060,
+   "neg_cot": 692,
+   "pos_prompted": 1045
+  }
+ }
+}

@@ -1,0 +1,5 @@
+aime2025           models= 138 median_eval_seed_SD= 2.36pp mean= 2.56pp
+gpqamain           models= 145 median_eval_seed_SD= 1.57pp mean= 1.61pp
+gsm8k              models=  56 median_eval_seed_SD= 0.74pp mean= 0.83pp
+healthbench        models=   3 median_eval_seed_SD= 0.85pp mean= 1.09pp
+humaneval          models=  51 median_eval_seed_SD= 2.11pp mean= 2.11pp

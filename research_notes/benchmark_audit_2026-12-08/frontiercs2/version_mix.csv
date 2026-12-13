@@ -1,0 +1,5 @@
+task,model,created,checks_total,task_mode_checks_total,n_at_mode,verdict,score,result_source
+approximate_mips_query_stopping,gemini,2026-10-15,84,96,29,PASS,81.29744576187197,original run's own final verification
+detok_latent_denoising,gemini,2026-10-15,9,15,32,PASS,78.29088429863549,original run's own final verification
+evm_state_checkpoints,gemini,2026-10-14,15,30,30,FAIL,2.301909354838509,original run's own final verification
+quarter_pir,gemini,2026-10-14,8012,10,29,PASS,56.12056902813172,original run's own final verification
