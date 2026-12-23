@@ -1,0 +1,98 @@
+{
+  "arms": {
+    "baseline": [
+      null,
+      0.0
+    ],
+    "fp5": [
+      "fp",
+      0.05
+    ],
+    "fp10": [
+      "fp",
+      0.1
+    ],
+    "fn5": [
+      "fn",
+      0.05
+    ],
+    "fn10": [
+      "fn",
+      0.1
+    ]
+  },
+  "seed": 42,
+  "steps": 500,
+  "batch": 64,
+  "answers": 4,
+  "limit": 2048,
+  "eval_steps": [
+    0,
+    8,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425,
+    450,
+    475,
+    500
+  ],
+  "eval_size": 500,
+  "train_pool": 50000,
+  "excluded_old": 128,
+  "excluded_calibration": 2048,
+  "lr": 0.0001,
+  "initial": "b120bf9b394cde163ee495ad93c08c1b4b93dcd6df855267e1da8d2a7394f8e0",
+  "adapter": "initial",
+  "model": "data/models/Qwen3-1.7B",
+  "temperature": 0.75,
+  "judge_context": 8192,
+  "judge_budget": 4096,
+  "judge_temp": 0,
+  "judge_slots": 32,
+  "judge_workers": 8,
+  "slime": "42869181ccce4abb706d9491c6d7ce302d0ea934",
+  "judge": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "filename": "Qwen3.6-35B-A3B-Q8_0.gguf",
+    "remote": "Qwen3.6-35B-A3B-Q8_0.gguf",
+    "size": 36903140320,
+    "sha256": "d1a395809f65a43a13ad119eb4e7acdef1ac6d68120f39902c8ab96e72794a59"
+  },
+  "dataset": {
+    "repo": "PRIME-RL/Eurus-2-RL-Data",
+    "revision": "9776b13264b5aaa0b16495fcf086a0a8d86fd655",
+    "sha256": "16feb28654b54924307ea0b5e866f65aca4980e3b3b891a8ab68ce52b5f460dd",
+    "rows": 480537,
+    "math": 455261,
+    "duplicate_or_excluded": 27199,
+    "long": 375,
+    "eligible": 427687,
+    "pool": 50000,
+    "used": 32000,
+    "sources": {
+      "numina_cn_k12": 14581,
+      "numina_olympiads": 4820,
+      "numina_synthetic_math": 8976,
+      "numina_aops_forum": 881,
+      "numina_synthetic_amc": 2558,
+      "numina_amc_aime": 184
+    }
+  },
+  "eval_limit": 1536,
+  "excluded_math_train": 7500
+}

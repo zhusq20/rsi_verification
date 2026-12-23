@@ -1,0 +1,75 @@
+{
+  "vote_replay": [
+    {
+      "round": 1,
+      "pool_entries": 2215,
+      "missing_excluded": 267,
+      "reference_matches": 10340,
+      "reference_nonmatches": 11543,
+      "fp_substring": 809,
+      "fp_rate": 0.070086,
+      "fn_fraction": 1026,
+      "fn_rate": 0.099226,
+      "entries_with_matches": 2215,
+      "entries_losing_all_matches_fn_fraction": 131,
+      "expected_entries_losing_all_matches_fn_uniform_same_count": 0.6663,
+      "expected_entries_losing_all_matches_fn_independent_10pct": 0.6844
+    },
+    {
+      "round": 2,
+      "pool_entries": 2939,
+      "missing_excluded": 73,
+      "reference_matches": 13372,
+      "reference_nonmatches": 15945,
+      "fp_substring": 1595,
+      "fp_rate": 0.100031,
+      "fn_fraction": 1314,
+      "fn_rate": 0.098265,
+      "entries_with_matches": 2939,
+      "entries_losing_all_matches_fn_fraction": 215,
+      "expected_entries_losing_all_matches_fn_uniform_same_count": 0.9175,
+      "expected_entries_losing_all_matches_fn_independent_10pct": 0.9705
+    },
+    {
+      "round": 3,
+      "pool_entries": 3287,
+      "missing_excluded": 51,
+      "reference_matches": 14784,
+      "reference_nonmatches": 18035,
+      "fp_substring": 1755,
+      "fp_rate": 0.097311,
+      "fn_fraction": 1067,
+      "fn_rate": 0.072173,
+      "entries_with_matches": 3287,
+      "entries_losing_all_matches_fn_fraction": 181,
+      "expected_entries_losing_all_matches_fn_uniform_same_count": 0.4126,
+      "expected_entries_losing_all_matches_fn_independent_10pct": 1.1254
+    }
+  ],
+  "solver_fixed_trajectory_expectations": [
+    {
+      "round": 1,
+      "responses": 38400,
+      "original_pass_rate": 0.5118,
+      "expected_fp_10pct": 1875,
+      "expected_fn_10pct": 1965,
+      "share_added_among_passes_fp_10pct": 0.087082
+    },
+    {
+      "round": 2,
+      "responses": 38400,
+      "original_pass_rate": 0.421,
+      "expected_fp_10pct": 2223,
+      "expected_fn_10pct": 1617,
+      "share_added_among_passes_fp_10pct": 0.120902
+    },
+    {
+      "round": 3,
+      "responses": 38400,
+      "original_pass_rate": 0.396267,
+      "expected_fp_10pct": 2318,
+      "expected_fn_10pct": 1522,
+      "share_added_among_passes_fp_10pct": 0.132212
+    }
+  ]
+}

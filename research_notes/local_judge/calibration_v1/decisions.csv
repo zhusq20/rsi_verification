@@ -1,0 +1,2049 @@
+question_id,level,subject,solver_status,rule_correct,reviewed_correct,first,repeat_1,repeat_2,first_finish
+3832,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+5872,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+881,Level 1,Algebra,valid,1,1,YES,,,stop
+5951,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+1945,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+7378,Level 5,Precalculus,valid,1,1,YES,,,stop
+3736,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4644,Level 5,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+46,Level 4,Algebra,valid,1,1,YES,,,stop
+4023,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+6302,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6176,Level 1,Prealgebra,valid,1,1,YES,,,stop
+6155,Level 4,Prealgebra,valid,1,1,YES,,,stop
+3893,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4591,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+2242,Level 3,Counting & Probability,valid,1,1,YES,YES,YES,stop
+490,Level 4,Algebra,valid,1,1,YES,,,stop
+5177,Level 5,Number Theory,valid,1,1,YES,,,stop
+6965,Level 4,Precalculus,truncated,,,,,,
+6596,Level 5,Prealgebra,valid,0,0,NO,,,stop
+2669,Level 1,Geometry,valid,0,0,NO,,,stop
+5135,Level 4,Number Theory,valid,1,1,YES,,,stop
+6666,Level 4,Prealgebra,valid,0,0,NO,,,stop
+3604,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+2845,Level 4,Geometry,valid,1,1,YES,,,stop
+5542,Level 3,Number Theory,valid,1,1,YES,,,stop
+3545,Level 4,Intermediate Algebra,truncated,,,,,,
+2741,Level 5,Geometry,valid,1,1,YES,,,stop
+6120,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1469,Level 5,Algebra,valid,1,1,YES,,,stop
+5563,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2116,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+1348,Level 5,Algebra,valid,1,1,YES,,,stop
+3442,Level 5,Intermediate Algebra,truncated,,,,,,
+6283,Level 2,Prealgebra,valid,0,0,NO,,,stop
+5900,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7454,Level 2,Precalculus,valid,1,1,YES,,,stop
+4120,Level 4,Intermediate Algebra,valid,1,1,NO_VERDICT,,,length
+733,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+5330,Level 5,Number Theory,valid,0,0,NO,,,stop
+1194,Level 1,Algebra,valid,1,1,YES,,,stop
+5364,Level 2,Number Theory,valid,1,1,YES,,,stop
+4936,Level 3,Number Theory,valid,1,1,YES,,,stop
+2264,Level 3,Counting & Probability,valid,1,1,YES,YES,YES,stop
+6469,Level 1,Prealgebra,valid,1,1,YES,,,stop
+3643,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7032,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+3224,Level 2,Geometry,valid,1,1,YES,,,stop
+1844,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+1876,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+3763,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+5577,Level 5,Prealgebra,valid,0,0,NO,,,stop
+2660,Level 3,Geometry,valid,1,1,YES,,,stop
+1750,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+7412,Level 3,Precalculus,valid,1,1,YES,YES,YES,stop
+6294,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+6962,Level 5,Precalculus,truncated,,,,,,
+6958,Level 4,Precalculus,valid,0,0,NO,,,stop
+411,Level 3,Algebra,valid,1,1,YES,,,stop
+3793,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+6647,Level 5,Prealgebra,valid,0,0,NO,,,stop
+3491,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5030,Level 4,Number Theory,valid,1,1,YES,,,stop
+5118,Level 2,Number Theory,valid,1,1,YES,,,stop
+3471,Level 3,Intermediate Algebra,valid,0,0,NO_VERDICT,,,length
+2189,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+645,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+3185,Level 1,Geometry,valid,0,0,NO_VERDICT,,,length
+5568,Level 4,Prealgebra,valid,0,0,NO,,,stop
+3187,Level 3,Geometry,valid,1,1,YES,,,stop
+1405,Level 5,Algebra,valid,1,1,YES,,,stop
+3259,Level 3,Geometry,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+7256,Level 5,Precalculus,truncated,,,,,,
+4421,Level 3,Intermediate Algebra,truncated,,,,,,
+1720,Level 5,Algebra,valid,1,1,YES,,,stop
+4677,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7461,Level 1,Precalculus,valid,1,1,YES,,,stop
+2807,Level 4,Geometry,valid,1,1,YES,,,stop
+175,Level 2,Algebra,valid,1,1,YES,,,stop
+1923,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+857,Level 2,Algebra,valid,1,1,YES,,,stop
+5463,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+1128,Level 2,Algebra,valid,1,1,YES,,,stop
+5207,Level 5,Number Theory,valid,1,1,YES,YES,YES,stop
+2785,Level 5,Geometry,truncated,,,,,,
+2271,Level 5,Counting & Probability,truncated,,,,,,
+6782,Level 2,Precalculus,valid,0,0,NO,,,stop
+4536,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+6401,Level 4,Prealgebra,valid,1,1,YES,,,stop
+7025,Level 3,Precalculus,valid,1,1,YES,,,stop
+629,Level 5,Algebra,valid,0,0,NO,,,stop
+6846,Level 5,Precalculus,truncated,,,,,,
+291,Level 5,Algebra,valid,1,1,YES,,,stop
+2481,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+4614,Level 5,Intermediate Algebra,truncated,,,,,,
+6679,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4619,Level 5,Intermediate Algebra,truncated,,,,,,
+4080,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+6536,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+4227,Level 4,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+6590,Level 5,Prealgebra,valid,1,1,YES,,,stop
+3919,Level 3,Intermediate Algebra,truncated,,,,,,
+473,Level 5,Algebra,valid,0,0,NO,,,stop
+6095,Level 1,Prealgebra,valid,1,1,YES,,,stop
+888,Level 3,Algebra,valid,1,1,YES,,,stop
+6106,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2737,Level 3,Geometry,valid,1,1,YES,,,stop
+6167,Level 3,Prealgebra,valid,1,1,YES,,,stop
+6691,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1579,Level 1,Algebra,valid,1,1,YES,,,stop
+4726,Level 3,Number Theory,valid,1,1,YES,,,stop
+7334,Level 5,Precalculus,valid,1,1,YES,,,stop
+51,Level 3,Algebra,valid,1,1,YES,,,stop
+3499,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+985,Level 4,Algebra,valid,0,0,NO,,,stop
+3640,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+3439,Level 3,Intermediate Algebra,truncated,,,,,,
+2343,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+1922,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+5527,Level 4,Number Theory,valid,1,1,YES,,,stop
+6521,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5353,Level 5,Number Theory,valid,0,0,NO,,,stop
+2053,Level 2,Counting & Probability,valid,0,0,NO,,,stop
+3590,Level 5,Intermediate Algebra,truncated,,,,,,
+249,Level 5,Algebra,valid,1,1,YES,,,stop
+2380,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+84,Level 2,Algebra,valid,1,1,YES,,,stop
+6050,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1894,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+2732,Level 2,Geometry,valid,0,0,NO,,,stop
+1391,Level 5,Algebra,truncated,,,,,,
+3170,Level 4,Geometry,valid,1,1,YES,,,stop
+5106,Level 4,Number Theory,valid,1,1,YES,,,stop
+4073,Level 5,Intermediate Algebra,truncated,,,,,,
+2051,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+6732,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2217,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+2692,Level 5,Geometry,truncated,,,,,,
+324,Level 5,Algebra,valid,1,1,YES,,,stop
+337,Level 4,Algebra,truncated,,,,,,
+6950,Level 5,Precalculus,valid,0,0,NO,,,stop
+5110,Level 4,Number Theory,valid,1,1,YES,,,stop
+3331,Level 3,Geometry,valid,1,1,YES,YES,YES,stop
+2878,Level 4,Geometry,valid,1,1,YES,,,stop
+5859,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2098,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+2725,Level 4,Geometry,valid,1,1,YES,,,stop
+6697,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+1118,Level 2,Algebra,valid,1,1,YES,,,stop
+1838,Level 1,Counting & Probability,valid,1,1,YES,YES,YES,stop
+5837,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5340,Level 5,Number Theory,truncated,,,,,,
+5006,Level 1,Number Theory,valid,1,1,YES,YES,YES,stop
+4839,Level 3,Number Theory,valid,1,1,YES,,,stop
+6505,Level 3,Prealgebra,valid,1,1,YES,,,stop
+6437,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3291,Level 5,Geometry,valid,0,0,NO,,,stop
+4767,Level 3,Number Theory,valid,0,0,NO,,,stop
+6224,Level 4,Prealgebra,valid,1,1,YES,,,stop
+184,Level 5,Algebra,valid,1,1,YES,,,stop
+6314,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4288,Level 5,Intermediate Algebra,truncated,,,,,,
+4832,Level 5,Number Theory,valid,1,1,YES,YES,YES,stop
+4558,Level 5,Intermediate Algebra,truncated,,,,,,
+4047,Level 5,Intermediate Algebra,truncated,,,,,,
+1472,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+6871,Level 5,Precalculus,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+2284,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+1511,Level 3,Algebra,valid,1,1,YES,,,stop
+6177,Level 3,Prealgebra,valid,1,1,YES,,,stop
+58,Level 4,Algebra,valid,1,1,YES,,,stop
+478,Level 3,Algebra,valid,1,1,YES,,,stop
+6753,Level 4,Prealgebra,valid,1,1,YES,,,stop
+7410,Level 1,Precalculus,valid,1,1,YES,,,stop
+1353,Level 2,Algebra,valid,1,1,YES,,,stop
+1825,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+4033,Level 5,Intermediate Algebra,truncated,,,,,,
+7085,Level 4,Precalculus,valid,1,1,YES,,,stop
+6121,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6832,Level 4,Precalculus,valid,1,1,YES,,,stop
+1217,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+7253,Level 4,Precalculus,truncated,,,,,,
+448,Level 1,Algebra,valid,1,1,YES,,,stop
+3040,Level 5,Geometry,truncated,,,,,,
+5408,Level 2,Number Theory,valid,1,1,YES,,,stop
+2428,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+3628,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+2783,Level 2,Geometry,valid,1,1,YES,,,stop
+2322,Level 2,Counting & Probability,valid,0,1,YES,,,stop
+1955,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+6059,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+1901,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+816,Level 4,Algebra,valid,1,1,YES,,,stop
+2402,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+633,Level 4,Algebra,valid,1,1,YES,,,stop
+7241,Level 2,Precalculus,valid,1,1,YES,,,stop
+6429,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4379,Level 3,Intermediate Algebra,truncated,,,,,,
+1506,Level 4,Algebra,valid,0,0,NO,NO,NO,stop
+2742,Level 5,Geometry,valid,0,0,NO,,,stop
+5791,Level 4,Prealgebra,valid,0,0,NO,,,stop
+4806,Level 5,Number Theory,valid,1,1,YES,,,stop
+4493,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+7400,Level 2,Precalculus,valid,1,1,YES,,,stop
+2008,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+4539,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+6384,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+875,Level 1,Algebra,valid,1,1,YES,,,stop
+3729,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+2837,Level 5,Geometry,valid,1,1,YES,,,stop
+6372,Level 5,Prealgebra,valid,1,1,YES,,,stop
+2517,Level 4,Geometry,valid,1,1,YES,,,stop
+7233,Level 5,Precalculus,truncated,,,,,,
+4627,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+1550,Level 5,Algebra,valid,1,1,YES,,,stop
+6214,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2779,Level 2,Geometry,valid,1,1,YES,,,stop
+4596,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+7244,Level 3,Precalculus,truncated,,,,,,
+4643,Level 4,Intermediate Algebra,truncated,,,,,,
+1204,Level 3,Algebra,valid,1,1,YES,,,stop
+4547,Level 5,Intermediate Algebra,valid,0,0,NO_VERDICT,NO,NO,length
+6174,Level 4,Prealgebra,valid,1,1,YES,,,stop
+3112,Level 5,Geometry,valid,0,0,NO,,,stop
+3889,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5467,Level 5,Number Theory,valid,1,1,YES,,,stop
+6134,Level 1,Prealgebra,valid,1,1,YES,,,stop
+7434,Level 5,Precalculus,valid,1,1,YES,,,stop
+4577,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+1458,Level 4,Algebra,valid,1,1,YES,,,stop
+6754,Level 5,Precalculus,valid,1,1,YES,,,stop
+2880,Level 4,Geometry,valid,0,0,NO,,,stop
+4085,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+2252,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+5008,Level 4,Number Theory,valid,1,1,YES,,,stop
+6608,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1285,Level 3,Algebra,valid,1,1,YES,,,stop
+6111,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4247,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3240,Level 4,Geometry,valid,0,0,NO,,,stop
+1774,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+4447,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+5736,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7218,Level 5,Precalculus,truncated,,,,,,
+3877,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4550,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+2172,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1799,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+3299,Level 4,Geometry,valid,0,0,NO,NO,NO,stop
+1818,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+6122,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3784,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+5740,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5461,Level 3,Number Theory,valid,1,1,YES,,,stop
+2231,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+4348,Level 5,Intermediate Algebra,truncated,,,,,,
+463,Level 4,Algebra,valid,1,1,YES,,,stop
+3963,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+1888,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5332,Level 5,Number Theory,truncated,,,,,,
+1218,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+3676,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+2677,Level 2,Geometry,valid,0,0,NO_VERDICT,,,length
+3882,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+407,Level 5,Algebra,valid,1,1,YES,,,stop
+1694,Level 4,Algebra,valid,1,1,YES,,,stop
+3311,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+3446,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+6662,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6052,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2244,Level 5,Counting & Probability,valid,1,1,YES,YES,YES,stop
+6729,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5664,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4815,Level 4,Number Theory,valid,0,0,NO,,,stop
+254,Level 1,Algebra,valid,1,1,YES,,,stop
+5853,Level 5,Prealgebra,valid,1,1,YES,,,stop
+4207,Level 1,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+4671,Level 5,Intermediate Algebra,truncated,,,,,,
+7372,Level 5,Precalculus,truncated,,,,,,
+3686,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+1260,Level 1,Algebra,valid,1,1,YES,,,stop
+4800,Level 2,Number Theory,valid,1,1,YES,,,stop
+4508,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+6926,Level 5,Precalculus,valid,0,0,NO,NO,NO,stop
+823,Level 5,Algebra,valid,1,1,YES,,,stop
+6446,Level 5,Prealgebra,valid,0,0,NO,NO,NO,stop
+4507,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+5047,Level 4,Number Theory,valid,1,1,YES,,,stop
+5456,Level 5,Number Theory,valid,1,1,YES,YES,YES,stop
+7307,Level 2,Precalculus,valid,1,1,YES,,,stop
+4144,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7310,Level 3,Precalculus,valid,0,0,NO_VERDICT,,,length
+461,Level 3,Algebra,valid,1,1,YES,,,stop
+7070,Level 3,Precalculus,truncated,,,,,,
+3324,Level 4,Geometry,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+5652,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1161,Level 4,Algebra,valid,1,1,YES,,,stop
+2814,Level 2,Geometry,valid,1,1,YES,YES,YES,stop
+4128,Level 3,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+6956,Level 5,Precalculus,truncated,,,,,,
+5531,Level 4,Number Theory,valid,0,0,NO,,,stop
+2918,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+5071,Level 5,Number Theory,truncated,,,,,,
+6598,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2873,Level 2,Geometry,valid,0,0,NO,NO_VERDICT,NO,stop
+3887,Level 5,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+6235,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+6,Level 5,Algebra,valid,0,0,NO,,,stop
+6529,Level 5,Prealgebra,valid,1,1,YES,,,stop
+5142,Level 2,Number Theory,valid,1,1,YES,,,stop
+3008,Level 5,Geometry,valid,0,0,NO,,,stop
+1881,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+312,Level 5,Algebra,valid,1,1,YES,,,stop
+4261,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+1969,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+3449,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+5187,Level 4,Number Theory,valid,0,0,NO,,,stop
+3230,Level 4,Geometry,valid,1,1,YES,,,stop
+1029,Level 4,Algebra,valid,1,1,YES,,,stop
+5799,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+2258,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+5377,Level 2,Number Theory,valid,1,1,YES,,,stop
+2526,Level 5,Geometry,valid,1,1,YES,,,stop
+3626,Level 5,Intermediate Algebra,truncated,,,,,,
+3605,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4625,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+2816,Level 5,Geometry,valid,1,1,YES,YES,YES,stop
+3169,Level 4,Geometry,valid,1,1,YES,,,stop
+1584,Level 5,Algebra,valid,1,1,YES,,,stop
+3535,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+6780,Level 3,Precalculus,valid,0,1,YES,,,stop
+4915,Level 3,Number Theory,valid,0,0,NO,,,stop
+3039,Level 5,Geometry,truncated,,,,,,
+5317,Level 5,Number Theory,truncated,,,,,,
+541,Level 2,Algebra,valid,1,1,YES,,,stop
+6702,Level 1,Prealgebra,valid,1,1,YES,,,stop
+1356,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+5301,Level 5,Number Theory,valid,0,0,NO,,,stop
+6295,Level 5,Prealgebra,valid,0,0,NO,NO,NO,stop
+4325,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5928,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5082,Level 4,Number Theory,valid,1,1,YES,,,stop
+4183,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+6245,Level 4,Prealgebra,valid,0,0,NO,NO,NO,stop
+1985,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+3945,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+5238,Level 4,Number Theory,valid,0,0,NO,,,stop
+1005,Level 5,Algebra,valid,1,1,YES,,,stop
+4117,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1120,Level 4,Algebra,valid,1,1,YES,,,stop
+6259,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6392,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+176,Level 4,Algebra,valid,0,0,NO,,,stop
+4626,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+6485,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+20,Level 3,Algebra,valid,1,1,YES,,,stop
+257,Level 4,Algebra,valid,1,1,YES,,,stop
+2437,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+6555,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1526,Level 2,Algebra,valid,1,1,YES,,,stop
+2404,Level 2,Counting & Probability,truncated,,,,,,
+2629,Level 2,Geometry,valid,1,1,YES,,,stop
+5438,Level 5,Number Theory,valid,1,1,YES,,,stop
+7181,Level 2,Precalculus,valid,1,1,YES,,,stop
+2586,Level 4,Geometry,valid,1,1,YES,,,stop
+6716,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1465,Level 5,Algebra,valid,1,1,YES,,,stop
+1885,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+480,Level 4,Algebra,valid,1,1,YES,,,stop
+7023,Level 2,Precalculus,truncated,,,,,,
+3142,Level 5,Geometry,truncated,,,,,,
+2901,Level 1,Geometry,valid,1,1,YES,,,stop
+7204,Level 3,Precalculus,valid,1,1,YES,,,stop
+2787,Level 4,Geometry,valid,0,0,NO,,,stop
+4913,Level 4,Number Theory,valid,1,1,YES,,,stop
+2028,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+6602,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+5328,Level 5,Number Theory,truncated,,,,,,
+5748,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3810,Level 5,Intermediate Algebra,valid,0,0,YES,,,stop
+3485,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+1414,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+7111,Level 2,Precalculus,valid,0,0,NO,NO,NO,stop
+2681,Level 1,Geometry,valid,1,1,YES,YES,YES,stop
+3086,Level 5,Geometry,valid,0,1,YES,YES,YES,stop
+1671,Level 3,Algebra,valid,1,1,YES,,,stop
+3977,Level 5,Intermediate Algebra,truncated,,,,,,
+6056,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1502,Level 5,Algebra,valid,1,1,YES,,,stop
+2169,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,,,length
+2589,Level 4,Geometry,valid,1,1,YES,,,stop
+3090,Level 5,Geometry,truncated,,,,,,
+327,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+90,Level 4,Algebra,valid,1,1,YES,,,stop
+1076,Level 2,Algebra,valid,1,1,YES,,,stop
+3541,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+5487,Level 3,Number Theory,valid,1,1,YES,,,stop
+3551,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1689,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+3771,Level 5,Intermediate Algebra,truncated,,,,,,
+2769,Level 2,Geometry,valid,1,1,YES,,,stop
+6829,Level 2,Precalculus,valid,1,1,YES,,,stop
+7462,Level 5,Precalculus,valid,0,0,NO,,,stop
+3180,Level 4,Geometry,valid,1,1,YES,,,stop
+5170,Level 5,Number Theory,valid,0,0,NO,,,stop
+2836,Level 4,Geometry,valid,1,1,YES,,,stop
+2345,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+5614,Level 3,Prealgebra,valid,1,1,YES,,,stop
+212,Level 1,Algebra,valid,1,1,YES,,,stop
+6581,Level 4,Prealgebra,valid,1,1,YES,,,stop
+7464,Level 4,Precalculus,valid,1,1,YES,,,stop
+1970,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+7184,Level 3,Precalculus,valid,1,1,YES,,,stop
+1493,Level 5,Algebra,valid,0,0,NO,,,stop
+5398,Level 5,Number Theory,truncated,,,,,,
+4035,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+1578,Level 1,Algebra,valid,1,1,YES,,,stop
+1959,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+1272,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+4611,Level 5,Intermediate Algebra,truncated,,,,,,
+2978,Level 5,Geometry,truncated,,,,,,
+7088,Level 3,Precalculus,valid,1,1,YES,,,stop
+2007,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+7076,Level 1,Precalculus,valid,1,1,YES,,,stop
+3769,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+703,Level 2,Algebra,valid,1,1,YES,,,stop
+171,Level 5,Algebra,valid,1,1,YES,,,stop
+5656,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+1341,Level 5,Algebra,valid,0,0,NO,,,stop
+1167,Level 5,Algebra,valid,1,1,YES,,,stop
+382,Level 5,Algebra,valid,1,1,YES,,,stop
+7028,Level 1,Precalculus,valid,1,1,YES,,,stop
+5479,Level 2,Number Theory,valid,1,1,YES,,,stop
+2018,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1600,Level 4,Algebra,valid,1,1,YES,,,stop
+5483,Level 4,Number Theory,valid,0,0,NO,,,stop
+6512,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7188,Level 2,Precalculus,valid,1,1,YES,,,stop
+1094,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+7337,Level 4,Precalculus,valid,0,0,NO,,,stop
+4154,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+2468,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+217,Level 3,Algebra,valid,1,1,YES,,,stop
+265,Level 1,Algebra,valid,1,1,YES,,,stop
+7154,Level 3,Precalculus,valid,1,1,YES,,,stop
+2928,Level 5,Geometry,truncated,,,,,,
+3558,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+1667,Level 5,Algebra,valid,1,1,YES,,,stop
+1668,Level 1,Algebra,valid,1,1,YES,,,stop
+2123,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+5712,Level 4,Prealgebra,truncated,,,,,,
+2590,Level 4,Geometry,valid,1,1,YES,,,stop
+2019,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+4061,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3572,Level 5,Intermediate Algebra,valid,0,0,NO,NO,YES,stop
+5884,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5827,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1175,Level 4,Algebra,valid,1,1,YES,,,stop
+6204,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1895,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+5434,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+3314,Level 5,Geometry,valid,0,0,YES,,,stop
+2588,Level 4,Geometry,valid,0,0,NO,,,stop
+599,Level 4,Algebra,valid,1,1,YES,,,stop
+7169,Level 3,Precalculus,valid,1,1,YES,,,stop
+194,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+4311,Level 3,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+6099,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3809,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+4954,Level 4,Number Theory,valid,0,0,NO,,,stop
+2866,Level 3,Geometry,valid,1,1,YES,,,stop
+6817,Level 4,Precalculus,valid,0,0,NO,,,stop
+7344,Level 5,Precalculus,truncated,,,,,,
+4389,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+1079,Level 3,Algebra,valid,1,1,YES,,,stop
+3115,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+1061,Level 5,Algebra,valid,1,1,YES,,,stop
+871,Level 5,Algebra,valid,1,1,YES,,,stop
+1811,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+3659,Level 5,Intermediate Algebra,truncated,,,,,,
+1681,Level 2,Algebra,valid,1,1,YES,,,stop
+5682,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1503,Level 3,Algebra,valid,1,1,YES,,,stop
+674,Level 2,Algebra,valid,1,1,YES,,,stop
+5297,Level 4,Number Theory,valid,1,1,YES,,,stop
+2334,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1121,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+118,Level 5,Algebra,valid,0,0,NO,,,stop
+3189,Level 5,Geometry,valid,0,0,NO,,,stop
+4003,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1787,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6248,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1535,Level 2,Algebra,valid,1,1,YES,,,stop
+409,Level 5,Algebra,valid,0,1,YES,,,stop
+4773,Level 5,Number Theory,truncated,,,,,,
+5271,Level 5,Number Theory,truncated,,,,,,
+2457,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+3287,Level 2,Geometry,valid,1,1,YES,,,stop
+5144,Level 4,Number Theory,valid,1,1,YES,,,stop
+454,Level 5,Algebra,valid,1,1,YES,,,stop
+5014,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+6969,Level 2,Precalculus,truncated,,,,,,
+7120,Level 2,Precalculus,valid,1,1,YES,,,stop
+1842,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+731,Level 2,Algebra,valid,1,1,YES,,,stop
+6626,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3270,Level 5,Geometry,valid,1,1,YES,YES,YES,stop
+49,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+512,Level 5,Algebra,truncated,,,,,,
+2859,Level 2,Geometry,valid,1,1,YES,,,stop
+2601,Level 4,Geometry,valid,1,1,YES,,,stop
+98,Level 2,Algebra,valid,1,1,YES,,,stop
+929,Level 4,Algebra,valid,0,0,NO,,,stop
+2553,Level 4,Geometry,valid,1,1,YES,,,stop
+3290,Level 4,Geometry,valid,0,0,NO_VERDICT,,,length
+6936,Level 5,Precalculus,valid,0,0,NO,,,stop
+1657,Level 4,Algebra,valid,0,0,NO,,,stop
+1904,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+6733,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6997,Level 4,Precalculus,truncated,,,,,,
+4824,Level 3,Number Theory,valid,1,1,YES,,,stop
+5855,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5309,Level 5,Number Theory,valid,0,0,NO_VERDICT,,,length
+710,Level 2,Algebra,valid,1,1,YES,,,stop
+3162,Level 4,Geometry,valid,0,0,NO,,,stop
+3845,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+1123,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+1030,Level 5,Algebra,valid,1,1,YES,,,stop
+1141,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+4327,Level 5,Intermediate Algebra,truncated,,,,,,
+3539,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+1462,Level 5,Algebra,valid,1,1,YES,,,stop
+4579,Level 4,Intermediate Algebra,truncated,,,,,,
+4600,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+2344,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+4324,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+437,Level 4,Algebra,valid,1,1,YES,,,stop
+2450,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+1974,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+5409,Level 1,Number Theory,valid,1,1,YES,,,stop
+6371,Level 1,Prealgebra,valid,1,1,YES,,,stop
+3088,Level 5,Geometry,truncated,,,,,,
+1800,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6818,Level 4,Precalculus,valid,1,1,YES,,,stop
+951,Level 5,Algebra,truncated,,,,,,
+999,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+3580,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+6406,Level 5,Prealgebra,valid,1,1,YES,,,stop
+676,Level 5,Algebra,valid,1,1,YES,,,stop
+3803,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+3119,Level 5,Geometry,valid,0,1,YES,,,stop
+2948,Level 5,Geometry,valid,0,0,NO,,,stop
+6947,Level 4,Precalculus,valid,0,0,NO,,,stop
+3569,Level 5,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+962,Level 2,Algebra,valid,1,1,YES,,,stop
+2065,Level 1,Counting & Probability,valid,0,1,YES,,,stop
+5294,Level 5,Number Theory,truncated,,,,,,
+1530,Level 3,Algebra,valid,1,1,YES,,,stop
+4335,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+496,Level 2,Algebra,valid,1,1,YES,,,stop
+715,Level 1,Algebra,valid,1,1,YES,,,stop
+626,Level 4,Algebra,valid,1,1,YES,,,stop
+5365,Level 1,Number Theory,valid,1,1,YES,,,stop
+4535,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+6820,Level 4,Precalculus,valid,1,1,YES,,,stop
+7177,Level 4,Precalculus,valid,1,1,YES,,,stop
+4440,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+2652,Level 4,Geometry,valid,0,0,NO,,,stop
+7224,Level 3,Precalculus,truncated,,,,,,
+1889,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1246,Level 2,Algebra,valid,1,1,YES,,,stop
+4250,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+3677,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7158,Level 1,Precalculus,valid,1,1,YES,,,stop
+6522,Level 3,Prealgebra,truncated,,,,,,
+3347,Level 4,Geometry,valid,1,1,YES,,,stop
+502,Level 1,Algebra,valid,1,1,YES,,,stop
+78,Level 3,Algebra,valid,1,1,YES,,,stop
+3007,Level 5,Geometry,valid,0,0,NO,,,stop
+3231,Level 1,Geometry,valid,1,1,YES,YES,YES,stop
+315,Level 4,Algebra,valid,1,1,YES,,,stop
+3844,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+662,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+169,Level 4,Algebra,valid,1,1,YES,,,stop
+6770,Level 3,Precalculus,truncated,,,,,,
+2467,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5062,Level 4,Number Theory,valid,1,1,YES,,,stop
+5488,Level 3,Number Theory,valid,1,1,YES,,,stop
+3212,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+7059,Level 1,Precalculus,valid,1,1,YES,,,stop
+6055,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+6566,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1744,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+3466,Level 4,Intermediate Algebra,truncated,,,,,,
+4702,Level 4,Number Theory,valid,1,1,YES,,,stop
+4894,Level 2,Number Theory,valid,0,0,NO,,,stop
+1634,Level 1,Algebra,valid,1,1,YES,,,stop
+6438,Level 5,Prealgebra,valid,0,0,NO,,,stop
+5210,Level 1,Number Theory,valid,1,1,YES,,,stop
+4930,Level 2,Number Theory,valid,1,1,YES,,,stop
+5603,Level 5,Prealgebra,valid,1,1,YES,,,stop
+4208,Level 5,Intermediate Algebra,truncated,,,,,,
+3192,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+7336,Level 4,Precalculus,valid,1,1,YES,,,stop
+1580,Level 3,Algebra,valid,1,1,YES,,,stop
+6325,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1646,Level 3,Algebra,valid,0,0,NO,,,stop
+691,Level 3,Algebra,valid,1,1,YES,,,stop
+3492,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4664,Level 4,Intermediate Algebra,truncated,,,,,,
+157,Level 2,Algebra,valid,1,1,YES,,,stop
+1935,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+5132,Level 1,Number Theory,valid,1,1,YES,,,stop
+3045,Level 5,Geometry,valid,1,1,YES,,,stop
+7413,Level 3,Precalculus,valid,0,1,YES,,,stop
+5943,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4388,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+713,Level 3,Algebra,valid,1,1,YES,,,stop
+2784,Level 5,Geometry,truncated,,,,,,
+5265,Level 5,Number Theory,valid,1,1,YES,,,stop
+6945,Level 2,Precalculus,valid,1,1,YES,,,stop
+6585,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+6693,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3966,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+5094,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+373,Level 5,Algebra,valid,1,1,YES,,,stop
+2465,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+2863,Level 5,Geometry,truncated,,,,,,
+145,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+309,Level 5,Algebra,valid,0,0,NO,,,stop
+3092,Level 5,Geometry,truncated,,,,,,
+5028,Level 3,Number Theory,valid,1,1,YES,,,stop
+2038,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+2644,Level 4,Geometry,valid,1,1,YES,,,stop
+6343,Level 1,Prealgebra,valid,1,1,YES,YES,YES,stop
+6060,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5168,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+6341,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2289,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+6882,Level 3,Precalculus,valid,1,1,YES,,,stop
+4194,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+3922,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+6486,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+956,Level 3,Algebra,valid,1,1,YES,,,stop
+7491,Level 5,Precalculus,valid,0,0,NO_VERDICT,,,length
+6239,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3641,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+770,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+789,Level 4,Algebra,valid,1,1,YES,,,stop
+3176,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+4563,Level 4,Intermediate Algebra,truncated,,,,,,
+3601,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+455,Level 1,Algebra,valid,1,1,YES,,,stop
+1643,Level 5,Algebra,valid,1,1,YES,,,stop
+5053,Level 3,Number Theory,valid,1,1,YES,,,stop
+3372,Level 2,Geometry,valid,1,1,YES,,,stop
+6514,Level 4,Prealgebra,valid,1,1,YES,,,stop
+635,Level 3,Algebra,valid,1,1,YES,,,stop
+5655,Level 4,Prealgebra,valid,1,1,YES,,,stop
+1519,Level 1,Algebra,valid,1,1,YES,,,stop
+6905,Level 2,Precalculus,valid,0,0,NO,,,stop
+4919,Level 3,Number Theory,valid,1,1,YES,,,stop
+2698,Level 5,Geometry,valid,1,1,YES,,,stop
+4846,Level 2,Number Theory,valid,1,1,YES,,,stop
+7018,Level 1,Precalculus,valid,1,1,YES,,,stop
+4041,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3335,Level 4,Geometry,valid,1,1,YES,,,stop
+1608,Level 1,Algebra,valid,1,1,YES,,,stop
+2699,Level 3,Geometry,valid,1,1,YES,,,stop
+3047,Level 5,Geometry,valid,0,0,NO,,,stop
+4434,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+3669,Level 4,Intermediate Algebra,truncated,,,,,,
+5040,Level 4,Number Theory,valid,1,1,YES,,,stop
+3581,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+6206,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5455,Level 4,Number Theory,valid,1,1,YES,,,stop
+6007,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2572,Level 4,Geometry,valid,1,1,YES,,,stop
+4496,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3772,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+208,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+6889,Level 3,Precalculus,valid,1,1,YES,YES,YES,stop
+624,Level 2,Algebra,valid,1,1,YES,,,stop
+2718,Level 2,Geometry,valid,1,1,YES,,,stop
+2645,Level 4,Geometry,truncated,,,,,,
+6459,Level 1,Prealgebra,valid,1,1,YES,,,stop
+5013,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+5029,Level 2,Number Theory,valid,1,1,YES,,,stop
+2936,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+3701,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+1339,Level 4,Algebra,valid,1,1,YES,,,stop
+6612,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+5717,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+1777,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5368,Level 3,Number Theory,valid,1,1,YES,,,stop
+4731,Level 5,Number Theory,valid,0,0,NO,,,stop
+5447,Level 2,Number Theory,valid,0,1,YES,YES,YES,stop
+6165,Level 4,Prealgebra,valid,1,1,YES,,,stop
+1150,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+5634,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6957,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+5947,Level 4,Prealgebra,valid,0,0,NO,,,stop
+1574,Level 2,Algebra,valid,1,1,YES,,,stop
+5584,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2492,Level 4,Counting & Probability,valid,1,1,YES,YES,YES,stop
+4766,Level 5,Number Theory,valid,1,1,YES,,,stop
+5358,Level 5,Number Theory,valid,1,1,YES,,,stop
+7487,Level 2,Precalculus,valid,0,0,NO,,,stop
+4843,Level 5,Number Theory,valid,0,0,NO,,,stop
+134,Level 3,Algebra,valid,1,1,YES,,,stop
+6126,Level 4,Prealgebra,valid,0,0,NO,,,stop
+4449,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+1004,Level 4,Algebra,valid,1,1,YES,,,stop
+7139,Level 1,Precalculus,valid,1,1,YES,,,stop
+6324,Level 2,Prealgebra,valid,0,0,NO,,,stop
+267,Level 5,Algebra,valid,1,1,YES,,,stop
+1824,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+6996,Level 3,Precalculus,valid,1,1,YES,,,stop
+5258,Level 4,Number Theory,valid,0,0,NO,NO,NO,stop
+7395,Level 4,Precalculus,valid,1,1,YES,,,stop
+3662,Level 5,Intermediate Algebra,truncated,,,,,,
+6510,Level 1,Prealgebra,valid,1,1,YES,,,stop
+211,Level 1,Algebra,valid,1,1,YES,,,stop
+274,Level 4,Algebra,valid,1,1,YES,,,stop
+5839,Level 5,Prealgebra,valid,1,1,YES,,,stop
+3376,Level 5,Geometry,valid,0,0,NO,,,stop
+7245,Level 3,Precalculus,valid,0,0,NO,,,stop
+1688,Level 5,Algebra,valid,1,1,YES,,,stop
+7264,Level 2,Precalculus,valid,0,0,NO,NO,NO,stop
+3168,Level 4,Geometry,valid,0,0,NO,,,stop
+6062,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5732,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4281,Level 5,Intermediate Algebra,truncated,,,,,,
+3883,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+2002,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+1266,Level 2,Algebra,valid,1,1,YES,,,stop
+5351,Level 5,Number Theory,valid,1,1,YES,,,stop
+3390,Level 5,Intermediate Algebra,truncated,,,,,,
+191,Level 5,Algebra,truncated,,,,,,
+5551,Level 3,Prealgebra,valid,1,1,YES,,,stop
+7301,Level 3,Precalculus,valid,0,0,NO,,,stop
+2022,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+616,Level 3,Algebra,valid,1,1,YES,,,stop
+3348,Level 4,Geometry,valid,1,1,YES,,,stop
+6270,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+2812,Level 3,Geometry,valid,1,1,YES,,,stop
+1055,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+7148,Level 4,Precalculus,truncated,,,,,,
+6591,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1611,Level 2,Algebra,valid,1,1,YES,,,stop
+3773,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5708,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5830,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2840,Level 4,Geometry,valid,1,1,YES,,,stop
+5068,Level 1,Number Theory,valid,1,1,YES,,,stop
+6710,Level 3,Prealgebra,valid,1,1,YES,,,stop
+7211,Level 4,Precalculus,valid,0,1,YES,,,stop
+4260,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4492,Level 4,Intermediate Algebra,truncated,,,,,,
+2815,Level 2,Geometry,valid,1,1,YES,,,stop
+6171,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2072,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+5278,Level 3,Number Theory,valid,1,1,YES,,,stop
+2666,Level 3,Geometry,valid,1,1,YES,,,stop
+7358,Level 4,Precalculus,valid,0,0,NO,,,stop
+4523,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+5553,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1058,Level 3,Algebra,valid,1,1,YES,,,stop
+7012,Level 4,Precalculus,valid,1,1,YES,,,stop
+3550,Level 5,Intermediate Algebra,truncated,,,,,,
+6449,Level 5,Prealgebra,valid,0,1,YES,,,stop
+6457,Level 4,Prealgebra,valid,0,0,NO,,,stop
+2278,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+4384,Level 5,Intermediate Algebra,truncated,,,,,,
+2092,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+4740,Level 5,Number Theory,truncated,,,,,,
+4982,Level 4,Number Theory,valid,1,1,YES,,,stop
+2406,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1494,Level 2,Algebra,valid,1,1,YES,,,stop
+6001,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4114,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+820,Level 4,Algebra,valid,0,0,NO,,,stop
+3574,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5605,Level 4,Prealgebra,valid,1,1,YES,,,stop
+3431,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+966,Level 4,Algebra,valid,1,1,YES,,,stop
+33,Level 2,Algebra,valid,1,1,YES,,,stop
+2665,Level 3,Geometry,valid,1,1,YES,,,stop
+6100,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7475,Level 2,Precalculus,valid,1,1,YES,,,stop
+6342,Level 1,Prealgebra,valid,1,1,YES,,,stop
+5217,Level 2,Number Theory,valid,1,1,YES,,,stop
+4950,Level 5,Number Theory,valid,1,1,YES,YES,YES,stop
+4809,Level 2,Number Theory,valid,1,1,YES,,,stop
+7160,Level 5,Precalculus,truncated,,,,,,
+1619,Level 4,Algebra,valid,1,1,YES,,,stop
+1234,Level 4,Algebra,valid,0,0,NO,,,stop
+877,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+6069,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6571,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2415,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+3920,Level 4,Intermediate Algebra,valid,0,0,YES,,,stop
+6700,Level 2,Prealgebra,valid,0,0,NO,,,stop
+5360,Level 4,Number Theory,valid,0,0,NO,,,stop
+2713,Level 2,Geometry,valid,1,1,YES,,,stop
+1683,Level 4,Algebra,valid,1,1,YES,,,stop
+3577,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+6444,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+7451,Level 5,Precalculus,valid,0,0,NO,,,stop
+2303,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+4975,Level 3,Number Theory,valid,1,1,YES,,,stop
+3165,Level 4,Geometry,valid,1,1,YES,,,stop
+4765,Level 4,Number Theory,valid,1,1,YES,,,stop
+5929,Level 5,Prealgebra,truncated,,,,,,
+4733,Level 5,Number Theory,valid,1,1,YES,,,stop
+3522,Level 4,Intermediate Algebra,valid,0,1,YES,,,stop
+1127,Level 3,Algebra,valid,1,1,YES,,,stop
+2855,Level 4,Geometry,valid,0,0,NO,,,stop
+7354,Level 5,Precalculus,truncated,,,,,,
+181,Level 2,Algebra,valid,1,1,YES,,,stop
+1883,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+5548,Level 1,Number Theory,valid,1,1,YES,,,stop
+925,Level 5,Algebra,valid,1,1,YES,,,stop
+3450,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+852,Level 5,Algebra,valid,0,0,NO,,,stop
+6210,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2711,Level 2,Geometry,valid,1,1,YES,,,stop
+5225,Level 3,Number Theory,valid,1,1,YES,,,stop
+1135,Level 2,Algebra,valid,1,1,YES,,,stop
+2308,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+690,Level 2,Algebra,valid,1,1,YES,,,stop
+6490,Level 2,Prealgebra,valid,0,0,NO,,,stop
+4354,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+5466,Level 4,Number Theory,valid,1,1,YES,YES,YES,stop
+1288,Level 4,Algebra,valid,1,1,YES,,,stop
+2221,Level 4,Counting & Probability,valid,0,0,NO,NO,NO,stop
+6854,Level 4,Precalculus,valid,1,1,YES,,,stop
+3751,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+744,Level 1,Algebra,valid,1,1,YES,,,stop
+1980,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+5382,Level 5,Number Theory,valid,0,0,NO,,,stop
+7317,Level 4,Precalculus,valid,1,1,YES,,,stop
+5228,Level 4,Number Theory,valid,1,1,YES,,,stop
+1045,Level 5,Algebra,valid,1,1,YES,,,stop
+7488,Level 4,Precalculus,valid,1,1,YES,YES,YES,stop
+6158,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6642,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1281,Level 2,Algebra,valid,1,1,YES,,,stop
+2937,Level 5,Geometry,truncated,,,,,,
+767,Level 5,Algebra,valid,0,0,NO,,,stop
+4615,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+842,Level 3,Algebra,valid,1,1,YES,,,stop
+1361,Level 2,Algebra,valid,1,1,YES,,,stop
+4075,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+6659,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4164,Level 5,Intermediate Algebra,truncated,,,,,,
+2164,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,,,length
+5908,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1754,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+891,Level 5,Algebra,valid,1,1,YES,,,stop
+1723,Level 3,Algebra,valid,1,1,YES,,,stop
+3342,Level 3,Geometry,valid,0,0,NO,,,stop
+7187,Level 2,Precalculus,valid,1,1,YES,,,stop
+6233,Level 5,Prealgebra,valid,0,0,NO,,,stop
+3061,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+2564,Level 2,Geometry,valid,1,1,YES,,,stop
+6632,Level 5,Prealgebra,valid,1,1,YES,,,stop
+4215,Level 5,Intermediate Algebra,truncated,,,,,,
+1804,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+3146,Level 5,Geometry,truncated,,,,,,
+18,Level 5,Algebra,valid,1,1,YES,,,stop
+5898,Level 4,Prealgebra,valid,1,1,NO,,,stop
+2648,Level 4,Geometry,valid,1,1,YES,,,stop
+4172,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+7014,Level 1,Precalculus,valid,1,1,YES,YES,YES,stop
+2060,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+5689,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3624,Level 1,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+3568,Level 5,Intermediate Algebra,truncated,,,,,,
+4000,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+1065,Level 5,Algebra,valid,1,1,YES,,,stop
+1036,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+2066,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+2712,Level 3,Geometry,valid,1,1,YES,,,stop
+5933,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1703,Level 4,Algebra,valid,1,1,YES,,,stop
+4249,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+1593,Level 3,Algebra,valid,1,1,YES,,,stop
+5573,Level 5,Prealgebra,valid,0,0,NO,,,stop
+5457,Level 3,Number Theory,valid,1,1,YES,,,stop
+5798,Level 5,Prealgebra,valid,0,0,NO,,,stop
+7190,Level 2,Precalculus,valid,1,1,YES,,,stop
+5598,Level 3,Prealgebra,valid,1,1,YES,,,stop
+206,Level 3,Algebra,valid,1,1,YES,,,stop
+2722,Level 3,Geometry,valid,0,0,NO,,,stop
+753,Level 4,Algebra,valid,1,1,YES,,,stop
+6481,Level 5,Prealgebra,valid,0,0,NO,NO,NO,stop
+6772,Level 4,Precalculus,valid,1,1,YES,YES,YES,stop
+928,Level 5,Algebra,valid,1,1,YES,,,stop
+383,Level 3,Algebra,valid,1,1,YES,,,stop
+5974,Level 4,Prealgebra,valid,0,1,YES,,,stop
+3685,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+7008,Level 2,Precalculus,valid,1,1,YES,,,stop
+2352,Level 3,Counting & Probability,valid,1,1,YES,YES,YES,stop
+1401,Level 2,Algebra,valid,1,1,YES,,,stop
+2562,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+697,Level 3,Algebra,valid,1,1,YES,,,stop
+6929,Level 5,Precalculus,valid,1,1,YES,,,stop
+3875,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5470,Level 4,Number Theory,valid,0,0,NO,NO,NO,stop
+6186,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4396,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+772,Level 1,Algebra,valid,1,1,YES,,,stop
+7026,Level 2,Precalculus,valid,0,0,NO,,,stop
+1228,Level 2,Algebra,valid,1,1,YES,,,stop
+4015,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3304,Level 4,Geometry,valid,1,1,YES,,,stop
+4068,Level 4,Intermediate Algebra,truncated,,,,,,
+4696,Level 3,Number Theory,truncated,,,,,,
+3327,Level 5,Geometry,valid,0,0,NO,,,stop
+3978,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+320,Level 3,Algebra,valid,1,1,YES,,,stop
+3365,Level 4,Geometry,valid,0,0,NO_VERDICT,,,length
+1056,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+5916,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3645,Level 5,Intermediate Algebra,truncated,,,,,,
+4594,Level 5,Intermediate Algebra,truncated,,,,,,
+4420,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+1966,Level 3,Counting & Probability,valid,0,0,NO,NO,NO,stop
+5283,Level 5,Number Theory,truncated,,,,,,
+6278,Level 4,Prealgebra,valid,0,0,NO,,,stop
+4901,Level 4,Number Theory,valid,1,1,YES,,,stop
+1077,Level 4,Algebra,valid,0,0,NO,,,stop
+1149,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+2466,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6784,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+183,Level 4,Algebra,valid,0,0,NO,,,stop
+1011,Level 3,Algebra,valid,1,1,YES,,,stop
+6722,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5400,Level 5,Number Theory,valid,0,0,NO,,,stop
+11,Level 4,Algebra,valid,1,1,YES,,,stop
+7405,Level 3,Precalculus,valid,0,0,NO,,,stop
+6480,Level 5,Prealgebra,valid,0,0,NO,,,stop
+5211,Level 3,Number Theory,valid,1,1,YES,,,stop
+2810,Level 5,Geometry,valid,0,0,NO,,,stop
+391,Level 1,Algebra,valid,1,1,YES,,,stop
+4928,Level 5,Number Theory,valid,1,1,YES,,,stop
+4040,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+1547,Level 4,Algebra,valid,1,1,YES,,,stop
+5275,Level 5,Number Theory,truncated,,,,,,
+5611,Level 2,Prealgebra,valid,0,0,NO,,,stop
+1132,Level 2,Algebra,valid,1,1,YES,,,stop
+4883,Level 2,Number Theory,valid,1,1,YES,,,stop
+7077,Level 3,Precalculus,valid,0,0,NO,,,stop
+7119,Level 3,Precalculus,truncated,,,,,,
+6920,Level 3,Precalculus,truncated,,,,,,
+2903,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+4648,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+2612,Level 4,Geometry,valid,0,0,NO,,,stop
+1253,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+5706,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2777,Level 5,Geometry,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+2885,Level 2,Geometry,valid,1,1,YES,,,stop
+6974,Level 1,Precalculus,valid,1,1,YES,,,stop
+3402,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+2493,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5546,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+5396,Level 3,Number Theory,valid,1,1,YES,,,stop
+2025,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+4274,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+6351,Level 5,Prealgebra,valid,0,0,NO,,,stop
+6848,Level 4,Precalculus,valid,0,0,NO,NO,NO,stop
+338,Level 5,Algebra,valid,1,1,YES,,,stop
+1870,Level 4,Counting & Probability,valid,0,0,NO,NO,NO,stop
+4797,Level 2,Number Theory,valid,0,0,NO,,,stop
+1310,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+2044,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+2381,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+5602,Level 2,Prealgebra,valid,1,1,YES,,,stop
+459,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+2531,Level 3,Geometry,valid,1,1,YES,,,stop
+6228,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1379,Level 3,Algebra,valid,1,1,YES,,,stop
+5554,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+603,Level 2,Algebra,valid,1,1,YES,,,stop
+3788,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+2535,Level 5,Geometry,truncated,,,,,,
+700,Level 2,Algebra,valid,1,1,YES,,,stop
+4762,Level 2,Number Theory,valid,1,1,YES,,,stop
+3174,Level 5,Geometry,valid,0,0,NO,,,stop
+3812,Level 4,Intermediate Algebra,truncated,,,,,,
+4201,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+2877,Level 5,Geometry,valid,0,0,NO,,,stop
+4880,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+2416,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+7346,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+7367,Level 5,Precalculus,truncated,,,,,,
+7231,Level 5,Precalculus,truncated,,,,,,
+299,Level 3,Algebra,valid,1,1,YES,,,stop
+6271,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5691,Level 2,Prealgebra,valid,1,1,YES,,,stop
+1516,Level 4,Algebra,valid,1,1,YES,,,stop
+1375,Level 3,Algebra,valid,1,1,YES,,,stop
+2933,Level 5,Geometry,valid,1,1,YES,,,stop
+3907,Level 5,Intermediate Algebra,truncated,,,,,,
+2228,Level 4,Counting & Probability,valid,0,1,YES,,,stop
+562,Level 4,Algebra,valid,1,1,YES,,,stop
+671,Level 4,Algebra,valid,1,1,YES,,,stop
+276,Level 3,Algebra,valid,1,1,YES,,,stop
+2530,Level 5,Geometry,valid,1,1,YES,,,stop
+1278,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+2229,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+540,Level 5,Algebra,valid,0,0,NO,,,stop
+6593,Level 5,Prealgebra,valid,1,1,YES,,,stop
+226,Level 4,Algebra,valid,1,1,YES,,,stop
+3646,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+5600,Level 4,Prealgebra,valid,0,0,NO,,,stop
+5621,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5882,Level 5,Prealgebra,valid,1,1,YES,,,stop
+2372,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+2842,Level 2,Geometry,valid,0,0,NO,,,stop
+4807,Level 4,Number Theory,valid,0,0,NO,,,stop
+5096,Level 3,Number Theory,valid,1,1,YES,,,stop
+6821,Level 2,Precalculus,valid,0,0,NO,,,stop
+1083,Level 4,Algebra,valid,1,1,YES,,,stop
+4037,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1708,Level 5,Algebra,valid,0,0,NO,,,stop
+1729,Level 5,Algebra,valid,1,1,YES,,,stop
+5227,Level 5,Number Theory,valid,0,0,NO,,,stop
+5765,Level 3,Prealgebra,valid,0,0,NO,,,stop
+2270,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+6388,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+40,Level 4,Algebra,valid,1,1,YES,,,stop
+4599,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+2882,Level 2,Geometry,valid,1,1,YES,,,stop
+7377,Level 5,Precalculus,valid,1,1,YES,,,stop
+5786,Level 4,Prealgebra,valid,0,0,NO_VERDICT,,,length
+7285,Level 4,Precalculus,valid,1,1,YES,,,stop
+340,Level 4,Algebra,valid,1,1,YES,,,stop
+7262,Level 5,Precalculus,truncated,,,,,,
+819,Level 2,Algebra,valid,1,1,YES,,,stop
+6917,Level 4,Precalculus,truncated,,,,,,
+6251,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4140,Level 5,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+4156,Level 5,Intermediate Algebra,truncated,,,,,,
+3215,Level 5,Geometry,valid,0,0,NO,,,stop
+5429,Level 4,Number Theory,valid,1,1,YES,,,stop
+6454,Level 1,Prealgebra,valid,1,1,YES,,,stop
+1999,Level 2,Counting & Probability,valid,0,0,NO,NO,NO,stop
+2459,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+6083,Level 1,Prealgebra,valid,1,1,YES,,,stop
+331,Level 4,Algebra,valid,1,1,YES,,,stop
+3399,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+2302,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+262,Level 3,Algebra,valid,1,1,YES,,,stop
+4641,Level 5,Intermediate Algebra,truncated,,,,,,
+6858,Level 4,Precalculus,valid,0,0,NO,,,stop
+580,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+7314,Level 3,Precalculus,valid,1,1,NO,,,stop
+4554,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+1554,Level 5,Algebra,valid,0,0,NO,NO,NO,stop
+795,Level 5,Algebra,valid,0,0,NO,,,stop
+2911,Level 4,Geometry,valid,1,1,YES,,,stop
+584,Level 3,Algebra,valid,1,1,YES,,,stop
+5203,Level 2,Number Theory,valid,0,0,NO,,,stop
+5305,Level 5,Number Theory,valid,0,0,NO,,,stop
+83,Level 4,Algebra,valid,1,1,YES,,,stop
+2753,Level 5,Geometry,valid,1,1,YES,,,stop
+5776,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5528,Level 4,Number Theory,valid,1,1,YES,,,stop
+4223,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+2183,Level 5,Counting & Probability,valid,0,1,YES,,,stop
+6143,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2455,Level 1,Counting & Probability,valid,1,1,YES,YES,YES,stop
+4863,Level 5,Number Theory,valid,0,0,NO,,,stop
+4046,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4852,Level 5,Number Theory,valid,1,1,YES,,,stop
+7063,Level 3,Precalculus,truncated,,,,,,
+615,Level 3,Algebra,valid,1,1,YES,,,stop
+1676,Level 5,Algebra,valid,1,1,YES,,,stop
+5175,Level 5,Number Theory,valid,1,1,YES,,,stop
+2010,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+1625,Level 4,Algebra,valid,1,1,YES,,,stop
+5703,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6550,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2254,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1500,Level 1,Algebra,valid,1,1,YES,,,stop
+7392,Level 1,Precalculus,valid,1,1,YES,,,stop
+5005,Level 1,Number Theory,valid,1,1,YES,,,stop
+5883,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4356,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3498,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+2111,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+6094,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3209,Level 4,Geometry,valid,1,1,YES,,,stop
+2739,Level 3,Geometry,valid,0,0,NO,,,stop
+4987,Level 4,Number Theory,valid,1,1,YES,,,stop
+5093,Level 2,Number Theory,valid,1,1,YES,,,stop
+1812,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+4727,Level 5,Number Theory,truncated,,,,,,
+2142,Level 5,Counting & Probability,truncated,,,,,,
+2085,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+994,Level 5,Algebra,valid,0,0,NO,,,stop
+4233,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+6393,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+164,Level 1,Algebra,valid,1,1,YES,,,stop
+1695,Level 3,Algebra,valid,1,1,YES,,,stop
+223,Level 4,Algebra,valid,0,0,NO,,,stop
+1822,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,,,length
+4363,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+6504,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5773,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6940,Level 5,Precalculus,valid,0,0,NO,,,stop
+6761,Level 3,Precalculus,valid,1,1,YES,,,stop
+3730,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+272,Level 3,Algebra,valid,1,1,YES,,,stop
+3438,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+1834,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+910,Level 3,Algebra,valid,1,1,YES,,,stop
+3637,Level 5,Intermediate Algebra,truncated,,,,,,
+1183,Level 4,Algebra,valid,1,1,YES,,,stop
+2843,Level 5,Geometry,valid,1,1,YES,,,stop
+3943,Level 4,Intermediate Algebra,truncated,,,,,,
+3217,Level 4,Geometry,valid,1,1,YES,,,stop
+5940,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+1609,Level 3,Algebra,valid,1,1,YES,,,stop
+5758,Level 1,Prealgebra,valid,1,1,YES,,,stop
+7499,Level 2,Precalculus,valid,1,1,YES,,,stop
+2993,Level 5,Geometry,truncated,,,,,,
+5121,Level 3,Number Theory,valid,1,1,YES,,,stop
+214,Level 2,Algebra,valid,1,1,YES,,,stop
+422,Level 5,Algebra,valid,0,0,NO,,,stop
+6870,Level 2,Precalculus,valid,1,1,YES,,,stop
+4662,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+3987,Level 4,Intermediate Algebra,truncated,,,,,,
+3149,Level 5,Geometry,truncated,,,,,,
+5282,Level 5,Number Theory,valid,1,1,YES,,,stop
+7010,Level 1,Precalculus,valid,1,1,YES,,,stop
+289,Level 2,Algebra,valid,1,1,YES,,,stop
+4544,Level 5,Intermediate Algebra,truncated,,,,,,
+3614,Level 3,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+259,Level 5,Algebra,valid,1,1,YES,,,stop
+73,Level 1,Algebra,valid,1,1,YES,,,stop
+5220,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+1435,Level 3,Algebra,valid,1,1,YES,,,stop
+2914,Level 5,Geometry,valid,1,1,YES,,,stop
+60,Level 5,Algebra,valid,1,1,YES,,,stop
+3370,Level 3,Geometry,valid,0,0,NO,,,stop
+1620,Level 4,Algebra,valid,0,0,NO,,,stop
+1292,Level 5,Algebra,valid,0,1,YES,,,stop
+5687,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3995,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+3202,Level 3,Geometry,valid,1,1,YES,YES,YES,stop
+5763,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4795,Level 3,Number Theory,valid,1,1,YES,,,stop
+5025,Level 2,Number Theory,valid,1,1,YES,,,stop
+2407,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+5015,Level 4,Number Theory,valid,1,1,YES,,,stop
+2268,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+5230,Level 5,Number Theory,truncated,,,,,,
+4609,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1003,Level 2,Algebra,valid,1,1,YES,,,stop
+1488,Level 4,Algebra,valid,1,1,YES,,,stop
+2452,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+6972,Level 2,Precalculus,valid,1,1,YES,,,stop
+3041,Level 5,Geometry,truncated,,,,,,
+1641,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+4808,Level 3,Number Theory,valid,1,1,YES,,,stop
+7259,Level 3,Precalculus,valid,1,1,YES,,,stop
+2982,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+2667,Level 5,Geometry,valid,1,1,YES,,,stop
+7290,Level 1,Precalculus,valid,1,1,YES,,,stop
+2385,Level 5,Counting & Probability,valid,1,1,YES,YES,YES,stop
+5937,Level 5,Prealgebra,valid,0,0,NO,,,stop
+7055,Level 2,Precalculus,valid,1,1,YES,,,stop
+6964,Level 2,Precalculus,valid,1,1,YES,,,stop
+5153,Level 4,Number Theory,valid,0,0,NO,,,stop
+7062,Level 2,Precalculus,valid,1,1,YES,,,stop
+2020,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6524,Level 2,Prealgebra,valid,0,0,NO_VERDICT,,,length
+6144,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3536,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+2827,Level 1,Geometry,valid,1,1,YES,,,stop
+5836,Level 4,Prealgebra,valid,1,1,YES,,,stop
+44,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+1129,Level 1,Algebra,valid,1,1,YES,,,stop
+319,Level 2,Algebra,valid,0,0,NO,,,stop
+4877,Level 1,Number Theory,valid,0,0,NO,,,stop
+2471,Level 3,Counting & Probability,valid,0,0,NO,NO,NO,stop
+526,Level 3,Algebra,valid,1,1,YES,,,stop
+4347,Level 4,Intermediate Algebra,truncated,,,,,,
+3838,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+827,Level 5,Algebra,valid,0,0,NO,,,stop
+4407,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7381,Level 5,Precalculus,truncated,,,,,,
+2635,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+4102,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+6874,Level 5,Precalculus,valid,1,1,YES,,,stop
+5322,Level 5,Number Theory,valid,0,0,NO_VERDICT,,,length
+945,Level 5,Algebra,valid,1,1,YES,,,stop
+644,Level 5,Algebra,valid,1,1,YES,,,stop
+3301,Level 5,Geometry,valid,1,1,YES,YES,YES,stop
+1536,Level 3,Algebra,valid,1,1,YES,,,stop
+3911,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+3164,Level 4,Geometry,valid,1,1,YES,,,stop
+919,Level 3,Algebra,valid,1,1,YES,,,stop
+7312,Level 1,Precalculus,valid,1,1,YES,,,stop
+3137,Level 5,Geometry,valid,0,1,YES,,,stop
+5089,Level 2,Number Theory,valid,1,1,YES,YES,YES,stop
+6574,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4530,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4291,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+6448,Level 5,Prealgebra,valid,0,0,NO,,,stop
+5785,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2764,Level 4,Geometry,valid,1,1,YES,,,stop
+621,Level 3,Algebra,valid,1,1,YES,,,stop
+4200,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+793,Level 3,Algebra,valid,1,1,YES,,,stop
+3333,Level 2,Geometry,valid,1,1,YES,,,stop
+3667,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+5042,Level 3,Number Theory,valid,1,1,YES,,,stop
+4966,Level 3,Number Theory,valid,0,0,NO,NO,NO,stop
+4443,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+5501,Level 3,Number Theory,valid,1,1,YES,,,stop
+4217,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+2627,Level 1,Geometry,valid,1,1,YES,,,stop
+7128,Level 4,Precalculus,valid,1,1,YES,,,stop
+868,Level 4,Algebra,valid,1,1,YES,,,stop
+3068,Level 5,Geometry,truncated,,,,,,
+6810,Level 3,Precalculus,valid,0,0,NO,,,stop
+5885,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1789,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1796,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5588,Level 3,Prealgebra,valid,0,0,NO,,,stop
+6616,Level 5,Prealgebra,valid,0,0,NO,,,stop
+4051,Level 5,Intermediate Algebra,truncated,,,,,,
+6142,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7449,Level 3,Precalculus,valid,0,1,YES,,,stop
+6170,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2898,Level 5,Geometry,valid,0,0,NO,,,stop
+400,Level 5,Algebra,valid,1,1,YES,,,stop
+5206,Level 4,Number Theory,valid,1,1,YES,YES,YES,stop
+4917,Level 1,Number Theory,valid,1,1,YES,,,stop
+705,Level 3,Algebra,truncated,,,,,,
+878,Level 2,Algebra,valid,1,1,YES,,,stop
+1947,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+721,Level 5,Algebra,valid,1,1,YES,,,stop
+2539,Level 5,Geometry,valid,1,1,YES,,,stop
+439,Level 3,Algebra,valid,1,1,YES,,,stop
+7057,Level 2,Precalculus,valid,1,1,YES,,,stop
+1845,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+5326,Level 5,Number Theory,valid,1,1,YES,,,stop
+4717,Level 5,Number Theory,valid,1,1,YES,,,stop
+5834,Level 4,Prealgebra,valid,1,1,YES,,,stop
+3338,Level 5,Geometry,valid,0,0,NO,,,stop
+1052,Level 2,Algebra,valid,1,1,YES,,,stop
+6705,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1760,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+3912,Level 5,Intermediate Algebra,truncated,,,,,,
+3157,Level 4,Geometry,valid,0,0,NO,,,stop
+6523,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+3380,Level 2,Geometry,valid,0,0,NO,,,stop
+483,Level 5,Algebra,valid,1,1,YES,,,stop
+1843,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+3531,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+4463,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+3182,Level 4,Geometry,valid,1,1,YES,,,stop
+6162,Level 1,Prealgebra,valid,1,1,YES,,,stop
+1037,Level 5,Algebra,valid,1,1,YES,,,stop
+2872,Level 4,Geometry,valid,1,1,YES,,,stop
+4840,Level 2,Number Theory,truncated,,,,,,
+6284,Level 2,Prealgebra,valid,0,0,NO,,,stop
+3823,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3367,Level 5,Geometry,valid,1,1,YES,,,stop
+0,Level 5,Algebra,valid,1,1,YES,,,stop
+7065,Level 4,Precalculus,valid,0,0,NO,NO,NO,stop
+4090,Level 4,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+6385,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5440,Level 4,Number Theory,valid,1,1,YES,,,stop
+2136,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,,,length
+1399,Level 2,Algebra,valid,1,1,YES,,,stop
+156,Level 1,Algebra,valid,1,1,YES,,,stop
+5235,Level 5,Number Theory,valid,1,1,YES,,,stop
+1484,Level 3,Algebra,valid,1,1,YES,,,stop
+5111,Level 4,Number Theory,valid,1,1,YES,,,stop
+2664,Level 3,Geometry,valid,0,0,NO,,,stop
+4787,Level 2,Number Theory,valid,1,1,YES,,,stop
+4395,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5512,Level 5,Number Theory,valid,0,0,NO,NO,NO,stop
+6530,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5383,Level 1,Number Theory,valid,0,0,NO,,,stop
+5868,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6467,Level 5,Prealgebra,valid,1,1,YES,,,stop
+3010,Level 5,Geometry,truncated,,,,,,
+4115,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+89,Level 4,Algebra,valid,1,1,YES,,,stop
+7222,Level 4,Precalculus,valid,1,1,YES,,,stop
+7134,Level 5,Precalculus,truncated,,,,,,
+1283,Level 2,Algebra,valid,1,1,YES,,,stop
+2989,Level 5,Geometry,valid,0,0,NO,,,stop
+2068,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+4744,Level 5,Number Theory,valid,1,1,YES,,,stop
+7039,Level 2,Precalculus,valid,0,0,NO,,,stop
+5312,Level 5,Number Theory,truncated,,,,,,
+860,Level 1,Algebra,valid,1,1,YES,,,stop
+1384,Level 2,Algebra,valid,1,1,YES,,,stop
+7350,Level 3,Precalculus,truncated,,,,,,
+1680,Level 2,Algebra,valid,1,1,YES,,,stop
+3239,Level 5,Geometry,valid,0,0,NO,,,stop
+5509,Level 5,Number Theory,valid,1,1,YES,,,stop
+4866,Level 5,Number Theory,valid,1,1,YES,,,stop
+6315,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6458,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4918,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+1185,Level 2,Algebra,valid,1,1,YES,,,stop
+3620,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+5449,Level 3,Number Theory,valid,0,0,NO,,,stop
+3400,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+5103,Level 3,Number Theory,valid,0,0,NO,,,stop
+1610,Level 5,Algebra,valid,1,1,YES,,,stop
+2663,Level 3,Geometry,valid,1,1,YES,YES,YES,stop
+2294,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+3692,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+3894,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+2835,Level 4,Geometry,valid,1,1,YES,,,stop
+6119,Level 4,Prealgebra,valid,0,0,NO,,,stop
+1314,Level 2,Algebra,valid,1,1,YES,,,stop
+97,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+16,Level 5,Algebra,valid,0,0,NO,,,stop
+6675,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2672,Level 5,Geometry,valid,0,0,NO,,,stop
+5290,Level 5,Number Theory,valid,1,1,YES,,,stop
+7431,Level 5,Precalculus,valid,0,0,NO,,,stop
+3517,Level 5,Intermediate Algebra,truncated,,,,,,
+7060,Level 3,Precalculus,valid,0,0,NO,,,stop
+6356,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2849,Level 1,Geometry,valid,1,1,YES,,,stop
+170,Level 3,Algebra,valid,1,1,YES,,,stop
+1814,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+7313,Level 5,Precalculus,truncated,,,,,,
+4897,Level 5,Number Theory,valid,1,1,YES,,,stop
+2156,Level 5,Counting & Probability,truncated,,,,,,
+4341,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+1544,Level 3,Algebra,valid,1,1,YES,,,stop
+6689,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3412,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+5517,Level 3,Number Theory,valid,1,1,YES,,,stop
+4647,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4908,Level 4,Number Theory,valid,1,1,YES,,,stop
+1509,Level 2,Algebra,valid,1,1,YES,,,stop
+4364,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+7030,Level 2,Precalculus,valid,1,1,YES,,,stop
+4391,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+3031,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+4926,Level 1,Number Theory,valid,1,1,YES,,,stop
+6061,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+3808,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+4464,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+835,Level 3,Algebra,valid,0,0,NO,,,stop
+2043,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+5502,Level 3,Number Theory,valid,1,1,YES,,,stop
+1381,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+791,Level 2,Algebra,valid,1,1,YES,,,stop
+2489,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+3147,Level 5,Geometry,valid,1,1,YES,,,stop
+6738,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6021,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2112,Level 5,Counting & Probability,truncated,,,,,,
+3899,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+3067,Level 5,Geometry,truncated,,,,,,
+468,Level 3,Algebra,valid,1,1,YES,,,stop
+3228,Level 3,Geometry,valid,1,1,YES,,,stop
+696,Level 5,Algebra,valid,1,1,YES,,,stop
+1373,Level 5,Algebra,valid,1,1,YES,,,stop
+2902,Level 4,Geometry,valid,1,1,YES,,,stop
+1808,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1981,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1940,Level 1,Counting & Probability,valid,0,0,NO,,,stop
+398,Level 4,Algebra,valid,1,1,YES,,,stop
+6375,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5296,Level 5,Number Theory,truncated,,,,,,
+3695,Level 3,Intermediate Algebra,truncated,,,,,,
+5066,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+1374,Level 1,Algebra,valid,1,1,YES,,,stop
+2498,Level 1,Counting & Probability,valid,1,1,YES,YES,YES,stop
+3074,Level 2,Geometry,valid,1,1,YES,,,stop
+4211,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+573,Level 1,Algebra,valid,1,1,YES,,,stop
+7417,Level 3,Precalculus,valid,0,1,YES,,,stop
+4634,Level 5,Intermediate Algebra,truncated,,,,,,
+1182,Level 5,Algebra,valid,0,0,NO,,,stop
+1072,Level 1,Algebra,valid,1,1,YES,,,stop
+6859,Level 4,Precalculus,valid,1,1,YES,,,stop
+727,Level 4,Algebra,valid,1,1,YES,,,stop
+6776,Level 5,Precalculus,truncated,,,,,,
+2283,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+1697,Level 2,Algebra,valid,1,1,YES,,,stop
+2894,Level 3,Geometry,valid,0,0,NO,,,stop
+2761,Level 5,Geometry,valid,1,1,YES,,,stop
+1665,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+4976,Level 4,Number Theory,valid,1,1,YES,,,stop
+5514,Level 3,Number Theory,valid,1,1,YES,,,stop
+2134,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+2847,Level 5,Geometry,truncated,,,,,,
+5955,Level 4,Prealgebra,valid,1,1,YES,,,stop
+514,Level 1,Algebra,valid,1,1,YES,,,stop
+6246,Level 1,Prealgebra,valid,1,1,YES,,,stop
+6808,Level 4,Precalculus,valid,0,1,YES,,,stop
+5289,Level 5,Number Theory,truncated,,,,,,
+7432,Level 4,Precalculus,valid,0,0,NO_VERDICT,,,length
+2421,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+221,Level 3,Algebra,valid,1,1,YES,,,stop
+4900,Level 1,Number Theory,valid,1,1,YES,,,stop
+4545,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+4632,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+5507,Level 3,Number Theory,valid,1,1,YES,,,stop
+1496,Level 2,Algebra,valid,1,1,YES,,,stop
+3743,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+6320,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1006,Level 1,Algebra,valid,1,1,YES,,,stop
+1872,Level 4,Counting & Probability,valid,1,1,YES,YES,YES,stop
+6893,Level 1,Precalculus,valid,1,1,YES,,,stop
+76,Level 4,Algebra,valid,1,1,YES,,,stop
+3804,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+19,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+873,Level 5,Algebra,valid,1,1,YES,,,stop
+6175,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4521,Level 3,Intermediate Algebra,truncated,,,,,,
+6362,Level 3,Prealgebra,valid,0,1,YES,,,stop
+3493,Level 4,Intermediate Algebra,truncated,,,,,,
+3411,Level 4,Intermediate Algebra,valid,0,1,YES,,,stop
+7033,Level 3,Precalculus,valid,1,1,YES,,,stop
+1626,Level 4,Algebra,valid,1,1,YES,,,stop
+6711,Level 4,Prealgebra,valid,1,1,YES,,,stop
+3635,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+6443,Level 3,Prealgebra,valid,1,1,YES,YES,YES,stop
+2994,Level 5,Geometry,truncated,,,,,,
+5743,Level 5,Prealgebra,valid,0,0,NO,,,stop
+6922,Level 2,Precalculus,valid,0,1,YES,,,stop
+166,Level 2,Algebra,valid,1,1,YES,,,stop
+6595,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6526,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6197,Level 4,Prealgebra,valid,0,0,NO,,,stop
+6656,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3042,Level 5,Geometry,truncated,,,,,,
+3511,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+4166,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+4935,Level 5,Number Theory,valid,0,0,NO,NO,NO,stop
+1209,Level 3,Algebra,valid,1,1,YES,,,stop
+4485,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+1190,Level 5,Algebra,valid,1,1,YES,,,stop
+5543,Level 5,Number Theory,valid,0,0,NO,NO,NO,stop
+2881,Level 3,Geometry,valid,0,0,NO,,,stop
+1041,Level 2,Algebra,valid,1,1,YES,,,stop
+3552,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+5831,Level 3,Prealgebra,valid,1,1,YES,,,stop
+797,Level 1,Algebra,valid,1,1,YES,,,stop
+361,Level 3,Algebra,valid,1,1,YES,,,stop
+6249,Level 4,Prealgebra,valid,1,1,YES,,,stop
+813,Level 5,Algebra,valid,0,0,NO,,,stop
+5688,Level 2,Prealgebra,valid,0,0,NO,,,stop
+5480,Level 5,Number Theory,truncated,,,,,,
+6098,Level 3,Prealgebra,valid,0,0,NO,,,stop
+4240,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+2852,Level 5,Geometry,valid,1,1,YES,,,stop
+2956,Level 5,Geometry,truncated,,,,,,
+4039,Level 3,Intermediate Algebra,truncated,,,,,,
+5809,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5086,Level 5,Number Theory,valid,1,1,YES,,,stop
+3850,Level 5,Intermediate Algebra,truncated,,,,,,
+2606,Level 1,Geometry,valid,1,1,YES,,,stop
+6483,Level 5,Prealgebra,valid,0,0,NO,,,stop
+2782,Level 3,Geometry,valid,1,1,YES,,,stop
+5995,Level 4,Prealgebra,valid,1,1,YES,,,stop
+1323,Level 2,Algebra,valid,1,1,YES,,,stop
+5566,Level 2,Prealgebra,valid,0,0,NO,,,stop
+3975,Level 3,Intermediate Algebra,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+4586,Level 3,Intermediate Algebra,truncated,,,,,,
+4826,Level 3,Number Theory,valid,1,1,YES,,,stop
+3317,Level 5,Geometry,valid,1,1,YES,,,stop
+1205,Level 2,Algebra,valid,1,1,YES,,,stop
+3058,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+7126,Level 2,Precalculus,valid,1,1,YES,,,stop
+3691,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4222,Level 4,Intermediate Algebra,valid,0,0,NO_VERDICT,,,length
+4213,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+3608,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+7459,Level 3,Precalculus,valid,0,0,NO,,,stop
+2260,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+4366,Level 4,Intermediate Algebra,truncated,,,,,,
+964,Level 3,Algebra,valid,1,1,YES,,,stop
+7343,Level 1,Precalculus,valid,1,1,YES,YES,YES,stop
+345,Level 5,Algebra,valid,1,1,YES,,,stop
+650,Level 3,Algebra,valid,1,1,YES,,,stop
+3600,Level 4,Intermediate Algebra,truncated,,,,,,
+6750,Level 1,Prealgebra,valid,1,1,YES,,,stop
+7123,Level 4,Precalculus,valid,1,1,YES,,,stop
+5847,Level 1,Prealgebra,valid,1,1,YES,,,stop
+2780,Level 3,Geometry,valid,1,1,YES,,,stop
+3682,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+2204,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+551,Level 4,Algebra,valid,1,1,YES,,,stop
+5452,Level 4,Number Theory,valid,1,1,YES,,,stop
+2791,Level 4,Geometry,valid,1,1,YES,,,stop
+726,Level 2,Algebra,valid,1,1,YES,,,stop
+3300,Level 4,Geometry,valid,1,1,YES,,,stop
+5768,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3811,Level 5,Intermediate Algebra,truncated,,,,,,
+5644,Level 5,Prealgebra,valid,1,1,YES,,,stop
+5822,Level 5,Prealgebra,valid,1,1,YES,,,stop
+3071,Level 5,Geometry,truncated,,,,,,
+1273,Level 5,Algebra,valid,0,0,NO,,,stop
+3714,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+1770,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+6654,Level 4,Prealgebra,valid,1,1,YES,,,stop
+7001,Level 4,Precalculus,valid,0,0,NO,,,stop
+4984,Level 4,Number Theory,valid,0,0,NO,,,stop
+415,Level 5,Algebra,valid,1,1,YES,,,stop
+4850,Level 4,Number Theory,valid,1,1,YES,YES,YES,stop
+2912,Level 5,Geometry,valid,1,1,YES,,,stop
+2947,Level 5,Geometry,valid,0,0,NO_VERDICT,,,length
+3184,Level 5,Geometry,valid,1,1,YES,,,stop
+786,Level 5,Algebra,valid,0,0,NO,,,stop
+7470,Level 4,Precalculus,truncated,,,,,,
+5269,Level 5,Number Theory,valid,1,1,YES,,,stop
+6494,Level 1,Prealgebra,valid,1,1,YES,,,stop
+5864,Level 1,Prealgebra,valid,1,1,YES,,,stop
+3866,Level 5,Intermediate Algebra,truncated,,,,,,
+3130,Level 3,Geometry,valid,0,0,NO_VERDICT,,,length
+421,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+4633,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+4871,Level 3,Number Theory,valid,1,1,YES,,,stop
+1396,Level 3,Algebra,valid,0,0,NO,NO,NO,stop
+6880,Level 1,Precalculus,valid,1,1,YES,,,stop
+3352,Level 5,Geometry,truncated,,,,,,
+1635,Level 5,Algebra,valid,1,1,YES,,,stop
+281,Level 2,Algebra,valid,1,1,YES,,,stop
+2418,Level 5,Counting & Probability,valid,0,0,NO,NO,NO,stop
+6373,Level 3,Prealgebra,valid,1,1,YES,,,stop
+757,Level 5,Algebra,valid,1,1,YES,,,stop
+2541,Level 1,Geometry,valid,1,1,YES,YES,YES,stop
+6464,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2337,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+4317,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+4788,Level 5,Number Theory,valid,0,0,NO,NO,NO,stop
+3452,Level 4,Intermediate Algebra,truncated,,,,,,
+6827,Level 4,Precalculus,valid,0,0,NO,,,stop
+4269,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+2693,Level 4,Geometry,valid,1,1,YES,,,stop
+430,Level 2,Algebra,valid,1,1,YES,,,stop
+3830,Level 5,Intermediate Algebra,truncated,,,,,,
+1311,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+5960,Level 2,Prealgebra,valid,1,1,YES,,,stop
+817,Level 1,Algebra,valid,1,1,YES,,,stop
+453,Level 3,Algebra,valid,1,1,YES,,,stop
+783,Level 5,Algebra,valid,1,1,YES,,,stop
+656,Level 2,Algebra,valid,0,0,NO,,,stop
+1948,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+5349,Level 5,Number Theory,valid,0,0,NO,NO,NO,stop
+669,Level 4,Algebra,valid,1,1,YES,,,stop
+566,Level 2,Algebra,valid,1,1,YES,,,stop
+2775,Level 2,Geometry,valid,1,1,YES,YES,YES,stop
+3790,Level 5,Intermediate Algebra,truncated,,,,,,
+2154,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+6133,Level 5,Prealgebra,valid,0,0,NO,,,stop
+915,Level 5,Algebra,valid,1,1,YES,,,stop
+1088,Level 2,Algebra,valid,1,1,YES,,,stop
+4668,Level 5,Intermediate Algebra,truncated,,,,,,
+5323,Level 5,Number Theory,truncated,,,,,,
+3753,Level 5,Intermediate Algebra,truncated,,,,,,
+5761,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2801,Level 4,Geometry,valid,1,1,YES,,,stop
+4546,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+7437,Level 3,Precalculus,valid,1,1,YES,,,stop
+442,Level 5,Algebra,valid,1,1,YES,,,stop
+4703,Level 1,Number Theory,valid,1,1,YES,,,stop
+560,Level 5,Algebra,valid,1,1,YES,,,stop
+4329,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+1363,Level 3,Algebra,valid,1,1,YES,,,stop
+5815,Level 4,Prealgebra,valid,1,1,YES,,,stop
+5376,Level 3,Number Theory,valid,1,1,YES,,,stop
+2616,Level 5,Geometry,valid,0,0,NO,,,stop
+5435,Level 4,Number Theory,valid,1,1,YES,YES,YES,stop
+2488,Level 3,Counting & Probability,valid,0,0,NO,,,stop
+3821,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+7230,Level 4,Precalculus,valid,1,1,YES,YES,YES,stop
+1648,Level 2,Algebra,valid,1,1,YES,,,stop
+1216,Level 2,Algebra,valid,1,1,YES,,,stop
+3719,Level 5,Intermediate Algebra,truncated,,,,,,
+1101,Level 1,Algebra,valid,0,0,NO,,,stop
+2332,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6264,Level 3,Prealgebra,valid,1,1,YES,,,stop
+232,Level 1,Algebra,valid,1,1,YES,,,stop
+2357,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+7247,Level 4,Precalculus,valid,0,0,NO,,,stop
+3265,Level 3,Geometry,valid,1,1,YES,,,stop
+1797,Level 1,Counting & Probability,valid,1,1,YES,YES,YES,stop
+7261,Level 3,Precalculus,valid,0,0,NO,,,stop
+7006,Level 2,Precalculus,valid,1,1,YES,,,stop
+3200,Level 4,Geometry,valid,0,0,YES,,,stop
+3421,Level 3,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+1627,Level 2,Algebra,valid,1,1,YES,,,stop
+711,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+2676,Level 1,Geometry,valid,1,1,YES,,,stop
+6903,Level 2,Precalculus,valid,1,1,YES,,,stop
+5218,Level 4,Number Theory,truncated,,,,,,
+2049,Level 5,Counting & Probability,truncated,,,,,,
+4651,Level 5,Intermediate Algebra,valid,0,0,NO_VERDICT,,,length
+3225,Level 3,Geometry,valid,1,1,YES,,,stop
+6717,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1382,Level 5,Algebra,valid,1,1,YES,,,stop
+7298,Level 3,Precalculus,truncated,,,,,,
+3032,Level 5,Geometry,truncated,,,,,,
+4820,Level 5,Number Theory,truncated,,,,,,
+3587,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+7038,Level 2,Precalculus,valid,1,1,YES,,,stop
+5838,Level 4,Prealgebra,valid,1,1,YES,,,stop
+7058,Level 5,Precalculus,valid,1,1,YES,,,stop
+4262,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+6304,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3223,Level 1,Geometry,valid,1,1,YES,,,stop
+6948,Level 3,Precalculus,valid,1,1,YES,YES,YES,stop
+4034,Level 5,Intermediate Algebra,truncated,,,,,,
+6344,Level 1,Prealgebra,valid,1,1,YES,,,stop
+3401,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+2487,Level 5,Counting & Probability,truncated,,,,,,
+6229,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4652,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+6089,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3405,Level 4,Intermediate Algebra,truncated,,,,,,
+3190,Level 3,Geometry,valid,1,1,YES,,,stop
+1016,Level 2,Algebra,valid,1,1,YES,,,stop
+5236,Level 5,Number Theory,valid,0,0,NO,,,stop
+3070,Level 5,Geometry,truncated,,,,,,
+5018,Level 4,Number Theory,valid,1,1,YES,,,stop
+513,Level 4,Algebra,valid,1,1,YES,,,stop
+7203,Level 3,Precalculus,valid,0,0,NO,,,stop
+6164,Level 4,Prealgebra,valid,0,0,YES,,,stop
+7095,Level 4,Precalculus,valid,0,0,NO,NO,NO,stop
+1108,Level 2,Algebra,valid,1,1,YES,,,stop
+4353,Level 3,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+7286,Level 2,Precalculus,valid,1,1,YES,,,stop
+5959,Level 4,Prealgebra,truncated,,,,,,
+1732,Level 3,Algebra,valid,0,0,NO,,,stop
+3985,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+5406,Level 4,Number Theory,valid,1,1,YES,,,stop
+4121,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+3459,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+519,Level 4,Algebra,valid,1,1,YES,,,stop
+3636,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3199,Level 3,Geometry,valid,1,1,YES,YES,YES,stop
+1305,Level 2,Algebra,valid,1,1,YES,,,stop
+5060,Level 2,Number Theory,valid,1,1,YES,,,stop
+6082,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5681,Level 5,Prealgebra,valid,0,0,NO,,,stop
+6386,Level 5,Prealgebra,valid,0,0,YES,,,stop
+6806,Level 3,Precalculus,valid,1,1,YES,,,stop
+693,Level 4,Algebra,valid,1,1,YES,,,stop
+3939,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+812,Level 4,Algebra,valid,0,0,NO,,,stop
+2957,Level 5,Geometry,truncated,,,,,,
+7352,Level 3,Precalculus,valid,1,1,YES,,,stop
+4769,Level 4,Number Theory,valid,1,1,YES,,,stop
+2786,Level 3,Geometry,valid,1,1,YES,,,stop
+1717,Level 3,Algebra,valid,1,1,YES,,,stop
+4818,Level 5,Number Theory,truncated,,,,,,
+5628,Level 4,Prealgebra,valid,0,0,NO,,,stop
+5824,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2997,Level 5,Geometry,truncated,,,,,,
+5031,Level 5,Number Theory,valid,1,1,YES,,,stop
+6146,Level 5,Prealgebra,valid,0,1,YES,,,stop
+4143,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+4705,Level 4,Number Theory,valid,1,1,YES,YES,YES,stop
+6520,Level 4,Prealgebra,valid,1,1,YES,,,stop
+4096,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+2240,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+5105,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+2545,Level 5,Geometry,valid,1,1,YES,,,stop
+3694,Level 3,Intermediate Algebra,valid,0,1,YES,,,stop
+6961,Level 2,Precalculus,valid,0,0,YES,YES,YES,stop
+2647,Level 2,Geometry,valid,1,1,YES,,,stop
+1181,Level 1,Algebra,valid,1,1,YES,,,stop
+5784,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4495,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+971,Level 4,Algebra,valid,1,1,YES,,,stop
+4732,Level 5,Number Theory,valid,1,1,YES,,,stop
+2803,Level 3,Geometry,valid,0,0,NO,,,stop
+688,Level 3,Algebra,valid,1,1,YES,,,stop
+2570,Level 1,Geometry,valid,1,1,YES,,,stop
+1801,Level 5,Counting & Probability,valid,0,0,NO_VERDICT,NO_VERDICT,NO,length
+4575,Level 4,Intermediate Algebra,truncated,,,,,,
+7223,Level 4,Precalculus,valid,1,1,YES,YES,YES,stop
+3612,Level 3,Intermediate Algebra,valid,0,1,YES,YES,YES,stop
+1084,Level 3,Algebra,valid,1,1,YES,,,stop
+3096,Level 5,Geometry,truncated,,,,,,
+2808,Level 2,Geometry,valid,1,1,YES,,,stop
+1426,Level 3,Algebra,valid,1,1,YES,,,stop
+4097,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+4412,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+4438,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+1418,Level 5,Algebra,valid,0,0,NO,,,stop
+95,Level 2,Algebra,valid,1,1,YES,,,stop
+806,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+1604,Level 5,Algebra,valid,0,0,NO,NO,NO,stop
+1866,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1265,Level 2,Algebra,valid,1,1,YES,,,stop
+6881,Level 4,Precalculus,truncated,,,,,,
+7176,Level 5,Precalculus,truncated,,,,,,
+2095,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+529,Level 3,Algebra,valid,1,1,YES,,,stop
+1456,Level 2,Algebra,valid,1,1,YES,,,stop
+6589,Level 3,Prealgebra,valid,1,1,YES,,,stop
+6899,Level 5,Precalculus,truncated,,,,,,
+4082,Level 5,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+5204,Level 4,Number Theory,valid,1,1,YES,,,stop
+7408,Level 2,Precalculus,valid,1,1,YES,,,stop
+6312,Level 5,Prealgebra,valid,0,0,NO,,,stop
+1282,Level 3,Algebra,valid,1,1,YES,,,stop
+4029,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+426,Level 1,Algebra,valid,1,1,YES,,,stop
+7071,Level 4,Precalculus,valid,0,0,NO,,,stop
+5567,Level 5,Prealgebra,valid,1,1,YES,,,stop
+4606,Level 5,Intermediate Algebra,truncated,,,,,,
+1461,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+2600,Level 4,Geometry,valid,1,1,YES,,,stop
+6417,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+5713,Level 2,Prealgebra,valid,1,1,YES,,,stop
+5755,Level 5,Prealgebra,valid,1,1,YES,,,stop
+5095,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+6408,Level 5,Prealgebra,valid,1,1,YES,,,stop
+4182,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+4709,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+6209,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6712,Level 3,Prealgebra,valid,1,1,YES,,,stop
+4656,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+1075,Level 5,Algebra,valid,1,1,YES,,,stop
+596,Level 5,Algebra,valid,1,1,YES,,,stop
+3944,Level 5,Intermediate Algebra,truncated,,,,,,
+3339,Level 5,Geometry,valid,0,0,NO,,,stop
+17,Level 5,Algebra,valid,1,1,YES,,,stop
+595,Level 1,Algebra,valid,1,1,YES,,,stop
+6541,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3632,Level 2,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+5475,Level 5,Number Theory,valid,0,0,NO,,,stop
+4131,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3077,Level 5,Geometry,truncated,,,,,,
+5965,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2058,Level 4,Counting & Probability,valid,0,0,NO,,,stop
+7442,Level 2,Precalculus,valid,1,1,YES,,,stop
+5949,Level 3,Prealgebra,valid,1,1,YES,,,stop
+438,Level 3,Algebra,valid,1,1,YES,,,stop
+6313,Level 3,Prealgebra,valid,0,0,NO,,,stop
+3417,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+5133,Level 5,Number Theory,truncated,,,,,,
+7471,Level 3,Precalculus,valid,1,1,YES,,,stop
+2001,Level 5,Counting & Probability,valid,1,1,YES,YES,YES,stop
+666,Level 2,Algebra,valid,1,1,YES,,,stop
+4321,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+5619,Level 4,Prealgebra,valid,1,1,YES,,,stop
+1431,Level 2,Algebra,valid,1,1,YES,,,stop
+3153,Level 4,Geometry,valid,1,1,YES,,,stop
+7155,Level 4,Precalculus,valid,0,0,NO,,,stop
+1082,Level 4,Algebra,valid,1,1,YES,,,stop
+6826,Level 4,Precalculus,truncated,,,,,,
+2113,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+5927,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+2449,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+2651,Level 3,Geometry,valid,1,1,NO_VERDICT,NO_VERDICT,YES,length
+2743,Level 3,Geometry,valid,0,0,NO,,,stop
+6272,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3236,Level 4,Geometry,valid,1,1,YES,,,stop
+6629,Level 2,Prealgebra,valid,1,1,YES,,,stop
+7416,Level 4,Precalculus,valid,0,0,NO,,,stop
+2811,Level 4,Geometry,valid,0,0,NO,,,stop
+3023,Level 5,Geometry,valid,1,1,YES,,,stop
+4179,Level 5,Intermediate Algebra,truncated,,,,,,
+4345,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+7011,Level 1,Precalculus,valid,1,1,YES,,,stop
+7161,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+1848,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+1060,Level 5,Algebra,valid,1,1,YES,,,stop
+3660,Level 4,Intermediate Algebra,truncated,,,,,,
+3279,Level 3,Geometry,valid,1,1,YES,,,stop
+5911,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4044,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+988,Level 2,Algebra,valid,1,1,YES,,,stop
+1629,Level 4,Algebra,valid,1,1,YES,,,stop
+3415,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+4996,Level 4,Number Theory,valid,1,1,YES,,,stop
+6644,Level 4,Prealgebra,valid,1,1,YES,YES,YES,stop
+5224,Level 4,Number Theory,valid,1,1,YES,,,stop
+4979,Level 4,Number Theory,valid,1,1,YES,,,stop
+6573,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6025,Level 2,Prealgebra,valid,1,1,YES,,,stop
+6850,Level 1,Precalculus,valid,1,1,YES,YES,YES,stop
+572,Level 3,Algebra,valid,1,1,YES,,,stop
+3386,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+2201,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+6879,Level 2,Precalculus,valid,1,1,YES,,,stop
+4985,Level 2,Number Theory,valid,1,1,YES,,,stop
+192,Level 3,Algebra,valid,1,1,YES,,,stop
+112,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+7189,Level 5,Precalculus,valid,0,0,NO,,,stop
+4174,Level 5,Intermediate Algebra,valid,0,0,NO_VERDICT,,,length
+4845,Level 5,Number Theory,valid,1,1,YES,,,stop
+3693,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+870,Level 4,Algebra,valid,1,1,YES,,,stop
+5992,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4432,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+5646,Level 5,Prealgebra,valid,1,1,YES,,,stop
+5673,Level 5,Prealgebra,valid,1,0,NO,,,stop
+1107,Level 4,Algebra,valid,1,1,YES,,,stop
+6824,Level 5,Precalculus,valid,1,1,YES,,,stop
+3658,Level 2,Intermediate Algebra,valid,0,0,NO,,,stop
+5426,Level 5,Number Theory,valid,0,0,NO,,,stop
+748,Level 3,Algebra,valid,1,1,YES,,,stop
+546,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+7102,Level 2,Precalculus,valid,1,1,YES,,,stop
+517,Level 3,Algebra,valid,1,1,YES,,,stop
+1569,Level 5,Algebra,valid,1,1,YES,,,stop
+6330,Level 2,Prealgebra,valid,1,1,YES,,,stop
+482,Level 1,Algebra,valid,1,1,YES,,,stop
+7362,Level 2,Precalculus,valid,1,1,YES,YES,YES,stop
+4435,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+5262,Level 5,Number Theory,truncated,,,,,,
+2751,Level 1,Geometry,valid,1,1,YES,,,stop
+4473,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3424,Level 1,Intermediate Algebra,valid,1,1,YES,,,stop
+6844,Level 3,Precalculus,truncated,,,,,,
+5414,Level 5,Number Theory,truncated,,,,,,
+906,Level 2,Algebra,valid,1,1,YES,,,stop
+2790,Level 5,Geometry,valid,0,0,NO,,,stop
+2371,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+1630,Level 5,Algebra,valid,1,1,YES,,,stop
+6079,Level 2,Prealgebra,valid,1,1,YES,,,stop
+3976,Level 2,Intermediate Algebra,valid,1,1,YES,,,stop
+26,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+103,Level 2,Algebra,valid,1,1,YES,,,stop
+379,Level 2,Algebra,valid,1,1,YES,,,stop
+4607,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+7444,Level 3,Precalculus,valid,0,0,NO,,,stop
+7207,Level 3,Precalculus,truncated,,,,,,
+6751,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6180,Level 2,Prealgebra,valid,1,1,YES,YES,YES,stop
+1329,Level 4,Algebra,valid,1,1,YES,,,stop
+1230,Level 3,Algebra,valid,1,1,YES,,,stop
+5314,Level 5,Number Theory,valid,0,0,NO_VERDICT,,,length
+374,Level 1,Algebra,valid,1,1,YES,,,stop
+1440,Level 5,Algebra,valid,1,1,NO,,,stop
+335,Level 5,Algebra,valid,1,1,YES,,,stop
+4610,Level 5,Intermediate Algebra,truncated,,,,,,
+6200,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6799,Level 3,Precalculus,valid,0,0,NO,,,stop
+5097,Level 1,Number Theory,valid,1,1,YES,,,stop
+1603,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+7282,Level 5,Precalculus,valid,0,0,NO,,,stop
+5158,Level 5,Number Theory,valid,1,1,YES,,,stop
+5860,Level 1,Prealgebra,valid,1,1,YES,,,stop
+6856,Level 2,Precalculus,valid,0,0,NO,,,stop
+2854,Level 4,Geometry,valid,1,1,YES,YES,YES,stop
+6547,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6909,Level 4,Precalculus,valid,0,0,NO,,,stop
+4239,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3109,Level 2,Geometry,valid,1,1,YES,YES,YES,stop
+914,Level 5,Algebra,valid,1,1,YES,,,stop
+2316,Level 1,Counting & Probability,valid,1,1,YES,,,stop
+6501,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4479,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+5439,Level 5,Number Theory,valid,0,0,NO,,,stop
+2396,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+4854,Level 3,Number Theory,valid,1,1,YES,,,stop
+4054,Level 4,Intermediate Algebra,truncated,,,,,,
+6815,Level 3,Precalculus,valid,1,1,YES,,,stop
+968,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+2577,Level 2,Geometry,valid,1,1,YES,,,stop
+287,Level 2,Algebra,valid,1,1,YES,,,stop
+1786,Level 2,Counting & Probability,truncated,,,,,,
+660,Level 3,Algebra,valid,1,1,YES,,,stop
+6074,Level 5,Prealgebra,valid,1,1,YES,,,stop
+2966,Level 5,Geometry,truncated,,,,,,
+5931,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+7036,Level 4,Precalculus,valid,1,1,YES,,,stop
+3260,Level 5,Geometry,valid,0,0,NO,,,stop
+3441,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+6516,Level 2,Prealgebra,valid,1,1,YES,,,stop
+920,Level 2,Algebra,valid,1,1,YES,YES,YES,stop
+5793,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5700,Level 3,Prealgebra,valid,0,0,NO,,,stop
+707,Level 3,Algebra,valid,1,1,YES,,,stop
+3983,Level 4,Intermediate Algebra,truncated,,,,,,
+352,Level 5,Algebra,valid,1,1,YES,,,stop
+1867,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+6963,Level 3,Precalculus,valid,1,1,YES,,,stop
+2325,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+5016,Level 3,Number Theory,valid,0,0,NO,,,stop
+5919,Level 2,Prealgebra,valid,1,1,YES,,,stop
+986,Level 3,Algebra,valid,1,1,YES,YES,YES,stop
+7091,Level 2,Precalculus,valid,1,1,YES,,,stop
+3004,Level 5,Geometry,valid,1,1,YES,,,stop
+7242,Level 2,Precalculus,valid,1,1,YES,,,stop
+6096,Level 5,Prealgebra,valid,1,1,YES,,,stop
+72,Level 5,Algebra,valid,1,1,YES,,,stop
+88,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+5918,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+6786,Level 3,Precalculus,truncated,,,,,,
+1254,Level 5,Algebra,valid,0,0,NO,,,stop
+585,Level 5,Algebra,valid,1,1,YES,,,stop
+2634,Level 2,Geometry,valid,1,1,YES,,,stop
+3829,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+7433,Level 5,Precalculus,valid,0,0,NO,,,stop
+554,Level 3,Algebra,valid,1,1,YES,,,stop
+3619,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+7473,Level 4,Precalculus,valid,1,1,YES,,,stop
+2186,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+6663,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4193,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+5871,Level 5,Prealgebra,valid,1,1,YES,,,stop
+6927,Level 2,Precalculus,valid,1,1,YES,,,stop
+5355,Level 5,Number Theory,valid,0,0,NO,,,stop
+3355,Level 4,Geometry,truncated,,,,,,
+5913,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2037,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+605,Level 2,Algebra,valid,1,1,YES,,,stop
+4718,Level 4,Number Theory,valid,1,1,YES,,,stop
+4302,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+3747,Level 5,Intermediate Algebra,valid,1,1,YES,,,stop
+2959,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+2977,Level 5,Geometry,truncated,,,,,,
+4864,Level 4,Number Theory,valid,1,1,YES,,,stop
+4742,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+4393,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop
+2351,Level 4,Counting & Probability,valid,1,1,YES,,,stop
+5146,Level 3,Number Theory,valid,1,1,YES,,,stop
+441,Level 3,Algebra,valid,1,1,YES,,,stop
+6377,Level 1,Prealgebra,valid,0,0,NO,,,stop
+5572,Level 3,Prealgebra,valid,1,1,YES,,,stop
+2086,Level 5,Counting & Probability,valid,1,1,YES,,,stop
+2211,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+2165,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+3664,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+1892,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+3160,Level 4,Geometry,valid,0,0,NO,,,stop
+6579,Level 5,Prealgebra,valid,1,1,YES,,,stop
+1369,Level 5,Algebra,valid,1,1,YES,,,stop
+6436,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4403,Level 1,Intermediate Algebra,valid,0,0,NO,,,stop
+2405,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+1543,Level 4,Algebra,valid,1,1,YES,,,stop
+2729,Level 1,Geometry,valid,1,1,YES,YES,YES,stop
+1192,Level 3,Algebra,valid,1,1,YES,,,stop
+6140,Level 3,Prealgebra,valid,1,1,YES,,,stop
+5194,Level 3,Number Theory,valid,0,0,NO,,,stop
+2537,Level 5,Geometry,valid,0,0,NO,,,stop
+1471,Level 4,Algebra,valid,1,1,YES,,,stop
+2047,Level 4,Counting & Probability,truncated,,,,,,
+3038,Level 5,Geometry,truncated,,,,,,
+826,Level 5,Algebra,valid,1,1,YES,,,stop
+3326,Level 4,Geometry,valid,0,0,NO,,,stop
+3020,Level 5,Geometry,truncated,,,,,,
+3479,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4949,Level 5,Number Theory,valid,1,1,YES,,,stop
+3940,Level 5,Intermediate Algebra,valid,0,0,NO_VERDICT,NO_VERDICT,NO_VERDICT,length
+6570,Level 1,Prealgebra,valid,1,1,YES,,,stop
+6253,Level 3,Prealgebra,valid,0,0,NO,,,stop
+6783,Level 4,Precalculus,valid,1,1,YES,,,stop
+6367,Level 1,Prealgebra,valid,1,1,YES,,,stop
+5162,Level 4,Number Theory,valid,1,1,YES,,,stop
+2544,Level 5,Geometry,valid,0,0,NO,,,stop
+6045,Level 4,Prealgebra,valid,1,1,YES,,,stop
+6455,Level 5,Prealgebra,valid,1,1,YES,YES,YES,stop
+607,Level 1,Algebra,valid,1,1,YES,,,stop
+6468,Level 3,Prealgebra,valid,1,1,YES,,,stop
+3425,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4381,Level 4,Intermediate Algebra,valid,1,1,YES,YES,YES,stop
+3354,Level 4,Geometry,valid,0,0,NO,,,stop
+2167,Level 5,Counting & Probability,truncated,,,,,,
+2602,Level 2,Geometry,valid,1,1,YES,,,stop
+4786,Level 5,Number Theory,truncated,,,,,,
+602,Level 4,Algebra,valid,1,1,YES,,,stop
+5921,Level 4,Prealgebra,valid,0,0,NO,,,stop
+248,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+1647,Level 4,Algebra,valid,1,1,YES,YES,YES,stop
+3308,Level 5,Geometry,valid,1,1,YES,,,stop
+419,Level 5,Algebra,valid,0,0,NO_VERDICT,NO,NO_VERDICT,length
+2614,Level 4,Geometry,valid,1,1,YES,,,stop
+5179,Level 3,Number Theory,valid,1,1,YES,,,stop
+6441,Level 4,Prealgebra,valid,0,0,NO_VERDICT,,,length
+6992,Level 4,Precalculus,valid,1,1,YES,,,stop
+6984,Level 4,Precalculus,valid,0,0,NO,,,stop
+1448,Level 4,Algebra,valid,1,1,YES,,,stop
+1189,Level 5,Algebra,truncated,,,,,,
+3707,Level 5,Intermediate Algebra,truncated,,,,,,
+6017,Level 2,Prealgebra,valid,1,1,YES,,,stop
+2055,Level 3,Counting & Probability,valid,1,1,YES,,,stop
+6297,Level 1,Prealgebra,valid,1,1,YES,,,stop
+4567,Level 1,Intermediate Algebra,valid,0,0,NO,,,stop
+6742,Level 2,Prealgebra,valid,0,0,NO,,,stop
+3991,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+3865,Level 5,Intermediate Algebra,truncated,,,,,,
+4565,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+3835,Level 3,Intermediate Algebra,valid,0,0,NO,NO,NO,stop
+2497,Level 5,Counting & Probability,valid,0,0,NO,,,stop
+7359,Level 2,Precalculus,valid,0,0,NO,,,stop
+369,Level 5,Algebra,valid,0,0,NO,NO,NO,stop
+5711,Level 5,Prealgebra,valid,0,0,NO,NO,NO,stop
+4723,Level 4,Number Theory,valid,1,1,YES,,,stop
+5753,Level 3,Prealgebra,valid,1,1,YES,,,stop
+1805,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+3588,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4510,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+6166,Level 4,Prealgebra,valid,1,1,YES,,,stop
+582,Level 2,Algebra,valid,1,1,YES,,,stop
+5123,Level 4,Number Theory,valid,1,1,YES,,,stop
+2969,Level 5,Geometry,valid,1,1,YES,,,stop
+1248,Level 3,Algebra,valid,1,1,YES,,,stop
+6262,Level 2,Prealgebra,valid,1,1,YES,,,stop
+4350,Level 5,Intermediate Algebra,valid,0,0,NO,,,stop
+4922,Level 5,Number Theory,valid,1,1,YES,,,stop
+6586,Level 4,Prealgebra,valid,1,1,YES,,,stop
+2778,Level 4,Geometry,valid,0,0,NO,,,stop
+4941,Level 3,Number Theory,valid,1,1,YES,,,stop
+2841,Level 5,Geometry,valid,0,0,NO,NO,NO,stop
+4,Level 3,Algebra,valid,1,1,YES,,,stop
+1043,Level 5,Algebra,valid,1,1,YES,YES,YES,stop
+1552,Level 5,Algebra,valid,1,1,YES,,,stop
+4692,Level 3,Number Theory,valid,1,1,YES,YES,YES,stop
+2529,Level 3,Geometry,valid,1,1,YES,,,stop
+311,Level 1,Algebra,valid,1,1,YES,YES,YES,stop
+3787,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+2800,Level 1,Geometry,valid,0,0,NO,,,stop
+6592,Level 4,Prealgebra,valid,1,1,YES,,,stop
+869,Level 2,Algebra,valid,1,1,YES,,,stop
+2558,Level 5,Geometry,valid,1,1,YES,,,stop
+4043,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+135,Level 3,Algebra,valid,1,1,YES,,,stop
+4707,Level 3,Number Theory,valid,1,1,YES,,,stop
+2354,Level 2,Counting & Probability,valid,1,1,YES,,,stop
+7375,Level 5,Precalculus,truncated,,,,,,
+3486,Level 4,Intermediate Algebra,valid,0,0,NO,,,stop
+1119,Level 4,Algebra,truncated,,,,,,
+4246,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+2910,Level 2,Geometry,valid,1,1,YES,,,stop
+7353,Level 3,Precalculus,valid,1,1,YES,,,stop
+3986,Level 4,Intermediate Algebra,valid,1,1,YES,,,stop
+4804,Level 5,Number Theory,valid,1,1,YES,,,stop
+6349,Level 3,Prealgebra,valid,0,0,NO,,,stop
+4310,Level 3,Intermediate Algebra,valid,0,0,NO,,,stop
+3665,Level 3,Intermediate Algebra,valid,1,1,YES,,,stop

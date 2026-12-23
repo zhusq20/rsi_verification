@@ -1,0 +1,9 @@
+{
+  "generated": 64,
+  "parsed": 48,
+  "graded": 41,
+  "retained": 20,
+  "unique_question_strings_retained": 20,
+  "retained_without_strict_majority": 8,
+  "graded_with_missing_answer_as_top_vote": 14
+}

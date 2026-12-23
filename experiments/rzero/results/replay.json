@@ -1,0 +1,19 @@
+{
+  "votes_for_top_answer": 3,
+  "samples": 9,
+  "pseudo_label": 180,
+  "smallest_solution": 364,
+  "divisor_sum": 784,
+  "probe_rewards": {
+    "180": {
+      "overall": 0.9,
+      "format": 0.0,
+      "accuracy": 1.0
+    },
+    "364": {
+      "overall": 0.0,
+      "format": 0.0,
+      "accuracy": 0.0
+    }
+  }
+}

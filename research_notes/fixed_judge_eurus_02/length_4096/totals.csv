@@ -1,0 +1,7 @@
+case,n,archived_1536,archived_cut,prefix_identical,same_run_1536,same_run_cut,new_4096,new_cut,new_missing,extra_correct,accuracy_4096_pct,net_vs_archived,archived_cut_to_correct,archived_cut_same_prefix_correct,archived_correct_lost,archived_wrong_finished_to_correct,mean_generated_tokens,median_generated_tokens
+baseline-175,500,355,89,401,358,90,373,35,0,15,74.6,18,16,8,3,5,999.86,536.5
+fp5-175,500,359,107,387,361,104,388,44,0,27,77.6,29,30,19,3,2,1138.442,662.5
+fp10-175,500,363,81,387,369,82,388,25,0,19,77.6,25,20,10,1,6,968.432,593.5
+fn5-175,500,352,93,402,352,92,378,28,0,26,75.6,26,26,13,3,3,991.016,567.0
+fn10-175,500,337,118,379,334,123,372,55,0,38,74.4,35,37,17,6,4,1281.172,750.5
+fn10-125,500,361,92,395,364,93,387,32,0,23,77.4,26,25,13,2,3,1032.788,588.0

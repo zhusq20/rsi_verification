@@ -1,0 +1,154 @@
+{
+  "questions": 92,
+  "occurrences": 343,
+  "right": 77,
+  "wrong": 43,
+  "by_run": {
+    "27b": {
+      "model": "27b",
+      "mode": "reference",
+      "temperature": 0.0,
+      "max_tokens": 1280,
+      "trials": 1,
+      "first": {
+        "correct": 117,
+        "fp": 3,
+        "fn": 0,
+        "missing_on_wrong": 0,
+        "missing_on_right": 0,
+        "incomplete_questions": 0
+      },
+      "complete_inputs": 120,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {},
+      "elapsed_s": 20.545,
+      "calls": 120,
+      "invalid": 0,
+      "completion_tokens": 240,
+      "valid_per_second": 5.8408,
+      "seconds_per_1000_valid": 171.21
+    },
+    "35b": {
+      "model": "35b",
+      "mode": "reference",
+      "temperature": 0.0,
+      "max_tokens": 1280,
+      "trials": 1,
+      "first": {
+        "correct": 118,
+        "fp": 1,
+        "fn": 1,
+        "missing_on_wrong": 0,
+        "missing_on_right": 0,
+        "incomplete_questions": 0
+      },
+      "complete_inputs": 120,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {},
+      "elapsed_s": 8.503,
+      "calls": 120,
+      "invalid": 0,
+      "completion_tokens": 240,
+      "valid_per_second": 14.1127,
+      "seconds_per_1000_valid": 70.86
+    },
+    "35b-verify": {
+      "model": "35b",
+      "mode": "verify",
+      "temperature": 0.0,
+      "max_tokens": 4096,
+      "trials": 1,
+      "first": {
+        "correct": 110,
+        "fp": 3,
+        "fn": 0,
+        "missing_on_wrong": 7,
+        "missing_on_right": 0,
+        "incomplete_questions": 4
+      },
+      "complete_inputs": 113,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {
+        "length": 7
+      },
+      "elapsed_s": 209.935,
+      "calls": 120,
+      "invalid": 7,
+      "completion_tokens": 111160,
+      "valid_per_second": 0.5383,
+      "seconds_per_1000_valid": 1857.83
+    },
+    "38b": {
+      "model": "38b",
+      "mode": "reference",
+      "temperature": 0.0,
+      "max_tokens": 1280,
+      "trials": 1,
+      "first": {
+        "correct": 118,
+        "fp": 2,
+        "fn": 0,
+        "missing_on_wrong": 0,
+        "missing_on_right": 0,
+        "incomplete_questions": 0
+      },
+      "complete_inputs": 120,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {},
+      "elapsed_s": 20.665,
+      "calls": 120,
+      "invalid": 0,
+      "completion_tokens": 240,
+      "valid_per_second": 5.8069,
+      "seconds_per_1000_valid": 172.21
+    },
+    "4b": {
+      "model": "4b",
+      "mode": "reference",
+      "temperature": 0.0,
+      "max_tokens": 1280,
+      "trials": 1,
+      "first": {
+        "correct": 118,
+        "fp": 2,
+        "fn": 0,
+        "missing_on_wrong": 0,
+        "missing_on_right": 0,
+        "incomplete_questions": 0
+      },
+      "complete_inputs": 120,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {},
+      "elapsed_s": 6.721,
+      "calls": 120,
+      "invalid": 0,
+      "completion_tokens": 240,
+      "valid_per_second": 17.8545,
+      "seconds_per_1000_valid": 56.01
+    },
+    "9b": {
+      "model": "9b",
+      "mode": "reference",
+      "temperature": 0.0,
+      "max_tokens": 1280,
+      "trials": 1,
+      "first": {
+        "correct": 117,
+        "fp": 3,
+        "fn": 0,
+        "missing_on_wrong": 0,
+        "missing_on_right": 0,
+        "incomplete_questions": 0
+      },
+      "complete_inputs": 120,
+      "changed_on_complete_inputs": null,
+      "failures_by_finish_reason": {},
+      "elapsed_s": 7.779,
+      "calls": 120,
+      "invalid": 0,
+      "completion_tokens": 240,
+      "valid_per_second": 15.4261,
+      "seconds_per_1000_valid": 64.83
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "08b": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+    "filename": "Qwen3.5-0.8B-Q8_0.gguf",
+    "remote": "Qwen3.5-0.8B-Q8_0.gguf",
+    "size": 811843840,
+    "sha256": "0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c"
+  },
+  "2b": {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "filename": "Qwen3.5-2B-Q8_0.gguf",
+    "remote": "Qwen3.5-2B-Q8_0.gguf",
+    "size": 2012012800,
+    "sha256": "1b04acba824817554f4ce23639bc8495ff70453b8fcb047900c731521021f2c1"
+  },
+  "4b": {
+    "repo": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "filename": "Qwen3.5-4B-Q8_0.gguf",
+    "remote": "Qwen3.5-4B-Q8_0.gguf",
+    "size": 4482403488,
+    "sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1"
+  },
+  "9b": {
+    "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "filename": "Qwen3.5-9B-Q8_0.gguf",
+    "remote": "Qwen3.5-9B-Q8_0.gguf",
+    "size": 9527502048,
+    "sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4"
+  },
+  "35b": {
+    "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "filename": "Qwen3.6-35B-A3B-Q8_0.gguf",
+    "remote": "Qwen3.6-35B-A3B-Q8_0.gguf",
+    "size": 36903140320,
+    "sha256": "d1a395809f65a43a13ad119eb4e7acdef1ac6d68120f39902c8ab96e72794a59"
+  },
+  "27b": {
+    "repo": "unsloth/Qwen3.6-27B-GGUF",
+    "revision": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+    "filename": "Qwen3.6-27B-Q8_0.gguf",
+    "remote": "Qwen3.6-27B-Q8_0.gguf",
+    "size": 28595763424,
+    "sha256": "f93f517f38e696d35a1a7df2c0e3155a64f4c4dcd662107a146ae263f7fb14ce"
+  },
+  "38b": {
+    "repo": "unsloth/Qwen3.8-27B-GGUF",
+    "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+    "filename": "Qwen3.8-27B-Q8_0.gguf",
+    "remote": "Qwen3.8-27B-Q8_0.gguf",
+    "size": 29047086048,
+    "sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348"
+  },
+  "ink": {
+    "repo": "unsloth/Inkling-2-Mini-GGUF",
+    "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+    "filename": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+    "remote": "Mainline_Support/Inkling-2-Mini-UD-Q8_K_XL.gguf_file",
+    "size": 22867452896,
+    "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+  }
+}

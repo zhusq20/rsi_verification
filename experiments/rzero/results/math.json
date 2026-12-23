@@ -1,0 +1,43 @@
+{
+  "base": {
+    "size": 500,
+    "upstream_local": {
+      "correct": 289
+    },
+    "mathruler": {
+      "correct": 355
+    },
+    "scorer_disagreements": 72,
+    "exact_boxed_match_rejected_by_upstream_local": 39
+  },
+  "s1": {
+    "size": 500,
+    "upstream_local": {
+      "correct": 286,
+      "right_to_wrong": 18,
+      "wrong_to_right": 15
+    },
+    "mathruler": {
+      "correct": 350,
+      "right_to_wrong": 21,
+      "wrong_to_right": 16
+    },
+    "scorer_disagreements": 72,
+    "exact_boxed_match_rejected_by_upstream_local": 39
+  },
+  "s2": {
+    "size": 500,
+    "upstream_local": {
+      "correct": 287,
+      "right_to_wrong": 20,
+      "wrong_to_right": 21
+    },
+    "mathruler": {
+      "correct": 349,
+      "right_to_wrong": 24,
+      "wrong_to_right": 23
+    },
+    "scorer_disagreements": 68,
+    "exact_boxed_match_rejected_by_upstream_local": 35
+  }
+}

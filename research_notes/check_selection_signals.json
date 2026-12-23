@@ -1,0 +1,51 @@
+{
+  "torch": "2.6.0+cu126",
+  "numpy": "1.23.5",
+  "actor_curator": {
+    "candidates": 2048,
+    "first_256_score": 2,
+    "other_score": 0,
+    "selected": 256,
+    "num_seeds": 128,
+    "mean_selected_from_first_256_by_step": {
+      "25": 31.4921875,
+      "26": 115.6015625
+    }
+  },
+  "sec": {
+    "questions": 48,
+    "answers": 240,
+    "original_pass_count_histogram": {
+      "0": 36,
+      "1": 8,
+      "2": 4
+    },
+    "seed": 42,
+    "originally_all_rejected": 36,
+    "arm_feature": "id",
+    "clean": {
+      "fp": 0,
+      "fn": 0,
+      "nonzero_questions": 12,
+      "nonzero_from_all_rejected": 0,
+      "expected_nonzero_questions": 12,
+      "expected_nonzero_from_all_rejected": 0
+    },
+    "FP-10": {
+      "fp": 26,
+      "fn": 0,
+      "nonzero_questions": 31,
+      "nonzero_from_all_rejected": 19,
+      "expected_nonzero_questions": 26.7372,
+      "expected_nonzero_from_all_rejected": 14.742
+    },
+    "FN-10": {
+      "fp": 0,
+      "fn": 3,
+      "nonzero_questions": 10,
+      "nonzero_from_all_rejected": 0,
+      "expected_nonzero_questions": 11.16,
+      "expected_nonzero_from_all_rejected": 0.0
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "CoVerRL_MATH": {
+    "train": {
+      "path": "runs/tango/datasets/math7500_train.parquet",
+      "sha256": "81df2d58fce0a4bd16dbf03ab4e3d57251ad52cf13a36199807ba66134a2da75",
+      "rows": 7500,
+      "distinct_questions": 7498,
+      "empty_reference_ids": [
+        5341,
+        5343
+      ],
+      "duplicate_question_ids": [
+        [
+          925,
+          959
+        ],
+        [
+          1168,
+          1227
+        ]
+      ],
+      "unique_with_reference": 7496
+    },
+    "eval": {
+      "path": "runs/tango/datasets/test.parquet",
+      "sha256": "21983bb6770599b2fc3a67b532e27fa1e1b1dde43436ad21ee49c9cf0a67d3ba",
+      "rows": 500,
+      "distinct_questions": 500,
+      "empty_reference_ids": [],
+      "duplicate_question_ids": [],
+      "unique_with_reference": 500
+    },
+    "identical_questions_across_splits": 0
+  },
+  "CURE_CodeContests": {
+    "train": {
+      "path": "data/upstream/cure/CodeContests_train.json",
+      "sha256": "f0ab358c7eeebea531e25542f23c3106f99c68756911c553e6bf4a3bd4364d23",
+      "rows": 4529,
+      "distinct_questions": 4529,
+      "missing_solutions": 4529,
+      "test_input_count": {
+        "1": 2,
+        "2": 6,
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "6": 6,
+        "8": 2,
+        "10": 4509
+      },
+      "problems_with_repeated_test_input": 24,
+      "problems_with_test_input_in_examples": 1,
+      "unique_nonexample_test_inputs_per_problem": {
+        "1": 6,
+        "2": 4,
+        "3": 3,
+        "4": 2,
+        "5": 5,
+        "6": 4,
+        "7": 1,
+        "8": 5,
+        "9": 3,
+        "10": 4496
+      }
+    },
+    "eval": {
+      "path": "data/upstream/cure/CodeContests.json",
+      "sha256": "f1a689886de41478573ebc16a6aea9489369ea6fe2fd8095f9ebe438d72ae283",
+      "rows": 239,
+      "distinct_questions": 239,
+      "missing_solutions": 239,
+      "test_input_count": {
+        "9": 1,
+        "10": 238
+      },
+      "problems_with_repeated_test_input": 0,
+      "problems_with_test_input_in_examples": 0,
+      "unique_nonexample_test_inputs_per_problem": {
+        "9": 1,
+        "10": 238
+      }
+    },
+    "identical_questions_across_splits": 0
+  }
+}

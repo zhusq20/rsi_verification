@@ -1,0 +1,7 @@
+% Requires \usepackage{graphicx}. Use the rsi_verification directory as the root.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{research_notes/fixed_judge_01/fixed_judge.pdf}
+  \caption{Impact of additional false-positive (FP) and false-negative (FN) rewards on a Qwen3-1.7B solver trained with a frozen Qwen3.6-35B-A3B judge. Left, MATH-500 accuracy differences from the unmodified judge at the same step. The bars show paired 95\% bootstrap intervals over questions for one training seed. Right, the judge's pre-intervention error rates among decided inputs and the fraction without a verdict by answer correctness. We count each distinct problem and final answer once per step across the five runs and apply the documented label review.}
+  \label{fig:rsi-fixed-judge}
+\end{figure*}

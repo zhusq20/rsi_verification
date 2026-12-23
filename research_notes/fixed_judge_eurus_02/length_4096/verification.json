@@ -1,0 +1,16 @@
+{
+  "checked_cases": [
+    "baseline-175",
+    "fp5-175",
+    "fp10-175",
+    "fn5-175",
+    "fn10-175",
+    "fn10-125"
+  ],
+  "questions_per_case": 500,
+  "graded_outputs": 6000,
+  "original_eval_limit": 1536,
+  "new_eval_limit": 4096,
+  "seed": 42,
+  "checkpoint_digests_match": true
+}

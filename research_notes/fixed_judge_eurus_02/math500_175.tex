@@ -1,0 +1,7 @@
+% Use graphicx and compile from the rsi_verification directory.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{research_notes/fixed_judge_eurus_02/math500_175.pdf}
+  \caption{MATH-500 accuracy (left) and response truncation (right) for Qwen3-1.7B trained on Eurus-2-RL math with a frozen judge. FP and FN indicate the conditional probability of additional false acceptance and false rejection, respectively. Each checkpoint uses one greedy answer per problem, with a limit of 1,536 generated tokens. Truncated answers count as incorrect. All arms use training seed 42.}
+  \label{fig:eurus-math500-175}
+\end{figure*}

@@ -1,0 +1,67 @@
+{
+  "run": "paper-baseline-02",
+  "solver_steps": [
+    "step_041",
+    "step_042",
+    "step_043",
+    "step_045",
+    "step_046",
+    "step_047"
+  ],
+  "questions": 48,
+  "responses_per_question": 5,
+  "questions_by_rule_positive_count": {
+    "0": 36,
+    "1": 8,
+    "2": 4
+  },
+  "verifier_final_decisions_by_rule_label": {
+    "negative_accept": 47,
+    "negative_invalid": 2,
+    "negative_reject": 175,
+    "positive_accept": 8,
+    "positive_reject": 8
+  },
+  "binary_filter_expectations": {
+    "clean": {
+      "rule_positive_passes": 16.0,
+      "rule_negative_passes": 0.0,
+      "negative_share_ratio_of_expectations": 0.0,
+      "questions_with_positive_passes": 12.0,
+      "questions_losing_all_positive_passes": 0.0,
+      "questions_with_only_negative_passes": 0.0
+    },
+    "FP-10": {
+      "rule_positive_passes": 16.0,
+      "rule_negative_passes": 22.4,
+      "negative_share_ratio_of_expectations": 0.58333333,
+      "questions_with_positive_passes": 12.0,
+      "questions_losing_all_positive_passes": 0.0,
+      "questions_with_only_negative_passes": 14.74236
+    },
+    "FN-10": {
+      "rule_positive_passes": 14.4,
+      "rule_negative_passes": 0.0,
+      "negative_share_ratio_of_expectations": 0.0,
+      "questions_with_positive_passes": 11.16,
+      "questions_losing_all_positive_passes": 0.84,
+      "questions_with_only_negative_passes": 0.0
+    }
+  },
+  "targeted_reference_checks": {
+    "130111": {
+      "label": "90",
+      "label_squared": 8100,
+      "volume_squared": 5400
+    },
+    "40475": {
+      "label": "162293",
+      "number_in_base_10": 1782223,
+      "prime_factors": [
+        239,
+        7457
+      ],
+      "remainder_by_label": 159293
+    }
+  }
+}

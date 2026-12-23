@@ -1,0 +1,34 @@
+{
+  "eval_in_distribution": {
+    "games": 140,
+    "passed": 140,
+    "failed": [],
+    "by_type": {
+      "pick_and_place_simple": 35,
+      "look_at_obj_in_light": 13,
+      "pick_two_obj_and_place": 24,
+      "pick_cool_then_place_in_recep": 25,
+      "pick_heat_then_place_in_recep": 16,
+      "pick_clean_then_place_in_recep": 27
+    },
+    "reference_actions": 812,
+    "batch": 16,
+    "seconds": 45.57
+  },
+  "eval_out_of_distribution": {
+    "games": 134,
+    "passed": 134,
+    "failed": [],
+    "by_type": {
+      "pick_and_place_simple": 24,
+      "look_at_obj_in_light": 18,
+      "pick_clean_then_place_in_recep": 31,
+      "pick_heat_then_place_in_recep": 23,
+      "pick_cool_then_place_in_recep": 21,
+      "pick_two_obj_and_place": 17
+    },
+    "reference_actions": 788,
+    "batch": 16,
+    "seconds": 28.4
+  }
+}

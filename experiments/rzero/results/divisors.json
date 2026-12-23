@@ -1,0 +1,16 @@
+{
+  "question": "What is the smallest positive integer \\( n \\) such that \\( n \\) is divisible by exactly 12 different positive integers, and the sum of these 12 divisors is also a perfect square?",
+  "answer": "180",
+  "score": 0.3333333333333333,
+  "results": [
+    "2310",
+    "None",
+    "120",
+    "180",
+    "180",
+    "120",
+    "None",
+    "180",
+    "320"
+  ]
+}

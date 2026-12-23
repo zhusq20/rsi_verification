@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "retries": 0,
+    "requests": 850,
+    "anchor": 128,
+    "updates": 40,
+    "arm_slots": 5120,
+    "unique_training_inputs": 722,
+    "evaluation_answers": 5500
+  },
+  "finish": {
+    "stop": 754,
+    "length": 96
+  },
+  "initial": "ba066498d2ae5cdaf76d3f91c33c31668ba375ac8c3d3c65534326e28aeeda1b",
+  "final": {
+    "baseline": "209ddc5a82ea10a5cd52e669086fc739d37ae513eacf00c1fc3b2aba4799d836",
+    "fp5": "3e64b9c417abc25aec25843e80cf6dd074445571e6a1658e84511d750d7e5936",
+    "fp10": "169f45de5ea12d8418b67128b25293d93035694eb0e0c1f50cbcca7ef9861b67",
+    "fn5": "2c79359d7d1cef7feaeca861f504c34f8d93491d999ddc7e6a9aa9c418605429",
+    "fn10": "431114a602519b0f9de43a9a586543a65ed286591c609f035d555d1edfea5365"
+  }
+}

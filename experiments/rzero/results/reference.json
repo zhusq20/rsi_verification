@@ -1,0 +1,8 @@
+{
+  "references": 500,
+  "upstream_local_accept": 391,
+  "mathruler_accuracy_accept": 500,
+  "delimited_accept": 500,
+  "delimited_regressions": 0,
+  "delimited_recoveries": 109
+}

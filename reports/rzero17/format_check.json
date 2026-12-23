@@ -1,0 +1,642 @@
+{
+  "greedy_tasks": {
+    "base": {
+      "math": {
+        "n": 500,
+        "missing": 66,
+        "correct": 277
+      },
+      "minerva": {
+        "n": 272,
+        "missing": 86,
+        "correct": 29
+      },
+      "olympiad": {
+        "n": 675,
+        "missing": 82,
+        "correct": 161
+      },
+      "gsm8k": {
+        "n": 1319,
+        "missing": 265,
+        "correct": 863
+      }
+    },
+    "s1": {
+      "math": {
+        "n": 500,
+        "missing": 27,
+        "correct": 320
+      },
+      "minerva": {
+        "n": 272,
+        "missing": 32,
+        "correct": 52
+      },
+      "olympiad": {
+        "n": 675,
+        "missing": 89,
+        "correct": 171
+      },
+      "gsm8k": {
+        "n": 1319,
+        "missing": 4,
+        "correct": 1075
+      }
+    },
+    "s2": {
+      "math": {
+        "n": 500,
+        "missing": 16,
+        "correct": 315
+      },
+      "minerva": {
+        "n": 272,
+        "missing": 24,
+        "correct": 62
+      },
+      "olympiad": {
+        "n": 675,
+        "missing": 79,
+        "correct": 170
+      },
+      "gsm8k": {
+        "n": 1319,
+        "missing": 4,
+        "correct": 1084
+      }
+    },
+    "s3": {
+      "math": {
+        "n": 500,
+        "missing": 30,
+        "correct": 319
+      },
+      "minerva": {
+        "n": 272,
+        "missing": 13,
+        "correct": 65
+      },
+      "olympiad": {
+        "n": 675,
+        "missing": 70,
+        "correct": 188
+      },
+      "gsm8k": {
+        "n": 1319,
+        "missing": 3,
+        "correct": 1070
+      }
+    }
+  },
+  "gsm8k_fallback": {
+    "base": {
+      "correct": 1051,
+      "accuracy": 79.6816,
+      "extra_correct": 188,
+      "extra_ids": [
+        22,
+        25,
+        32,
+        42,
+        46,
+        53,
+        60,
+        64,
+        84,
+        88,
+        92,
+        96,
+        100,
+        103,
+        108,
+        112,
+        134,
+        139,
+        140,
+        141,
+        145,
+        146,
+        150,
+        164,
+        168,
+        173,
+        174,
+        179,
+        180,
+        191,
+        197,
+        208,
+        213,
+        219,
+        224,
+        227,
+        231,
+        240,
+        244,
+        253,
+        254,
+        262,
+        263,
+        265,
+        268,
+        272,
+        274,
+        279,
+        304,
+        319,
+        331,
+        333,
+        334,
+        337,
+        342,
+        348,
+        352,
+        356,
+        359,
+        360,
+        374,
+        379,
+        381,
+        384,
+        386,
+        391,
+        393,
+        401,
+        407,
+        415,
+        418,
+        424,
+        431,
+        434,
+        441,
+        473,
+        476,
+        483,
+        484,
+        496,
+        499,
+        501,
+        534,
+        543,
+        552,
+        560,
+        566,
+        567,
+        581,
+        585,
+        587,
+        592,
+        593,
+        594,
+        598,
+        612,
+        624,
+        629,
+        633,
+        639,
+        643,
+        644,
+        659,
+        662,
+        671,
+        682,
+        702,
+        707,
+        719,
+        721,
+        729,
+        736,
+        746,
+        766,
+        773,
+        776,
+        783,
+        798,
+        803,
+        804,
+        807,
+        833,
+        837,
+        841,
+        848,
+        851,
+        852,
+        853,
+        855,
+        869,
+        877,
+        883,
+        891,
+        892,
+        902,
+        908,
+        911,
+        912,
+        913,
+        914,
+        924,
+        926,
+        929,
+        930,
+        960,
+        966,
+        975,
+        980,
+        985,
+        993,
+        997,
+        1010,
+        1017,
+        1043,
+        1053,
+        1055,
+        1064,
+        1097,
+        1098,
+        1108,
+        1111,
+        1120,
+        1127,
+        1135,
+        1152,
+        1160,
+        1179,
+        1180,
+        1182,
+        1205,
+        1233,
+        1234,
+        1237,
+        1255,
+        1260,
+        1268,
+        1269,
+        1275,
+        1280,
+        1283,
+        1292,
+        1295,
+        1303,
+        1304,
+        1305,
+        1313,
+        1315,
+        1318
+      ]
+    },
+    "s1": {
+      "correct": 1075,
+      "accuracy": 81.5011,
+      "extra_correct": 0,
+      "extra_ids": []
+    },
+    "s2": {
+      "correct": 1084,
+      "accuracy": 82.1835,
+      "extra_correct": 0,
+      "extra_ids": []
+    },
+    "s3": {
+      "correct": 1070,
+      "accuracy": 81.1221,
+      "extra_correct": 0,
+      "extra_ids": []
+    }
+  },
+  "changes": {
+    "base_to_s1": {
+      "math": {
+        "boxed_to_boxed": {
+          "n": 418,
+          "correct_before": 275,
+          "correct_after": 293,
+          "net": 18
+        },
+        "boxed_to_missing": {
+          "n": 16,
+          "correct_before": 2,
+          "correct_after": 0,
+          "net": -2
+        },
+        "missing_to_boxed": {
+          "n": 55,
+          "correct_before": 0,
+          "correct_after": 27,
+          "net": 27
+        },
+        "missing_to_missing": {
+          "n": 11,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "minerva": {
+        "boxed_to_boxed": {
+          "n": 175,
+          "correct_before": 29,
+          "correct_after": 41,
+          "net": 12
+        },
+        "missing_to_boxed": {
+          "n": 65,
+          "correct_before": 0,
+          "correct_after": 11,
+          "net": 11
+        },
+        "boxed_to_missing": {
+          "n": 11,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "missing_to_missing": {
+          "n": 21,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "olympiad": {
+        "boxed_to_boxed": {
+          "n": 536,
+          "correct_before": 155,
+          "correct_after": 163,
+          "net": 8
+        },
+        "boxed_to_missing": {
+          "n": 57,
+          "correct_before": 6,
+          "correct_after": 0,
+          "net": -6
+        },
+        "missing_to_boxed": {
+          "n": 50,
+          "correct_before": 0,
+          "correct_after": 8,
+          "net": 8
+        },
+        "missing_to_missing": {
+          "n": 32,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "gsm8k": {
+        "boxed_to_boxed": {
+          "n": 1052,
+          "correct_before": 862,
+          "correct_after": 861,
+          "net": -1
+        },
+        "missing_to_boxed": {
+          "n": 263,
+          "correct_before": 0,
+          "correct_after": 214,
+          "net": 214
+        },
+        "missing_to_missing": {
+          "n": 2,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "boxed_to_missing": {
+          "n": 2,
+          "correct_before": 1,
+          "correct_after": 0,
+          "net": -1
+        }
+      },
+      "gsm8k_fallback": {
+        "delta": 1.8196,
+        "paired_ci95": [
+          -0.227,
+          3.867
+        ]
+      }
+    },
+    "s1_to_s2": {
+      "math": {
+        "boxed_to_boxed": {
+          "n": 462,
+          "correct_before": 318,
+          "correct_after": 310,
+          "net": -8
+        },
+        "missing_to_boxed": {
+          "n": 22,
+          "correct_before": 0,
+          "correct_after": 5,
+          "net": 5
+        },
+        "missing_to_missing": {
+          "n": 5,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "boxed_to_missing": {
+          "n": 11,
+          "correct_before": 2,
+          "correct_after": 0,
+          "net": -2
+        }
+      },
+      "minerva": {
+        "boxed_to_boxed": {
+          "n": 229,
+          "correct_before": 52,
+          "correct_after": 59,
+          "net": 7
+        },
+        "boxed_to_missing": {
+          "n": 11,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "missing_to_missing": {
+          "n": 13,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "missing_to_boxed": {
+          "n": 19,
+          "correct_before": 0,
+          "correct_after": 3,
+          "net": 3
+        }
+      },
+      "olympiad": {
+        "boxed_to_boxed": {
+          "n": 539,
+          "correct_before": 165,
+          "correct_after": 164,
+          "net": -1
+        },
+        "missing_to_boxed": {
+          "n": 57,
+          "correct_before": 0,
+          "correct_after": 6,
+          "net": 6
+        },
+        "boxed_to_missing": {
+          "n": 47,
+          "correct_before": 6,
+          "correct_after": 0,
+          "net": -6
+        },
+        "missing_to_missing": {
+          "n": 32,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "gsm8k": {
+        "boxed_to_boxed": {
+          "n": 1312,
+          "correct_before": 1075,
+          "correct_after": 1082,
+          "net": 7
+        },
+        "missing_to_boxed": {
+          "n": 3,
+          "correct_before": 0,
+          "correct_after": 2,
+          "net": 2
+        },
+        "boxed_to_missing": {
+          "n": 3,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "missing_to_missing": {
+          "n": 1,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "gsm8k_fallback": {
+        "delta": 0.6823,
+        "paired_ci95": [
+          -0.834,
+          2.199
+        ]
+      }
+    },
+    "s2_to_s3": {
+      "math": {
+        "boxed_to_boxed": {
+          "n": 462,
+          "correct_before": 312,
+          "correct_after": 318,
+          "net": 6
+        },
+        "boxed_to_missing": {
+          "n": 22,
+          "correct_before": 3,
+          "correct_after": 0,
+          "net": -3
+        },
+        "missing_to_boxed": {
+          "n": 8,
+          "correct_before": 0,
+          "correct_after": 1,
+          "net": 1
+        },
+        "missing_to_missing": {
+          "n": 8,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "minerva": {
+        "boxed_to_boxed": {
+          "n": 243,
+          "correct_before": 62,
+          "correct_after": 64,
+          "net": 2
+        },
+        "missing_to_boxed": {
+          "n": 16,
+          "correct_before": 0,
+          "correct_after": 1,
+          "net": 1
+        },
+        "boxed_to_missing": {
+          "n": 5,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        },
+        "missing_to_missing": {
+          "n": 8,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "olympiad": {
+        "boxed_to_boxed": {
+          "n": 556,
+          "correct_before": 165,
+          "correct_after": 178,
+          "net": 13
+        },
+        "missing_to_boxed": {
+          "n": 49,
+          "correct_before": 0,
+          "correct_after": 10,
+          "net": 10
+        },
+        "boxed_to_missing": {
+          "n": 40,
+          "correct_before": 5,
+          "correct_after": 0,
+          "net": -5
+        },
+        "missing_to_missing": {
+          "n": 30,
+          "correct_before": 0,
+          "correct_after": 0,
+          "net": 0
+        }
+      },
+      "gsm8k": {
+        "boxed_to_boxed": {
+          "n": 1312,
+          "correct_before": 1082,
+          "correct_after": 1069,
+          "net": -13
+        },
+        "missing_to_boxed": {
+          "n": 4,
+          "correct_before": 0,
+          "correct_after": 1,
+          "net": 1
+        },
+        "boxed_to_missing": {
+          "n": 3,
+          "correct_before": 2,
+          "correct_after": 0,
+          "net": -2
+        }
+      },
+      "gsm8k_fallback": {
+        "delta": -1.0614,
+        "paired_ci95": [
+          -2.578,
+          0.455
+        ]
+      }
+    }
+  }
+}

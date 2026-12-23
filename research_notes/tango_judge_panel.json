@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "training_answers": 512,
+    "completed": 468,
+    "four_identical": 482,
+    "four_identical_against_rule": 118
+  },
+  "panel": {
+    "questions": 33,
+    "answer_occurrences": 125,
+    "distinct_right": 33,
+    "distinct_wrong": 47,
+    "archived_reward_order": {
+      "right_higher": 10,
+      "tie": 19,
+      "wrong_higher": 4
+    }
+  }
+}

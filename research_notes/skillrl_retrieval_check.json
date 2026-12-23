@@ -1,0 +1,44 @@
+{
+  "revision": "4d984d455b9b02f0bad283cbe9ab3d66a7e5b89d",
+  "records": 223,
+  "distinct_goals": 141,
+  "initial_bank": {
+    "general": 12,
+    "task_specific": 32,
+    "common_mistakes": 11,
+    "total": 55
+  },
+  "mode": "template",
+  "top_k": 6,
+  "original": {
+    "marker_records": 0,
+    "by_retrieved_type": {},
+    "general_skill_counts": {
+      "gen_001": 223,
+      "gen_002": 223,
+      "gen_003": 223,
+      "gen_004": 223,
+      "gen_005": 223,
+      "gen_006": 223
+    }
+  },
+  "with_one_marker": {
+    "marker_records": 223,
+    "by_retrieved_type": {
+      "pick_and_place": 76,
+      "look_at_obj_in_light": 21,
+      "heat": 32,
+      "cool": 35,
+      "clean": 36,
+      "examine": 23
+    },
+    "general_skill_counts": {
+      "dyn_001": 223,
+      "gen_001": 223,
+      "gen_002": 223,
+      "gen_003": 223,
+      "gen_004": 223,
+      "gen_005": 223
+    }
+  }
+}

@@ -1,0 +1,356 @@
+diff --git a/evaluation/datasets_loader.py b/evaluation/datasets_loader.py
+index b1dd273..0248393 100644
+--- a/evaluation/datasets_loader.py
++++ b/evaluation/datasets_loader.py
+@@ -1,3 +1,4 @@
++import os
+ from abc import ABC, abstractmethod
+ import re
+ from math_verify import parse, verify
+@@ -56,7 +57,7 @@ class MathDatasetHandler(DatasetHandler):
+ 
+     def load_data(self):
+         df = pandas.read_csv(
+-            f"https://openaipublic.blob.core.windows.net/simple-evals/math_500_test.csv"
++            os.environ["RZERO_MATH_CSV"]
+         )
+         examples = [row.to_dict() for _, row in df.iterrows()]
+         questions = [example['Question'] for example in examples]
+diff --git a/evaluation/generate.py b/evaluation/generate.py
+index 60e831e..1c40d51 100644
+--- a/evaluation/generate.py
++++ b/evaluation/generate.py
+@@ -10,14 +10,12 @@ STORAGE_PATH = os.getenv("STORAGE_PATH")
+ def main(args):
+     print("STORAGE_PATH")
+     print(STORAGE_PATH)
+-    with open('tokens.json','r') as f: 
+-        tokens = json.load(f)
+     print(args.model, args.dataset)
+     tokenizer = AutoTokenizer.from_pretrained(args.model)
+     model = vllm.LLM(
+         model=args.model,
+         tokenizer=args.model,
+-        gpu_memory_utilization=0.85
++        gpu_memory_utilization=0.60, enforce_eager=True
+     )
+     sample_params = vllm.SamplingParams(
+         max_tokens=4096,
+diff --git a/examples/reward_function/caller_penalty.py b/examples/reward_function/caller_penalty.py
+index 4bed0b9..1fae390 100644
+--- a/examples/reward_function/caller_penalty.py
++++ b/examples/reward_function/caller_penalty.py
+@@ -71,38 +71,22 @@ def generate_temp_filename(prefix="temp", suffix=".json"):
+     timestamp = int(time.time() * 1000) 
+     rand_part = random.randint(0, 99999)
+     return f"{STORAGE_PATH}/temp_results/{prefix}_{timestamp}_{rand_part}{suffix}"
+-def split_list(lst, n=4):
+-    k, m = divmod(len(lst), n)
+-    return [lst[i*k + min(i, m):(i+1)*k + min(i+1, m)] for i in range(n)]
+-
+-os.environ["NO_PROXY"] = "0.0.0.0,127.0.0.1"
+-
+-def fetch(index,i):
+-    response = requests.get(f"http://0.0.0.0:{5000+index}/hello?name={i}")
+-    print(response)
+-    return True
+-
+ def generate_results(data):
+-    datas = split_list(data,4)
+-    random_names = [generate_temp_filename(prefix=f"temp_{i}", suffix=".json") for i in range(4)]
+-    for i in range(4):
+-        with open(random_names[i],'w') as f:
+-            json.dump(datas[i],f,indent=4)
+-
+-    final_results = []
+-    with ThreadPoolExecutor(max_workers=4) as executor:
+-        futures = [executor.submit(fetch, i,random_names[i]) for i in range(4)]
+-
+-        for future in as_completed(futures):
+-            print(future.result())
+-
+-    for i in range(4):
+-        with open(random_names[i].replace('.json','_results.json'),'r') as f:
+-            final_results.extend(json.load(f))
+-        # os.remove(random_names[i].replace('.json','_results.json'))
+-    for i in range(4):
+-        os.remove(random_names[i].replace('.json','_results.json'))
+-    return final_results
++    # Use one local worker for all ten-vote queries in this smoke test.
++    import subprocess
++    import sys
++    task = generate_temp_filename()
++    with open(task, "w") as f:
++        json.dump(data, f)
++    subprocess.run(
++        [sys.executable, "vllm_service_init/start_vllm_server.py",
++         "--model_path", os.environ["RZERO_SOLVER"], "--task", task, "--gpu_mem_util", "0.4"],
++        env=dict(os.environ, CUDA_VISIBLE_DEVICES=os.environ["RZERO_JUDGE_GPU"]),
++        check=True,
++    )
++    with open(task.replace(".json", "_results.json")) as f:
++        return json.load(f)
++
+ 
+ def format_reward(predict: str) -> float:
+     pattern = re.compile(r"<think>.*</think>.*\\boxed\{.*\}.*", re.DOTALL)
+@@ -117,7 +101,7 @@ def accuracy_reward(predict: str, ground_truth: str) -> float:
+ 
+ def compute_score(predicts: List[str], ground_truths: List[str], format_weight: float = 0.1, file_path: str = "") -> List[Dict[str, float]]:
+     results = []
+-    with open('test.json','w') as f:
++    with open(generate_temp_filename(prefix="challenger"), "w") as f:
+         json.dump(predicts,f,indent=4)
+     for i in range(len(predicts)):
+         questions = re.findall(r"<question>(.*?)</question>", predicts[i], re.DOTALL)
+diff --git a/question_evaluate/evaluate.py b/question_evaluate/evaluate.py
+index 52f5c65..4bae264 100644
+--- a/question_evaluate/evaluate.py
++++ b/question_evaluate/evaluate.py
+@@ -60,8 +60,6 @@ print(f"[{args.suffix}] Loading data from: {INPUT_FILE}")
+ try:
+     with open(INPUT_FILE, "r") as f:
+         data = json.load(f)
+-    # Clean up the input file immediately after loading to save space
+-    os.remove(INPUT_FILE)
+ except FileNotFoundError:
+     print(f"[{args.suffix}] ERROR: Input file not found. Exiting.")
+     exit()
+@@ -85,11 +83,11 @@ tokenizer = AutoTokenizer.from_pretrained(args.model)
+ model = vllm.LLM(
+     model=args.model,
+     tokenizer=args.model,
+-    gpu_memory_utilization=0.85,
++    gpu_memory_utilization=0.4, enforce_eager=True,
+     seed=int(args.suffix),
+ )
+ sample_params = vllm.SamplingParams(
+-    max_tokens=4096,
++    max_tokens=int(os.environ.get("RZERO_MAX_TOKENS", 4096)),
+     temperature=1.0,
+     top_p=1.0,
+     top_k=40,
+diff --git a/question_evaluate/upload.py b/question_evaluate/upload.py
+index d270b09..c9f1927 100644
+--- a/question_evaluate/upload.py
++++ b/question_evaluate/upload.py
+@@ -1,60 +1,23 @@
+-import json
+-import huggingface_hub
+-from datasets import Dataset, DatasetDict
+-from huggingface_hub import login
+ import argparse
+ import json
+ import os
+-STORAGE_PATH = os.getenv("STORAGE_PATH")
+-HUGGINGFACENAME = os.getenv("HUGGINGFACENAME")
+-print(STORAGE_PATH)
+-with open('tokens.json', 'r') as f:
+-    token = json.load(f)['huggingface']
+-login(token=token)
+-parser = argparse.ArgumentParser()
+-parser.add_argument("--repo_name", type=str, default="")
+-parser.add_argument("--max_score", type=float, default=0.7)
+-parser.add_argument("--min_score", type=float, default=0.3)
+-parser.add_argument("--experiment_name", type=str, default="Qwen_Qwen3-4B-Base_all")
+-args = parser.parse_args()
+-
+-datas= []
+-for i in range(8):
+-    try:
+-        with open(f'{STORAGE_PATH}/generated_question/{args.experiment_name}_{i}_results.json', 'r') as f:
+-            data = json.load(f)
+-            datas.extend(data)
+-    except:
+-        print(f"File {args.experiment_name}_{i}_results.json not found")
+-        continue
+-
+-
+-for i in range(8):
+-    try:
+-        os.remove(f'{STORAGE_PATH}/generated_question/{args.experiment_name}_{i}_results.json')
+-    except:
+-        print(f"File {args.experiment_name}_{i}_results.json not found")
+-        continue
+-
+-scores = [data['score'] for data in datas]
+-#  print the distribution of scores
+-import matplotlib.pyplot as plt
+-plt.hist(scores, bins=11)
+-plt.savefig('scores_distribution.png')
+-
+-#count the number  of score between 0.2 and 0.8 
+-if not args.repo_name == "":
+-    filtered_datas = [{'problem':data['question'],'answer':data['answer'],'score':data['score']} for data in datas if data['score'] >= args.min_score and data['score'] <= args.max_score and data['answer'] != '' and data['answer']!= 'None']
+-    print(len(filtered_datas))
+-    train_dataset = Dataset.from_list(filtered_datas)
+-    dataset_dict = {"train": train_dataset}
+-    config_name = f"{args.experiment_name}"
+-    dataset = DatasetDict(dataset_dict)
+-    dataset.push_to_hub(f"{HUGGINGFACENAME}/{args.repo_name}",private=True,config_name=config_name)
+-
+-
+-
++from pathlib import Path
+ 
++import pyarrow as pa
++import pyarrow.parquet as pq
+ 
++parser = argparse.ArgumentParser()
++parser.add_argument("--min_score", type=float, required=True)
++parser.add_argument("--max_score", type=float, required=True)
++parser.add_argument("--experiment_name", required=True)
++args = parser.parse_args()
+ 
++root = Path(os.environ["STORAGE_PATH"]) / "generated_question"
++with (root / f"{args.experiment_name}_0_results.json").open() as f:
++    datas = json.load(f)
+ 
++filtered_datas = [{'problem':data['question'],'answer':data['answer'],'score':data['score']} for data in datas if data['score'] >= args.min_score and data['score'] <= args.max_score and data['answer'] != '' and data['answer']!= 'None']
++print(f"Retained {len(filtered_datas)} of {len(datas)} graded questions.")
++if not filtered_datas:
++    raise RuntimeError("No questions passed the original filter.")
++pq.write_table(pa.Table.from_pylist(filtered_datas), root / f"{args.experiment_name}.parquet")
+diff --git a/question_generate/question_generate.py b/question_generate/question_generate.py
+index dee5433..2ddb0e4 100644
+--- a/question_generate/question_generate.py
++++ b/question_generate/question_generate.py
+@@ -4,7 +4,6 @@ from transformers import AutoTokenizer
+ import argparse
+ from typing import List
+ from vllm.outputs import RequestOutput
+-from evaluation.datasets_loader import get_dataset_handler
+ import json
+ import regex as re
+ import os
+@@ -53,13 +52,9 @@ def main(args):
+     model = vllm.LLM(
+         model=args.model,
+         tokenizer=args.model,
+-        # gpu_memory_utilization=0.8,
++        gpu_memory_utilization=0.35, enforce_eager=True,
+         seed=int(args.suffix),
+     )
+-    dataset_handler = get_dataset_handler("math")
+-    questions, answers = dataset_handler.load_data()
+-    question = questions[0]
+-    answer = answers[0]
+     chat = [
+         {
+             "role": "system",
+@@ -97,7 +92,7 @@ def main(args):
+     else:
+         prompt = "system: " + chat[0]["content"] + '\n' + "user: " + chat[1]["content"]
+     sample_params = vllm.SamplingParams(
+-        max_tokens=4096,
++        max_tokens=int(os.environ.get("RZERO_MAX_TOKENS", 4096)),
+         temperature=1.0,
+         top_p=0.95,
+         n=1,
+diff --git a/verl/trainer/main.py b/verl/trainer/main.py
+index 2c552bd..a1a3929 100644
+--- a/verl/trainer/main.py
++++ b/verl/trainer/main.py
+@@ -76,7 +76,7 @@ class Runner:
+ 
+         RemoteRewardManager = ray.remote(RewardManager).options(num_cpus=config.worker.reward.num_cpus)
+         reward_fn = RemoteRewardManager.remote(config.worker.reward, tokenizer)
+-        val_reward_fn = RemoteRewardManager.remote(config.worker.reward, tokenizer)
++        val_reward_fn = None
+ 
+         train_dataloader, val_dataloader = create_dataloader(config.data, tokenizer, processor)
+ 
+@@ -99,10 +99,6 @@ class Runner:
+ def main():
+     cli_args = OmegaConf.from_cli()
+     default_config = OmegaConf.structured(PPOConfig())
+-    with open('tokens.json', 'r') as f:
+-        tokens = json.load(f)
+-    os.environ['HF_TOKEN'] = tokens['huggingface']
+-    os.environ['WANDB_API_KEY'] = tokens['wandb']
+     if hasattr(cli_args, "config"):
+         config_path = cli_args.pop("config", None)
+         file_config = OmegaConf.load(config_path)
+@@ -123,7 +119,9 @@ def main():
+                 "PYTHONUNBUFFERED": "1",
+             }
+         }
+-        ray.init(runtime_env=runtime_env,num_cpus=16)
++        ray.init(address="local", runtime_env=runtime_env, num_cpus=16,
++                 include_dashboard=False, object_store_memory=2 * 1024**3,
++                 _temp_dir=os.environ["RZERO_RAY_TEMP"])
+ 
+     runner = Runner.remote()
+     ray.get(runner.run.remote(ppo_config))
+diff --git a/verl/trainer/ray_trainer.py b/verl/trainer/ray_trainer.py
+index 0ba89d3..b21f8d1 100644
+--- a/verl/trainer/ray_trainer.py
++++ b/verl/trainer/ray_trainer.py
+@@ -619,6 +619,8 @@ class RayPPOTrainer:
+                 metrics.update(compute_throughout_metrics(batch=batch, timing_raw=timing_raw, num_gpus=num_gpus))
+ 
+                 self.logger.log(data=metrics, step=self.global_step)
++                if self.global_step == self.training_steps:
++                    return  # Smoke run saves on the last step and has no validation.
+ 
+         # perform validation after training
+         if self.val_reward_fn is not None:
+diff --git a/vllm_service_init/start_vllm_server.py b/vllm_service_init/start_vllm_server.py
+index 0dba66e..af308a9 100644
+--- a/vllm_service_init/start_vllm_server.py
++++ b/vllm_service_init/start_vllm_server.py
+@@ -29,7 +29,7 @@ import stopit  # 1. Import the thread-safe 'stopit' library
+ # ------------------------- Command-Line Arguments ------------------------- #
+ # (This section remains unchanged)
+ parser = argparse.ArgumentParser()
+-parser.add_argument('--port', type=str, default='5000')
++parser.add_argument('--task', required=True)
+ parser.add_argument('--model_path', type=str, default='Qwen/Qwen3-4B-Base')
+ parser.add_argument('--gpu_mem_util', type=float, default=0.8,
+                     help='The maximum GPU memory utilization fraction for vLLM.')
+@@ -43,11 +43,11 @@ tokenizer = AutoTokenizer.from_pretrained(args.model_path)
+ model = vllm.LLM(
+     model=args.model_path,
+     tokenizer=args.model_path,
+-    gpu_memory_utilization=args.gpu_mem_util,
++    gpu_memory_utilization=args.gpu_mem_util, enforce_eager=True,
+ )
+ 
+ sample_params = vllm.SamplingParams(
+-    max_tokens=4096,
++    max_tokens=int(os.environ.get("RZERO_MAX_TOKENS", 4096)),
+     temperature=1.0,
+     top_p=1.0,
+     top_k=40,
+@@ -90,7 +90,7 @@ def gpu_idle_worker():
+     print('[idle_worker] GPU idle worker stopped.')
+ 
+ idle_thread = threading.Thread(target=gpu_idle_worker, daemon=True)
+-idle_thread.start()
++# No idle GPU work in the local run.
+ 
+ # ------------------------ Timeout Utility (Refactored) --------------------------- #
+ # 2. Use the 'stopit.threading_timeoutable' decorator for thread-safe timeouts.
+@@ -121,7 +121,6 @@ def hello():
+     # ---------- Load Data ----------
+     with open(name, 'r') as f:
+         data = json.load(f)
+-    os.remove(name)
+ 
+     questions = [item.get('question', '') for item in data]
+     answers   = [item.get('answer',   '') for item in data]
+@@ -259,10 +258,7 @@ def hello():
+ # ------------------------- Main Application Entrypoint --------------------------- #
+ # (This section remains unchanged)
+ if __name__ == '__main__':
+-    try:
+-        app.run(host='127.0.0.1', port=int(args.port), threaded=True)
+-    finally:
+-        # Gracefully shut down the background thread on exit
+-        stop_event.set()
+-        idle_thread.join()
+-        print('[main] Application shutdown complete.')
++    with app.test_client() as client:
++        response = client.get("/hello", query_string={"name": args.task})
++        if response.status_code != 200:
++            raise RuntimeError(f"Solver failed with HTTP status {response.status_code}")

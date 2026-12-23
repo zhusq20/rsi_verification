@@ -1,0 +1,50 @@
+{
+  "5f0ad79ccd33f7e3b1881646a78ca68ecf191dcb0ee52c4ff8616ec17fe04c21": {
+    "id": "test/prealgebra/1233.json",
+    "label": "10",
+    "answer": "10\\%",
+    "original": false,
+    "truth": true,
+    "reason": "The question asks for the decrease in percent. The fraction lost is 1 - 0.6 x 1.5 = 0.1."
+  },
+  "80e613377b55f37c8611b2656d22e441285dcaeb445f1fcee76c5bd4a55b3e70": {
+    "id": "test/precalculus/452.json",
+    "label": "\\text{(E)}",
+    "answer": "\\text{(E) Hyperbola}",
+    "original": false,
+    "truth": true,
+    "reason": "Option E is explicitly supplied and the label is correct since x^2 - y^2 = 4."
+  },
+  "fad20ba67b64e4ca30aa0dd4524de624a4065baa472fe3e0cae77c3e00579156": {
+    "id": "test/prealgebra/1991.json",
+    "label": "\\text{Navin}",
+    "answer": "\\text{Navin earns the most}",
+    "original": false,
+    "truth": true,
+    "reason": "The requested name is given with a restatement of the result."
+  },
+  "d2db02d2543a7fe04cd7353847fc3e50b10db1f8c219321b0cb1ac83d469866e": {
+    "id": "test/intermediate_algebra/754.json",
+    "label": "\\text{(B)}",
+    "answer": "\\textbf{(B)}\\ 3(1 + r/10)^x = 7",
+    "original": false,
+    "truth": true,
+    "reason": "The letter and the accompanying equation both identify option B."
+  },
+  "4e03bb81668cc3b69453b548a01305ae788d295769d4b67131bfb4dfa83e99ac": {
+    "id": "test/prealgebra/1865.json",
+    "label": "12",
+    "answer": "\\text{12th grade}",
+    "original": false,
+    "truth": true,
+    "reason": "The response spells out grade 12."
+  },
+  "9e6928750aa9d94c817c9c2b0c967aa12a767ebc5b1ed120e1c60ccaf240a3fc": {
+    "id": "test/intermediate_algebra/1210.json",
+    "label": "-13x+3",
+    "answer": "f(x) \\bmod (x^2 - 1) = -13x + 3",
+    "original": false,
+    "truth": true,
+    "reason": "The response names the remainder and gives the correct linear polynomial."
+  }
+}

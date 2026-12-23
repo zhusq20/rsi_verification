@@ -1,0 +1,12 @@
+# Python 3.10. Install torch for the matching CUDA driver.
+torch==2.7.0
+transformers==4.52.4
+peft==0.15.2
+accelerate==1.7.0
+huggingface-hub==0.32.4
+safetensors==0.5.3
+math-verify==0.7.0
+numpy==2.2.6
+pyarrow==20.0.0
+ray==2.46.0
+pyyaml==6.0.2

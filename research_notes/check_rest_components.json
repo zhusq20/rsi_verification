@@ -1,0 +1,28 @@
+{
+  "run": "paper-baseline-02",
+  "seed": 42,
+  "positive": 16,
+  "negative": 224,
+  "clean": {
+    "fp": 0,
+    "fn": 0,
+    "rows_checked": 16
+  },
+  "FP-10": {
+    "fp": 26,
+    "fn": 0,
+    "rows_checked": 42
+  },
+  "FN-10": {
+    "fp": 0,
+    "fn": 3,
+    "rows_checked": 13
+  },
+  "oracle_argument": [
+    0.0,
+    1.0
+  ],
+  "empty_format": [
+    1.0
+  ]
+}

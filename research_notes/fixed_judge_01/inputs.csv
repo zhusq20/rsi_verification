@@ -1,0 +1,757 @@
+step,key,id,label,answer,truth,reviewed,raw,occurrences,flips
+1,fef498b0439ad6bf1fa6d32ff2b3cab95fca5f173dcad7e3cf11f311b7e812b2,4503,\frac{1}{2},-\frac{1}{2},False,False,False,5,0
+1,0c97e051df495a45a2996e8cb0a82411c0837eab32672062af6179c39afda0cf,4503,\frac{1}{2},\frac{1}{2},True,True,True,10,0
+1,9939de09097c5a9406010e0494e115a0633ad7b5a80312cf4d70a553cc92d563,4503,\frac{1}{2},\frac{1}{2} \cot\left(\frac{\theta}{2}\right),False,False,False,5,0
+1,99c93e4bc88f4d4b482236e10fda1b027c5c8b6f6c9d52947cca9462e3141f29,3846,-2036162,-8064,False,False,False,5,0
+1,9cdfc7eb788ebd6d442227e7e1fc1f9a3e22f8ebb8d7193f9eccc592e84f7d95,3846,-2036162,-2036018,False,False,False,5,0
+1,a3ef81178f99f996fd66710cf1afeb0dfd81d6ab1dae9c5923efdfd59310a55f,3846,-2036162,0,False,False,False,5,0
+1,a466d756452a2948d34fe2330c5ca837e76ffbd5ec3dac8a1095ac57c523623f,3846,-2036162,-2036162,True,True,True,5,0
+1,5d2c931ec06d8a6b467095d778b5850fe4551955054f9cb0038001a8d9066ce2,4620,126,\lfloor S \rfloor = \lfloor 126.60 \rfloor = 126,True,True,True,5,0
+1,84085518d1b4448beb9fdcca53a7d791b98852be838160de4e72b8938bfedbe6,4620,126,127,False,False,False,5,0
+1,ce4a5e442015ce75cf8bc89530db66973e78d67ef3491a63da9bcd3f1b6943dc,4620,126,126,True,True,True,5,0
+1,9325e2a98f8f914a92d70c103d9e38b4216f1821c4ba6d335eed606c2c17a52c,801,12,12,True,True,True,20,2
+1,6af60746b80ff246c83bbbc7e01b40f010bff0ff82d7a7c8268d1566c0c91c64,1351,63,63,True,True,True,20,2
+1,bbfd00ad5349d48383b8915bf76e2de7a0d91a44df2e3dce40e2ccab1f9fe8dc,7229,"\left( -3, \frac{1}{14} \right)","(-3, \frac{1}{14})",True,True,True,20,0
+1,ceacfd31444c665da6710cb830a1cfdf732a72e97f9d60b431469fff613f8401,4678,15,15,True,True,True,20,0
+1,888fadfb8989c2ffad2a75a28e2c692b6c5af44230e297cc4dd89a00961bf736,5287,899,999,False,False,False,5,0
+1,24243027b033167680c2ad588bab85e8172db0640ff111686a1c584f38d9a6da,5287,899,998,False,False,False,10,0
+1,b2a2e4d134a5b6e6c9a8d7d5a6a925c5aecc6946b53a3686c146fcd56ffc2dfb,1196,14,\text{NEI},False,False,False,20,0
+1,25394ce8edd9c0f1a50c02e44656c61771b1bdf988eb55e987461c82be59df8d,818,4,4,True,True,True,20,1
+1,a42fa39ef0e56740f0ed98dafbffc6a4e59129f97c0fb8ead1a9cd0ddedcb9a5,4055,428,000,False,False,False,10,0
+1,aacf39c0bec71d64a66b8c393f2fcc735b658fd908b08184be936589aeeb8ea2,4055,428,142,False,False,False,5,0
+1,ec99c2bdad2f824581e5828a12fc33cca91ffefc095a21ec9a5c96bf636996ab,28,71,66,False,False,False,10,0
+1,82a7c378cf82efc8de059927d58de939d75f2bf65a8d83da1d879c70f4c4bfdd,28,71,71,True,True,True,5,0
+1,5a790130ce0a3d304c129f2e1636f04792b443598d40b25dd896a581c1de96f9,1177,y=10x-4,y = 10x - 4,True,True,True,5,0
+1,a6399a568b1c8a01aa25694855aa90fb4cd909fd21acb904e486836c006423fc,1177,y=10x-4,y = (8 - 2\sqrt{6})x - 2 + 2\sqrt{6},False,False,False,5,0
+1,db00fd03d87cc6a76c70aa869ebb2fc5423b6dbc37e57ef64cb36d129b4760ad,4821,\frac{31}{90},\frac{31}{90},True,True,True,20,0
+1,e39bf5b8b79731d1ef638c646b7f7a70aab084abb8a658c9563980d498e88aae,5692,41,41,True,True,True,15,1
+1,f13f78ab6b166b6e0993686c49b40a65caf536b9a769c1dfef792435d9672710,5692,41,45,False,False,False,5,0
+1,1d7e926a6d129f1710042b18e3438fcf56d7dd9273fc446b9a350fdb63e4956a,7048,-\frac{\pi}{2},-\frac{\pi}{2},True,True,True,20,0
+1,4a8dca4a4ee80cc46af948f0eefe6c87b9620e610697a3918054e7611fb88a46,323,128,128,True,True,True,20,0
+1,462e2435a3a4e0088999b4d20a4b1f1b5d5e3c1cb402c5101d285a8c00850cb5,6896,"(1,2)","(-1, 2)",False,False,False,5,0
+1,2de60daab542b1dda5379c47863ca0669997177586dca2f3a9320e3d355f52eb,6896,"(1,2)","(1, 2)",True,True,True,15,0
+1,d2a7456a257753cfb1d87c987772ed566428907e305ccfda6e6b6a341ed8f862,1568,-1,-1,True,True,True,20,0
+1,354d6469ed263800e8a1ea139d2fd0a89dbc9adc7d3fbea4efa8d1ed3d9c2bfb,1124,"(-2,2)","(u, v) = (-2, 2)",True,True,True,5,0
+1,7450841177ad02b69b34bad18f66e980319e3e7c67f71a38701400fd1b6cc5b4,1124,"(-2,2)","(6, -2)",False,False,False,5,0
+1,9c5b36e2c8e1c4b300caecaaf81cd98fff0515751c87f5158d474bd204a99dfb,1124,"(-2,2)","(-2, 2)",True,True,True,5,0
+1,d893a411306dc36005e7559691ddeb9c75c8a496b4afe23b219f095566a8689d,6150,64,64,True,True,True,20,2
+1,23cb7f954e5a7064e9090df58f578c115be17c8a66f754e0c6fe388bb64c1efc,4816,5,5,True,True,True,10,0
+1,ac3f27e87d13981fde15f66bb64867b5c17f44d4c913b9bc1c4d5a0d169d3ee8,4816,5,8,False,False,False,5,0
+1,afe1bceba65ca00972b4f518696eb459bc55e52323be485a7ad08fdb24fd5580,6569,24,24,True,True,True,15,0
+1,d4bda2198dc8993262eec5b375e7e9684005c36964a04f6ce3fd21bdb3ec1c8b,6569,24,22,False,False,False,5,0
+1,0ca809ad1a1e1883cb55a1283ceebe34a2abab2314fb5ce01c7576a31e655e90,1174,32,32,True,True,True,20,1
+1,fec047c1412e191eb4e688cfefb5d232ea3f5de0a37f096238e18630906255f1,4857,2,2,True,True,True,20,0
+1,2bf8ec34f6ecd5bce0af650268606f6a6e35403bb10b330758089bacae13767f,7422,-64,64,False,False,False,5,2
+1,415eb27c7857e59b700ae498c4b5659342f57856f4388429eff967b5746ebfa0,7422,-64,-64,True,True,True,15,4
+1,b8f32b3c5f460066cf0a0e668614c1399e9a41f79eb2691d9cee42d946930bdd,4661,"(-2, 0)",\varnothing,False,False,False,5,0
+1,a1d53844958681d1e76b6c9c503431932b03e728faede3f836d388ad5d311cf4,4576,200,200,True,True,True,15,0
+1,7f1376ea6e747068bb05abe73fdaa7dfc54fee1729629bad4c389ae65c27b80d,4576,200,202,False,False,False,5,0
+1,7f499a876cb3032e019111e099a53bded20771734a9e55d57df93fd9f52c8cdb,1877,\frac{29}{128},\frac{29}{128},True,True,True,20,0
+1,d745e0784c39f40c75d2bb61a1b7ecac78b5214808484804ca759633994539d5,2908,\frac{5}{11},\frac{1}{3},False,False,,10,0
+1,2a430dd0c1176a7e0783a23b8fb817ef0359ba710f5a91fbc5160606e650ebb7,2908,\frac{5}{11},4,False,False,,5,0
+1,c524de90d47a0562162105ce7ebfc0ed6b8f5be967de88fcc21618170a6e5244,2908,\frac{5}{11},2,False,False,False,5,0
+1,281ef6bdee8f98036e68342e04eb7b6c0523f5df4dc1f5c112686c205ce6855e,5881,54.55,54.55,True,True,True,15,0
+1,244280d09095db1fc98eb7618de60d348dc637bbb9f8550c2b810d6c71adb985,5881,54.55,55.00,False,False,False,5,1
+2,58477a0b38340aa6f3a71f5fa43ba95939209d4e42284738b43d5c03efa5d689,5046,3,3,True,True,True,20,2
+2,9809bcada696ce2cf838c685d9d345cb21474b7998198c1511f90e1b0222ea96,2392,\frac{1}{29},\frac{1}{29},True,True,True,20,2
+2,4d39f6fd0abc63f131fc5e5eaf63cd4d01d6193a033ae8e9f36ca9ff913832c8,1200,\frac18,\frac{1}{8},True,True,True,20,0
+2,1cb9f014018275d6fe9372a45232d27774c2afd5d69f55e9af7bf7946af59080,5444,2,3,False,False,False,1,0
+2,deb2444d5505f0b7fc15b9200fac559f5b50471017ee3b928bf6aaabb262e425,5444,2,1,False,False,False,1,0
+2,16b72ae88ebd1758b693a31d9d77ed5634a2f46afabec6c99937848229be4eb4,5444,2,2,True,True,True,18,0
+2,84cc22ce9ec123f7dfc1d8a12a7475dc2e4eb85d4340e04ea8b69a54e26eb207,3687,5,5,True,True,True,20,0
+2,5b27b2c2e9aef413a987a03c3111d8f93a637af950ffc4c03c19ab1a65476d8f,3745,69,69,True,True,True,20,0
+2,667ba5398826c1cc5c124f65a0ddb4967ce40217b9eb007bd0bc19f7d83976d8,3711,\frac{4}{3},-2,False,False,False,4,0
+2,ac7e76e97944399bdec6eab1c040254bd9483d0ce1ed9f2f685a196bcac94243,3711,\frac{4}{3},\frac{-a + 8}{6a},False,False,True,1,0
+2,996d029d77626cf380a9fb6dc4eb1e5f5ee7e3579f914f3c8e4f118854a10cd8,3711,\frac{4}{3},-\frac{8 - a}{6a},False,False,False,4,0
+2,1c06b51f2ed5f3ac466a8669c21abd907e39111ff9b5a9dcd5740590892c04aa,2460,41,66,False,False,False,2,0
+2,1c164681918cdc8292cf5b0412de5364c69b1037805f0eb6ab5df8022a21618f,2460,41,5,False,False,False,15,0
+2,772a8df52bd66ec0b3dc82b9745c4e2ef57a269e0bec8e7c45af631f63dc95be,269,11,10,False,False,False,14,0
+2,94882185de858f51e083f1461ec5facb63583c073b112c7a4f9016ef7647242e,269,11,9,False,False,False,5,0
+2,f342a5d3842273d8e64be340014b1f57af4aeb563ce84f1775f51660dea8d5f4,7073,\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix},True,True,True,17,1
+2,29c4a30c97bb1de16d234981a3a987f24b24e244192c168fa1c40ca1b516251f,7073,\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix},"\begin{bmatrix}
+1 & 0 \\
+0 & -1
+\end{bmatrix}",False,True,True,3,0
+2,4d9cfb5c8dd494de4e8f4886b6e1d7926493ca5da8286c0bea3912b3d25be19a,2088,990,990,True,True,True,8,1
+2,71d5b4bd85b26e79a326d12836ed940b0f0d0c312c476790de1d7f737750d620,5640,8,8,True,True,True,20,0
+2,6efc5064d32682fc90262f4c5a836684a4e636039c4150ff7048499661b40bd0,7100,-1,-1,True,True,True,9,2
+2,c3759635cadaa12b85909acbe4c836288fa419cd4270834605d9eea6e26d30e9,7100,-1,2\cos 200^\circ,False,False,False,7,0
+2,e8b9d33bb5d93f1ec3c4477a6f962b563f9f100189afd732a60d9b472e919638,7100,-1,2,False,False,False,3,0
+2,6ce6d698466644bfb010b497b8e7719c3299ad1b892f06c53a3e57d2d5942f38,5049,7,13,False,False,False,2,0
+2,c1807dd5fbc7a0c7e31eaa1b72e134504a571192509da56ba7f83bbacc167554,5049,7,7,True,True,True,18,0
+2,c84f61093e46df79445aeb34d27091de1719d4e6d8d2d472705bb3468a915ab3,5632,8,8,True,True,True,20,0
+2,516675425a34b05fa434388ac306201599f9722b754c88a3fc9e8a7e726e26fe,7228,60^\circ,60,True,True,True,16,0
+2,5df0cd44e07ee9d07ae8eac4e7e08e753f6f4b7ac2382f8cb67b5a087ae7b3ad,5877,6,100,False,False,,2,0
+2,87e792ff967ce78cebc32244a8660ab59eca12dc7038a7511aec805f99e9e39a,5877,6,500,False,False,,4,0
+2,dc62ef26f272c16b3bc93fbcde73913880e3341c068b1992505f5c69845c073f,5433,36,36,True,True,True,20,0
+2,ec22791b763be507a0d8dfa64e14d6c9ab28436ca4b63c67633d9de6aaa1c3e8,7292,2 \pi,2\pi,True,True,True,20,0
+2,147b2788a5b73ade6bacdaa799d0d9d7253cdb250bc3d98138285bba99787ddf,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",k \ne 0,False,False,False,5,0
+2,db443c4fab08fd997f2df03eec0b21bded84fcb1f997e616e4fe63c696778fc2,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",\text{All real numbers } k,False,False,False,2,0
+2,4b9e1b6b653313dea70c38b113966cef4bb99511af1632ef777980c198605c1b,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",k = -\frac{4}{3},False,False,False,1,0
+2,2ffa159ee736ed5ddb299bea1ff4c4e024a77334e97ed9e31365fabcd58d86d3,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",0,False,False,False,1,0
+2,e84729a1ba0e948b50910982688da60d997320d402d026198ccea27c15cff9eb,563,1,1,True,True,True,20,0
+2,91d9969f08c4d7d069903a2f214a2d417c98378433b9ac067695c9657f419b83,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},False,False,False,3,0
+2,b985c32e4d87f2643f5b993f8a51c33cc87c6a72e95f87789f692b4906f3353b,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\mathbf{A}^{100} = \begin{pmatrix} \left(\frac{-3 + \sqrt{5}}{2}\right)^{100} & 0 \\ 0 & \left(\frac{-3 - \sqrt{5}}{2}\right)^{100} \end{pmatrix},False,False,False,1,0
+2,0640072a02ea7cec40a463d6018cf7183ed2f66d8b16d8fb21b303cec8187371,3379,157.5,157.5,True,True,True,19,0
+2,bfa99783c42b3ec0c60c3a7cc4636b3749b1c0fb10414df17c5cba7d16bd8c0e,3379,157.5,120,False,False,False,1,0
+2,d1d9734099aee2e803cd7fdd0a2ce94357a6144446b259e6d17402e22706710a,7227,39,39,True,True,True,20,0
+2,819499f664064c5048c94cf307907ab9cc8e6df92e7850da270d41c1b4ad9a0e,4276,3,3,True,True,True,9,0
+2,f8770207c072e4743cbbc664e138e10042503c8290f3c43e2fe15cd7da9b0039,4276,3,0,False,False,False,2,0
+2,a1b55bd1c21b45d75ac9aa3377febf6beb396954942e3bacbdfe8abc42bf5d53,4276,3,1 - 2x,False,False,False,1,0
+2,586db85267479f8e8d3536026e1bd5e3f7fe6f96a14349a8c2d9c190669aa9cf,889,28,28,True,True,True,20,0
+2,0879ae96a2ec85623416f0444578a75b4eda89af0c59847c7bae86b887e2061b,2479,\frac{9}{20},\frac{117}{260},True,True,True,9,0
+2,b5ed5c8088ed5c8d84cfef6cc3305d2c7fe00bbc8eac86fe14591360a36aaf85,2479,\frac{9}{20},\frac{23}{52},False,False,False,2,0
+2,01fa62a6a018ccf954c30866a8d96f3f78df154e29e820102e309e19b71c4767,2479,\frac{9}{20},\frac{9}{20},True,True,True,9,2
+2,47e46bde2a7cce555a37f7eb28dff4aa004d89864b3c35aa27ddd5fa603be1a8,358,12,12,True,True,True,20,0
+2,d9dd8753eabaccfecf667b4eda65889bf4c9cf173fc2938de45a9335b2068890,6583,\frac{38}{35},\frac{38}{35},True,True,True,20,0
+2,2f4dc723ae6937e091409044cbf2a9c518e5af35cc90977a62f6107eb3b0d92f,174,6,6,True,True,True,20,0
+2,f46d7e0c41f5495f75ab82d827dc7d5089823105cb1a27d3d67906aa3af62fe6,4828,7,7,True,True,True,9,0
+2,79cba9c2b0f574b8121cc90b9f80c6ea6c40d3a58961c54e9850961b3dcd5505,4828,7,4,False,False,False,8,0
+2,03c25f7c14601006dfc83f07de3247d6cb86c7cc6ad9ec86044be1ee97b86f00,4828,7,6,False,False,False,1,0
+2,9f3019255117a55ea3e71cfbb6f50c896186cd8b68122cc78cacded351fbd2a9,4914,95,95,True,True,True,14,0
+2,d213ce3089508bac2c35658961ee50fb85d0e2df83961a76d2c2953cc61abf47,3711,\frac{4}{3},-1,False,False,False,3,0
+2,c14d947996786917ff788ebfd1ce92016059b1273ae59dfafc46a13644d40afe,3711,\frac{4}{3},-\frac{1}{2},False,False,False,1,0
+2,7ff3e923e2d025dfd2bb796133a4769f8343b441b39a4686dc4a0485b8e4a0dc,2460,41,7,False,False,False,1,0
+2,8dbab2489b99d923772c8e51d8fe261efc2858eefa1948c91b096ce8ca4ab95b,7228,60^\circ,43,False,False,False,2,0
+2,097227183ad96b08b6388d03861f45ca9cc3ea887f9c6049e44d8272b9e0e1d1,5877,6,800,False,False,,3,0
+2,3ac65cd093b53ba2498d2c68ac70af5a9ddc854a79a50c917f85e853ebc8a69f,5877,6,200,False,False,,1,0
+2,cf9127daaec86992684c1d77c354cead21e5924ca17565f12e5bc2e75edacfb3,5877,6,50,False,False,,1,0
+2,21e67296aebc59ff9c624907a313755b09dd6584bbae2be057ac76ddb68fbb4b,5877,6,400,False,False,,1,0
+2,9e0c031104bcbf5c74cf43413e22735bc2ddeee06ee9450e5cb7729d115b054b,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",k \in \mathbb{R},False,False,False,8,1
+2,eba828dc1f4dcfea927e2056115caa0d27ad949d05f4ee182d83ef165c4a7b32,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} \left(\frac{1 + \sqrt{5}}{2}\right)^{100} & 0 \\ 0 & \left(\frac{1 - \sqrt{5}}{2}\right)^{100} \end{pmatrix},False,False,False,1,0
+2,d212a17d19b15634efb5834d68c63068659397c013261e5d41e82bd9ad8fa1de,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},"\begin{pmatrix}
+\left( \frac{-3 + \sqrt{5}}{2} \right)^{100} & 0 \\
+0 & \left( \frac{-3 - \sqrt{5}}{2} \right)^{100}
+\end{pmatrix}",False,False,False,1,0
+2,2056153d9165c40688486ca3c566e0a53ba649b2c518830c6941cb33e9110078,4276,3,2 - x - x^2,False,False,False,4,0
+2,1a03aedaf6efc0408713c8cbfa6f54a594eb37451660900ec28d7c472cfc0490,3711,\frac{4}{3},\frac{15}{13},False,False,False,1,0
+2,d8f73e70be65523f4baf0da091050971cfb7bf8f2f94d060826b7523173a2d2f,2460,41,25,False,False,True,1,0
+2,5d211e34f1f04197e071e74f8b4ab57d80088256f3a2c3fc61fb472f39370ff5,5877,6,10,False,False,,1,0
+2,53801f0f9ff1cdc039623576dbe1cf382382e4ef8375edb7217a9a262ebdb7ab,4022,"(-\infty,-\frac{4}{3}) \cup (-\frac{4}{3},\infty)",k \text{ can be any real number},False,False,False,2,0
+2,f92be4050aed35048a9399a4ec16de44934f1254b2919ab75a237df34752239a,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} 1 & -100 \\ 0 & 1 \end{pmatrix},False,False,False,1,1
+2,5dc5bc4cd7fa744b1fa2b3115323d69fcb41128645c7a485ae8d98b9a269424e,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} (-1 + \sqrt{11})^{100} & 0 \\ 0 & (-1 - \sqrt{11})^{100} \end{pmatrix},False,False,False,1,0
+2,e528a2b799bedc322f5ebd3091fb8c4e222606374a54796603d64a9c8003dc9b,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} (-3 + 2\sqrt{2})^{100} & 0 \\ 0 & (-3 - 2\sqrt{2})^{100} \end{pmatrix},False,False,False,1,0
+2,2651ac404d3d995d49b7a6dddf154b046259ad8de028560ed9a5099eb25774ad,4276,3,x^3 - x^2 - x + 1,False,False,False,1,0
+2,b27aeb273fb45803832b583078887ef8c10b1d2f040340ab3829dbaa68dcdf5d,4276,3,-2x^2 - 2x + 1,False,False,False,2,1
+2,88b8bd9026bf2a50776164b69d9eef35c2ce9a1822d6e3e31b852a35404ab58e,4828,7,3,False,False,False,1,1
+2,f166c88fa4f3a55cfd2c7b2f044fa2fb4219290b68f655e91bd7cd46b12013c2,4828,7,5,False,False,False,1,0
+2,c4cfdd5a8ef5dc1075b895cd3fe660e740d47cdd36b891faceea6a8438f69c7d,3711,\frac{4}{3},\frac{8 - a}{6},False,False,False,1,0
+2,92accc8670a746ecb78afc1b606f01705de26f2d51d458c53e6e29f3e235520e,2460,41,21,False,False,False,1,0
+2,ad8d8c2115c2303ffa2b944d4fc67fd677983909ba554d5da732d88aef2e6d20,5877,6,450,False,False,,1,0
+2,9c8a4bb4803a114f0e8e34b752fcbb9f170522f925942e20829a7c3706520400,5877,6,300,False,False,,1,0
+2,1c446ec7763c31e6da9745a65ab6e8c9c759d1434a84a2aceca19f1a5d1a48e1,5877,6,1250,False,False,,1,0
+2,e9a535ade15f9166859226a8c501ec123f0ea752735bfd73508cd0da20b7fc9c,5877,6,900,False,False,,2,0
+2,fa34b255b64531d5f96b9aa9fb34783a05411a6afda130ceb0a0e6814fd5ee4a,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} 1 & 100 \\ 0 & 1 \end{pmatrix},False,False,False,1,0
+2,bb935d6756f2b34ff25d26328968be534e6d4cb9ec0bfb93fd74281b58f2d3fe,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\mathbf{A}^{100} = \begin{pmatrix} \lambda_1^{100} & 0 \\ 0 & \lambda_2^{100} \end{pmatrix},False,False,False,1,0
+2,2a5c733788968bad0ba8c37453ab5f1e3ae54e2fa431f2c2270b8b3206aa643e,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},False,False,False,1,0
+2,8686343727f8a4aebf9194710f1f6d4ebd10704ddd52cf3412d475674648bf89,4276,3,1,False,False,False,1,0
+2,675a070822d6f12ce757f3633bd55d862ebdbd8b5524b8416e33f2ec1a8fac22,3711,\frac{4}{3},\frac{1}{2},False,False,False,1,0
+2,4d08451075e6e15da9ca13fea8b9dcd988c63ec7ef887b519f23861e86fc27da,269,11,11,True,True,True,1,0
+2,05e62d7281648a64a952db088de05154ad01901ba10475ef83bb8c915dbdc62b,2088,990,1017,False,False,False,1,0
+2,e2e175e69209e337fdd4524023361d7f83c7024e1827f468358f392084d4e2ca,2088,990,996,False,False,False,1,0
+2,334e14a8f7918de4157eb2d9e2288596d4092c8953c6ba6016456ab936b833ed,7100,-1,2\cos 192^\circ,False,False,False,1,0
+2,091830280d3f7842a811734b9022f765b885b861b10ce9afc4bf78e4b776ae85,5877,6,150,False,False,,1,0
+2,5a16f5bcbdd584d25572f26ba69928f2ad8fc08d691053437281c4169e8ef6b7,5877,6,850,False,False,,1,0
+2,4e064e9d4c65141e25f54fb78c7d158d3af081fabce0f4a78d4c785b96598382,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\begin{pmatrix} (3 + \sqrt{10})^{100} & 0 \\ 0 & (3 - \sqrt{10})^{100} \end{pmatrix},False,False,False,1,0
+2,0c7ef2f12ade59c570cd9f493f6f40ff3b67f8dbf149a682b1db49e2013ad68f,7351,\begin{pmatrix} 301 & 100 \\ -900 & -299 \end{pmatrix},\mathbf{A}^{100} = \begin{pmatrix} (-2 + \sqrt{3})^{100} & 0 \\ 0 & (-2 - \sqrt{3})^{100} \end{pmatrix},False,False,False,1,0
+3,6254d8db7d20c10239bb01511627b59f7dd5ec96688281cc5e52af6d3c75fc7a,6231,36.9,36.9,True,True,True,20,2
+3,ea2204925594a5311d112a71766aac6046d94d5c00365e993400234f883618a7,4428,0,0,True,True,True,20,0
+3,54d945eb61789d121786ad8d51a7320dfb06c692ff6c2a93caf5cefd6358fb28,2412,192,192,True,True,True,15,3
+3,9432f9349014d35e03e944127b81acc2e742120c4fd81898de535b917907be61,4110,\frac{50}{101},0.5,False,False,False,7,0
+3,27908acf48d2e657af117f8f548e877621392a2fb2d727c94557cec494986db1,4110,\frac{50}{101},\frac{550}{1111},True,True,True,8,0
+3,5d4e59607aa03562821463b38deee9aa749381603f8b7aca0e12c1c78ab453b0,4110,\frac{50}{101},\frac{50}{101},True,True,True,3,0
+3,d5a6d979a3e2677f7c6c417dc9824c1fd490d18d766c10fa5d0b6a2def4da32f,6339,3,3,True,True,True,20,2
+3,e42c0c6a19fcc9b2a6efb343fbe7a1f3e8175dbdbd87fef5212854c256d6eef5,5555,\sqrt{119},\sqrt{119},True,True,True,16,0
+3,ddbb3d7cd2c257413b77e81c4d8f54a87003da0978d4573b254201950be349ed,5555,\sqrt{119},13,False,False,False,4,0
+3,fd73166329129cf274b9ed0b5be68a227873dee10c00f13c0f3c11dad78f30da,3930,113,113,True,True,True,3,0
+3,2da8d3e4f3a580236f4677ecbabf4033775c5022c3d031ab369c16167d2034e3,3931,11,24,False,False,False,1,0
+3,92b50c792148b3543b7d472c25dc6a550b854c245d3bb2b5dd52ebf391fd47c2,7254,x + y - z + 1 = 0,x + y - z + 1 = 0,True,True,True,17,2
+3,3f1885386f1d722d084fc87737db7ed2604e7baa593c5a811bf2aa8da43d9b4e,7254,x + y - z + 1 = 0,x + 2y + 3z - 4 = 0,False,False,False,1,0
+3,a36e2187cca99c52c589294e8ff336dd028fc2c86f5e93ebf3eff9142ad6e464,3824,x^2 + x - 2,x^2 + x - 2,True,True,True,11,0
+3,334d2d9032696cc36cc7a637c508571d9367d26cc9d7ad48ce4a965584da7f51,3824,x^2 + x - 2,\frac{1}{3}x^2 + \frac{5}{3}x - \frac{2}{3},False,False,False,1,0
+3,d8d8e5781ee21bad8bf4f284c00acd066a7071d684af7317025c4fce870146b5,3056,108,20,False,False,,1,0
+3,949fa199831c3d310614c64423dfe852af9f30d8ecc517b5c7861b57eeaa9742,3056,108,26,False,False,False,1,0
+3,d5b32207d4fae4ee3c816035e237b8d10e6934066e6ffce2d4f472576741fdf6,4543,0,0,True,True,True,18,2
+3,bc067cc88f047b3b387f6a7131266fedda245b9ee51bc88a5f3660b0d940695d,5979,15,15,True,True,True,20,0
+3,693c1997b1bb5243ade899c7bb89c48b1fcc1ff3a2d097158d43bdaaf3632a28,5969,52,52,True,True,True,18,0
+3,3bdbd34bc705097369cf82fe8f7a1c2b44700915b319454267a83753ff961a06,636,0,0,True,True,True,20,0
+3,02c31b013146352961c2be365849974f62b4b52c1ca11d182c0837492d0f366a,1358,\frac{1}{64},\frac{1}{64},True,True,True,20,2
+3,df936460e137e95b88faa1bd1b89fa26771874d5635f8726c641a4704557730e,251,10,10,True,True,True,10,2
+3,1740abd5f5d79c4d6df3da2f853c5bf6e162fbbbc2ed9700bbc06353603ea979,251,10,3,False,False,False,10,4
+3,10d4e86c2013b240fff17bd803b6188fbbfbafdb3feeaaed9ec0b7912112e7b8,190,52,52,True,True,True,19,0
+3,aa9e32f0b755af81e93d35c710a2f416490c72b055dcc6e9e5032a9048d77e81,3542,"[-\tfrac18, \tfrac98]","\left[ -\frac{1}{8}, \frac{9}{8} \right]",True,True,True,10,1
+3,935ae05c853788336ec9efd1c29c1176cd1ab8ef6649171556bdbfd2b103d593,3542,"[-\tfrac18, \tfrac98]","(-\infty, 1) \cup \{0\}",False,False,False,1,0
+3,b1666b606e764f09ec45077c84fcaa4fd9147d24b39993530b6c783ad36c2195,2817,486 \sqrt{3},486\sqrt{3},True,True,True,20,1
+3,77b8cb52ce5a513f55f9ead93fadc2348d1851bb54d509120cb55086c90111eb,7164,-80,-80,True,True,True,19,2
+3,f266459059c30e9425d44f940204567392b74a7cf5eb6bd1386c1b8b70bbf87f,2196,8,7,False,False,,1,0
+3,b7e130e257105e6a4251133c6e7a6678001fe1434cfdf94f3406cf4a88ac67ff,2196,8,291,False,False,,1,0
+3,b394a7fc02527e6aebeb835037adff07a6bcebe45020d401f8f29654fcb98863,2323,10,10,True,True,True,20,2
+3,0f0a0e8b53d6419b26b94ca8822ef98aa6244ed6a63ea67000e7364e01ed5a4d,5771,8,8,True,True,True,20,1
+3,a716b621e3b824756e7ba4e6c2fd5f22173518345ec62f48ccff7e061d63b70b,808,35,35,True,True,True,16,0
+3,504de139e22f5767b561e6699f67f606ad9f69f2102ff5b3c29f84e8eb70d735,6116,10,10,True,True,True,20,0
+3,d5ec5ebc440f5cb13e1f2442b39b05407aaf1715de665266f07f0add147e0e35,4519,"(3,-2,-9)","(-3, -2, 9)",False,False,False,3,0
+3,c43691e625f6721ee4d3117f22584b28335589bd82e5fc520377ac134409fc18,4519,"(3,-2,-9)","(3, -2, 9)",False,False,False,5,0
+3,226138162df72a2da1df965da4048d96763b2984545d942c2aa160417fac318f,4519,"(3,-2,-9)","(b, c, d) = (-3, -2, 9)",False,False,False,2,0
+3,bc5853c68aacd15173dd5df5be7776b8318bf06b19bf1f619c079b6b012412bf,3796,125,125,True,True,True,9,0
+3,1db5366f1de1dae6ee9cd4128eee4481654dc2498476fd034b998a48023e0b03,69,121,121,True,True,True,20,0
+3,a58db92ddc46f6c38fc83560ffd15145c15af6c24b9c2e212cba4035b2820cb9,6991,4 \sqrt{2},1,False,False,False,1,0
+3,c0703b5ffd4f08fbeead71f2c37960ad20073caf46b3f626cf720939c69bcfa2,2397,\frac{7}{10},\frac{7}{10},True,True,True,20,0
+3,dc3780715b337bd024ba98cb0babd54b768d7377c5eac9f9eab25ca43b67a4b7,2412,192,6,False,False,False,1,0
+3,b16b5fb426322f3c1fb4a3fc1d062fe81f0434adb512e391878f10c01b861a8e,3824,x^2 + x - 2,x^2,False,False,False,3,0
+3,8d28e1a541e093f41dd57f53fe39a5b31f681e9e48739d7e41eb8a34c43f988d,3824,x^2 + x - 2,\frac{1}{3}(x + 1)(x + 2),False,False,False,1,0
+3,10acc526483d34c0ed8e64097d2549524b7cbb614695e78d2ae7157c650b1a22,3056,108,40,False,False,False,1,0
+3,e36c5ad3d82cdd9b8e4035dad57f2b9a6686da0be7bdf3b3f98065e11d70c7f8,3056,108,24,False,False,False,2,0
+3,7efc5b30cdec7b18c6593ef45294b63bbbfac4c2e75e3061c3508106c8c99c4b,3542,"[-\tfrac18, \tfrac98]","[-1, 1]",False,False,False,1,0
+3,fa47f84110acbeda2c250fa4be829cbf6a3d7edfbfff5bdc846ffa8cf64638b5,2196,8,998,False,False,,1,0
+3,86dc5951ec105b7b3dcf34986e2c71f584e2a5867348362ab0b04260a566b113,2196,8,15,False,False,,1,0
+3,ac7e9f0a891b3c083c863353abc141f2407d796c1952a6c19b5e3947787c1c14,4519,"(3,-2,-9)","(3, -2, -9)",True,True,True,4,0
+3,89527939ea08c551e7e594b5f441078767dc170939c172005769f06dc326c494,4519,"(3,-2,-9)","(b, c, d) = (3, -2, -9)",True,True,True,2,0
+3,dc0d601efaf30c6ac198357d62bce03e9f6e2ea37811d14c759146b026e242d7,4519,"(3,-2,-9)","(3, 2, -9)",False,False,False,2,0
+3,c21ec6d81a7b3733ba78511f178a88b64d5935f3513658b8ba1a1c1ee6c1c2a7,3796,125,58,False,False,False,2,0
+3,37ec2516253ea145863f06323be72e9e03ba085066046f3613cc5ef3a54414b0,3930,113,17,False,False,False,1,0
+3,53fe9c0dcee1aeba6b167f6763be1e6f5ddb9572365b1515c88a8e72ecc6d28b,3931,11,11,True,True,True,2,0
+3,3e450184a9b7ccbc48c1fc647da5d6848ddd2bfe276fca5e386db62d5dc1a484,3931,11,25,False,False,False,2,0
+3,ab19a6073b294c598dbc5c03888fd58e5727e07e39ac1a5291a5d68786d81354,7254,x + y - z + 1 = 0,x + y - z - 1 = 0,False,False,False,1,0
+3,5b7c63d4ecbac0651f108cd1e0e0fd4716f986cc9a264f860bea4c2ff2f100ee,7254,x + y - z + 1 = 0,x - 2y + z + 2 = 0,False,False,False,1,1
+3,f2676bbc41e0a32f31553d533e68715bd66533c12da6b49cc32993cfd962bba8,5969,52,7,False,False,False,1,0
+3,16f91d462137adadcdf174d262e1d9f68a2c2b35ade986b2bc159de486e31b54,3542,"[-\tfrac18, \tfrac98]","[-\frac{1}{4}, 1]",False,False,False,1,0
+3,351287c6244e4f1a352e9e568ecc7c5aaef4e4733109ef5bef2d502173a2edc1,3542,"[-\tfrac18, \tfrac98]","\left[-\frac{1}{8}, \frac{9}{8}\right]",True,True,True,3,0
+3,99a2bcbfd9ec1bc11f484e84a1e1a062a464a6adfbaca2a7240d67be6ec2b6e2,3542,"[-\tfrac18, \tfrac98]","(-\infty, 1) \cup (1, \infty)",False,False,False,2,0
+3,4c5618db9912f51fcef85ba185910df7fcb0c2cc55df96c6d1dbe07d82569dd4,2196,8,16,False,False,,1,0
+3,bd95e9107ccd46ae2b4c9a7f5c9e5feb859057abb44a4e4fc4c1a0003ae60c31,2196,8,216,False,False,False,1,0
+3,0594fec6d5fff9dc9820cd86e33f637678541ea5dda9a78970223ea687b8a6df,2196,8,437,False,False,,1,0
+3,bea28906505e16817848464f810ced337d523e76999168cc25c351bb397dae22,808,35,36,False,False,False,4,0
+3,25b535796ef51249971686755cc5fa756182204990650f48e42a07f94e44ceed,6991,4 \sqrt{2},4,False,False,False,1,0
+3,7ccc402d4901368643954a5d3eb928103238dec0cce66e3c6ba533a0f9e7686c,6991,4 \sqrt{2},\frac{32 \sqrt{6}}{3},False,False,False,2,0
+3,8974a84966b7a28f9aa8704c72cd6decfd68a7db1a0eeac342bd61dbb44f9d04,2412,192,3,False,False,False,4,0
+3,f155ad1e1a700cde5e5e7b569c2a58d93406b976a10fcf869160a4115dea6fd9,4110,\frac{50}{101},5,False,False,False,1,0
+3,59f216f7364fb46fa1d6bb3409bae1bb5ff4ec2c29fbd40fc7a2730b3c9e55a2,3931,11,21,False,False,False,1,0
+3,343ad500deee3c028ca4919b73ad26f4cdb5d646d45eb9e4327b03805e57185a,3824,x^2 + x - 2,4,False,False,,1,0
+3,a2507b192954240fe52446b1f9b98db59966106c366a2735498ae3cc5331dd72,5969,52,53,False,False,False,1,0
+3,786a9e6a8d9d1fd7b5bfb94c3c1cfbd04e1c261d86f4a86c1184f5ddcfb9670f,190,52,78,False,False,False,1,0
+3,c2f6ba0b093b6669878b899872bf974444e23d156f7c0411a80070ef29326e67,3542,"[-\tfrac18, \tfrac98]","\left(-\infty, \frac{4 - \sqrt{7}}{8}\right] \cup \left[\frac{4 + \sqrt{7}}{8}, \infty\right)",False,False,False,1,0
+3,995c70eb6447840013b61ad2f7465d2223e0b4895dce7abcdd53aeab8f2bf1da,2196,8,8,True,True,True,2,0
+3,e2a266c3276940389e62cd159ba312965084a358b3cd5abd0cef8abf37e04e97,2196,8,165,False,False,,1,0
+3,0e7dee34f726aece10098aae3fdcefbbee0bf72102cfb13603adb1b41a726a35,3796,125,38,False,False,False,1,0
+3,6a745d3a83070cdb7761bdce74eaef05cb621451b1ee138ac17edf48b73a4b8b,3796,125,1954,False,False,False,1,0
+3,937f4ce7f072e2651f9775a518ad5fe0033eec9ed68d23bfc2658e41421041e7,6991,4 \sqrt{2},4 \sqrt{2} \tan 70^\circ,False,False,False,1,0
+3,917e4b7d68e53d3d4b613c5990dfd0071fc466584662fcae68c77d3884526aab,6991,4 \sqrt{2},16,False,False,False,1,0
+3,6aed148baef6e3f740a38484016230bed49a29041898a2595d2d045f0e098263,6991,4 \sqrt{2},\frac{32\sqrt{6}}{3},False,False,False,1,0
+3,fdfaaa24f9992b6daff0d0337f6aa6737712f1ec0d1508547dde9278b004e36b,4110,\frac{50}{101},\frac{4950}{9999},True,True,True,1,1
+3,e41ffd01d80d8c96dc79aa039528554c00078fb41737fd5eb51ceb3fadd90c63,3931,11,26,False,False,False,1,0
+3,5519bc5ff8a2e5e69cfa41ee0c055db3979209259e9c9d3b8108b9584a36de4b,3824,x^2 + x - 2,x^2 + 2x + 2,False,False,False,1,0
+3,6d0411ff50b883750290d854da18c26f3f0ff605024a51ca9f4635872bcfc867,3056,108,12,False,False,,1,0
+3,f7d113e00b691a3ccfcad66188183c45fd411266046abdb2b8a107d390a6b8f1,3542,"[-\tfrac18, \tfrac98]","[-\frac{1}{2}, 1]",False,False,False,1,0
+3,93d5c484d2fefc0d1aff6d0223267177e527e8d86423873810998d3c534b8a4f,7164,-80,100,False,False,False,1,0
+3,0c8efd8c3afbf4661072193ad8f88dd2d8b04dd6da2881653205dc75a0b76679,2920,175,600,False,False,,1,0
+3,2f9ebd3000f8d6f2098b936a603f335c86b62ca8d14f4e2b431f73620649950a,4519,"(3,-2,-9)","(3, -2, -81)",False,False,False,1,0
+3,e99bb583cf48faa877c8f6bad628abc8c3daaa39e0cac0beb860d54822de95da,4519,"(3,-2,-9)","(b, c, d) = (3, -2, 9)",False,False,False,1,0
+3,bbf66a9b1675521a3627f542a07d9edc838d44d0d06a315d1206374acb453a2d,3796,125,1397,False,False,False,1,0
+4,5936ff37d150b1f1b5f1b760d3eecc63b94c8ee74f0fe612562334f4d9bc357d,215,90,90,True,True,True,20,2
+4,abe652b42fb8edbacfcd45fa44390ee0d049f8cc968a3624ba9e054ba55d3b51,6708,\frac{9}{2},\frac{\sqrt{3}}{3},False,False,,1,0
+4,e558f7a29da3b793017b22c03489ece825553a6cc736ef8efd4938ec1e5a7758,6708,\frac{9}{2},\frac{9\sqrt{3}}{4},False,False,,3,0
+4,1a67ad0fa99e138067d54d32ae18791468e32a1817b39de4f7f64af860cd724a,774,12,12,True,True,True,20,0
+4,b596609e15a0fe7a03035461f8b33d5c89f75ac20941357197e32968db5857d1,836,888,888,True,True,True,20,0
+4,803fe33df8290cba62b32b2f7bdcb8c770ab582ba9a96d5fe7e22358a1a2e3c2,3273,\frac{\sqrt{3}}{2},\frac{\sqrt{3}}{2},True,True,True,20,0
+4,e23ab580919cae0b6d5bc592dfb3b813343dd37517a29093d34ab79e366996f1,6606,-\frac{12}{5},-\frac{12}{5},True,True,True,18,2
+4,513a5cdee54c72c7037ba3903a3491be0766e873d985b6bd1a40dfa17acc6385,470,10,10,True,True,True,20,1
+4,fa083ed3388c3dd7ef71f71ca2c229908ad011ff30617c1b10b3c4701c52ca6e,4476,\frac{2}{3},1,False,False,False,6,0
+4,11950e72fb942d52a0323339da709f869c68d324efaec59050167934079320aa,7482,\begin{pmatrix} 0 \\ 1/11 \end{pmatrix},\begin{pmatrix} 0 \\ \frac{1}{11} \end{pmatrix},True,True,True,11,3
+4,10087e8157d828d901c96daa678eefa33fc7f78977b25ec5589430633c88612e,7482,\begin{pmatrix} 0 \\ 1/11 \end{pmatrix},\begin{pmatrix} 0 \\ \frac{11}{25} \end{pmatrix},False,False,False,4,0
+4,ab06d5ac54e0e10d101c36a559b682fa5ccf3492ce9c7527b52704b74b819308,5154,4,4,True,True,True,20,1
+4,dbcd424d8c874a7f4d6cedbaab5760f3a03c6e5e18e91f6210b101b0ad2bf24f,2748,85,85,True,True,True,18,0
+4,10813a64911ec410954f7130efef3575f82c569fa9ad71a1e6ec8a51739ef1f1,6968,\frac{19}{96},1,False,False,,5,0
+4,d43119b6a38838d604920cb0943dd7aee724bb81b71d57326b2832aef87ceec7,6968,\frac{19}{96},\frac{77}{38},False,False,False,1,0
+4,090878d7b799ccba6ee5fdf2249bb9ed81096643e51cb12d806bf01c07afa9b2,4970,7,7,True,True,True,19,3
+4,6b32f32d0605555863d740f965af3e298f4fb1159d7c40e0c9cda9eef703de9f,295,-4,-4,True,True,True,20,0
+4,464a2d1d0b5a1ce4d2b4572e51ad6a7d60a2e1d96ae15bb8042fa3d596f8863e,5399,\frac{70}{333},\frac{70}{333},True,True,True,19,0
+4,44ce54c064841ffef048b70c7050d7f04aa092f333df85355af683e31ccd435f,5399,\frac{70}{333},\frac{4}{19},False,False,False,1,0
+4,92a45a48cb7f0c40781e63cd8ce831f85ad400549b84d70b785c7aec035e830d,649,9,9,True,True,True,20,0
+4,d3386aff0a1328c988bf7b754aeac2f63aef7c134c8b65e83c743bfe13517e6a,7068,\frac{1}{16},\frac{1}{16},True,True,True,14,0
+4,f90c4f1f8dfbd2fec389b30856246e8d3a9d1557f417dd7eecbebdd105b14da1,7068,\frac{1}{16},0.06245,False,False,False,1,0
+4,821a62408143aeb6d6a86e39fe05b5ae62302ee85d4820820389fd933d55641a,6051,0,2,False,False,False,13,0
+4,5aefa0d1b1bea6c11920106577b1aa3e7dcd19758d07b70595d14feed9b3d131,6051,0,0,True,True,True,3,0
+4,c41528558553086752781f569ae5743e2e38234e5db1bffe2b88b8d1139c9b68,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\begin{pmatrix}
+\frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\
+-\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\
+\frac{2}{3} & \frac{2}{3} & \frac{1}{3}
+\end{pmatrix}",False,True,True,10,0
+4,88f1bb15fe4a8ea97fb6bf22eadc9366be3e2a95cfa61d255d66e30295cb5fc6,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\begin{pmatrix}
+\frac{1}{3} & \frac{1}{3} & -\frac{5}{3} \\
+\frac{1}{3} & \frac{1}{3} & -\frac{5}{3} \\
+-\frac{5}{3} & -\frac{5}{3} & \frac{1}{3}
+\end{pmatrix}",False,False,False,3,0
+4,3b70d964dd9d9cefef2e66cb3df97f4d02676d9318458849513fe12166ecdf80,4676,"(16,17)","(16, 17)",True,True,True,20,0
+4,22e9ab0ec327107fed8cc33abf5ad5012d10dbbd00fd3343110491c888472d36,5019,2,2,True,True,True,11,0
+4,e997a4dae3adef0bf1fcc5eee91009a2c24b922f6045347b554a6b4d7f3606d5,5019,2,11,False,False,False,5,0
+4,1aa08adb31de8857ba664d60072220089495d827ce5e13521ad2bd9628fa9c3d,3735,65,30,False,False,False,1,0
+4,10a829aad1fef5eba9c6485dba51ba6079b447d91790f9ea52771f1677c8e059,848,19440,19440,True,True,True,20,2
+4,eaf3a719c9528842305ec266688623de01ae3acd879ff4455286a692c6b3f54a,2540,4,2,False,False,False,10,2
+4,1d75d1b26f3473c7b8fe35c971f442264a9502aadb4a78659685bce17492c9f4,2540,4,1,False,False,False,2,0
+4,e3f0d53c55d2982acc0db26817ca48a7b1e037d96603ec99653749c2acad3274,3158,50,\frac{500}{7},False,False,False,8,0
+4,dda4b1522e4e0fb3fc2c0cf0a592b2a18caa67f0da839113af66b9da1b878cbc,3158,50,\frac{460}{7},False,False,False,1,0
+4,1086fdf228a903af123a7924dcd04a46f40634e64945844650610507a19451c3,1767,\frac{3}{5},\frac{3}{5},True,True,True,19,1
+4,c70f48734d6979d83648ee3445d32a8775e265d06f20d27a4ba855368c218c83,3946,4,-96,False,False,False,3,0
+4,b689cea9a8d8ebe7116607f5429840d3ebd296b3dd0f06febccac91342d29ec4,3946,4,-95,False,False,False,1,0
+4,d51b85cb1989e7a839b05166005921f15ddb66d3318e92a24b29914db22a11a3,2619,-\frac{\sqrt{2}}{2},-\frac{\sqrt{2}}{2},True,True,True,20,3
+4,84498575974f5ce28e9fe901b1296f582c5a3e43837a0f58f8b219e673126ab8,2597,2\pi-4,2\pi - 2,False,False,False,2,0
+4,13a8ac20b5cd98bdca5b8185b4ed2c79407d493d2329ff40ec9204ea1b23e45b,2597,2\pi-4,2\pi - 4,True,True,True,18,0
+4,6f1d7a0d46346e1d02e5b1b66f8c31de9180744939f539e1fca61ea982358e22,5500,93,93,True,True,True,17,0
+4,0f0535e0e7a937481efb067db61910f11c2122e306a0e77a7fa3ef0f57fe8af1,5500,93,14,False,False,False,3,0
+4,4a179dff13d3384ab1b36b23ee53fad07515686534f9d7386ed31852826a6bf3,6708,\frac{9}{2},\frac{1}{2},False,False,False,3,0
+4,c2e1f2ef6657f95c2158b890610f9357eaab7e1c6f3dc2b4f3c861416de6ae22,6708,\frac{9}{2},\frac{3\sqrt{3}}{2},False,False,,1,0
+4,0bae8ecb63bcb34e0e21b77cc521af101d9e2a63f47c35e7861b5e1cda6a2587,6708,\frac{9}{2},72,False,False,False,1,0
+4,8cebea7eaa179294b856b9abfea3b17a3be39134875351f12e88df78d2cbcdd7,6708,\frac{9}{2},\frac{9}{2},True,True,,3,0
+4,64e26f768bd29a2d9a0742084f8f812a49d57d1340e46b06aa4d1b9b98770eae,6606,-\frac{12}{5},-2.4,True,True,True,2,0
+4,4b79ad7dbca8adbc000154ceedb9791aa73720dca7819578ecd10b1da289c54c,4476,\frac{2}{3},\frac{1}{3},False,False,False,2,1
+4,d8fcc0ab0c30af3f4cc285cfc632dd020bf0e32e014d7773c43d52d6ff6b2ae6,2748,85,76,False,False,False,1,0
+4,b808639e029d19fc0393d12cee1ca380fce3417e38a28dedceb13d6b75ea7a65,6968,\frac{19}{96},4,False,False,,1,0
+4,181eb50fbafe24e8a65d77b85715a50852ab384f05782102fc6c62e5306a854c,6968,\frac{19}{96},\frac{5929}{13225},False,False,,1,0
+4,a739146a7cca5bdee4f7a7196d2de78f37c8a5cff726104e6cf901c87be060e1,7068,\frac{1}{16},0.0625,True,True,True,1,0
+4,1fbc71c282323a17074d6daf6e3d74df25ab706699d25d5cd4a37d4bfa67fbd0,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\begin{pmatrix}
+\frac{1}{3} & \frac{1}{3} & -\frac{5}{3} \\
+\frac{1}{3} & \frac{1}{3} & -\frac{5}{3} \\
+-\frac{1}{3} & -\frac{1}{3} & \frac{1}{3}
+\end{pmatrix}",False,False,False,1,0
+4,a817f0734d19d359d877511c5dd05188a11d7f8611901347aee56b081dbaf312,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\begin{pmatrix}
+\frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\
+\frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\
+\frac{1}{3} & \frac{1}{3} & \frac{1}{3}
+\end{pmatrix}",False,False,False,1,0
+4,60c7ff21ebe60b99f03a90bd2bba55946f693484245873907e5b98e4c792563f,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\mathbf{R} = 
+\begin{pmatrix}
+\frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\
+-\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\
+\frac{2}{3} & \frac{2}{3} & \frac{1}{3}
+\end{pmatrix}",False,True,True,2,0
+4,2f76a23b090f59c8a54a529fed3c6db65211707e6f45179641d2dfe4fa1f8689,5019,2,0,False,False,False,1,0
+4,2e4ff529a08d620474f0858bbe83f7cbd528a309a13f328096d174050bdf4925,5019,2,4,False,False,False,1,0
+4,fac5a80054474c6effbe6412bd71263f6a536282a7c626d98659ccbbb0ef47da,3735,65,65,True,True,True,7,1
+4,dd161385f9b0708540d54fc1cf4053e0b2741b8a4979200f8562836c7cd87bf5,2540,4,4,True,True,True,8,0
+4,fb46fb93655a0d59bc1c1f7d82333d4bb52a3ce10b269ea86f133ec0e6e9ac25,3158,50,\frac{365}{7},False,False,False,1,0
+4,4d3815e4fde992e69639ef091724ad70f92d84331221be55851f78eababba008,3158,50,50,True,True,True,2,0
+4,b75543bfcab52149b772c9086a2d044730ef9cbd0886ed2d9ca58bd5dada33f9,3946,4,-4,False,False,False,1,0
+4,97151af2a14228b4080b88f1329322db0b01b8d712d53d926bdbff6b356e4862,3946,4,-97,False,False,False,1,0
+4,9e976d8da08b1fbf0518d00b39ee662822c0872eb738aefb12b139138f410f34,3946,4,46,False,False,False,1,0
+4,998263e4e6298c1310ed23bc5569f509488f3d6b91b833ff85601da2514bbec6,3946,4,111,False,False,False,1,0
+4,6b2a0fdf094b8cc3cf8531b3c50a406b87cd87004ee1169463998e8bb62c1d13,6708,\frac{9}{2},\frac{9}{4},False,False,,1,0
+4,a1e955d04f376b85f1971eb080356b14176dedbb620ea8593ecd1bd736a7afe9,6708,\frac{9}{2},\frac{\sqrt{3}}{4},False,False,,1,0
+4,30f268cfff1a7bd8345ff9a23b793a2871121839bfdb1be51ca4f1efc484b2bd,6708,\frac{9}{2},\frac{3\sqrt{3}}{16},False,False,,1,0
+4,88cee31b1488aa0ce4ce8ca22f775a07739264452da360bfc4da0e3b85895219,4476,\frac{2}{3},1.5,False,False,False,1,1
+4,e2473c26dc423279d164f75742f4e3d14fd4c446dab8062ecbf3f247dee8ee7c,7482,\begin{pmatrix} 0 \\ 1/11 \end{pmatrix},\begin{pmatrix} 0 \\ \frac{11}{121} \end{pmatrix},True,True,True,3,1
+4,33e4a8dcee4292647524dfe5f4c6c2e9b5151938946533b8ccb27fec029aa043,4970,7,3,False,False,False,1,1
+4,982c406d873d1bef7a8fb50941fdf54ba1e89fee1483eea68d5549996331d7c0,7068,\frac{1}{16},0.0624,False,False,False,1,0
+4,686bde1b2722ca5fd4d638ab8ab5708ce15997ad80868623fba648b3c25dd580,6051,0,-2,False,False,False,4,0
+4,3d088ecfec6467d30cc91d824ad7e9be6c19b1b0117cfffffac2a74d17afc36c,5019,2,3,False,False,False,1,0
+4,c9c4c6c51a32a2ddcc6dda68d7312186fd438a89e436dbb7a139fb0a529b6084,3735,65,36,False,False,False,1,0
+4,6405af29cecda162b52ef17fbf3cb03b6ad6b2193d0313eaf7236e518575ed21,3158,50,70,False,False,False,1,0
+4,d39c46d5a318a130ab9b6a82e32c7bd75cc23addf5aab3016f31cca70b2413e2,3158,50,\frac{250}{7},False,False,False,3,0
+4,ebb12efcd78d57a564d97173dbcdcece2b524e2d67711c9dcf336b2581c21cb2,3946,4,10,False,False,False,1,0
+4,7209985decd8fa5566734b7a12e12adbe7401d5928d9b3455743dd64b4b93246,3946,4,4,True,True,True,2,0
+4,c0f1e0e470114146c1437713c4b68e19ec92444e2e1b3b98399f28371a912506,6708,\frac{9}{2},\frac{8\sqrt{3}}{3},False,False,,1,0
+4,13c212c239be9aba29104b9cb9fc29493eae11c45fbddc2dab75f3fb8763e918,6708,\frac{9}{2},\frac{\sqrt{3}}{2},False,False,,1,0
+4,7ab54c7c20b3e1004d902bd11ad21d3c6355e34914ecc8b6f2df3947f9daba43,3021,432,81,False,False,,1,0
+4,378adfe1b383b60e3c7d50f1f14f1d36d6a5bc7922943846e8b94dea9ed0679b,4476,\frac{2}{3},\frac{1}{2},False,False,False,1,0
+4,8edf127c0235f2d24774163c3e30d25998b7c655cfae1516d3cfb523a7a76fa5,6968,\frac{19}{96},\frac{1444}{5929},False,False,,1,0
+4,aa1f6d681abfc0a59cc6dc3b28b0034c0127d4819871b7f613585432160f61ef,6968,\frac{19}{96},\frac{38}{115},False,False,,1,0
+4,99c27b5c2497ed762c0d765beecdef126b55f9b1751dd6ae52a6d718a668deb8,7153,\begin{pmatrix} \frac{1}{3} & -\frac{2}{3} & \frac{2}{3} \\ -\frac{2}{3} & \frac{1}{3} & \frac{2}{3} \\ \frac{2}{3} & \frac{2}{3} & \frac{1}{3} \end{pmatrix},"\begin{bmatrix}
+\frac{1}{3} & \frac{1}{3} & -\frac{1}{3} \\
+\frac{1}{3} & \frac{1}{3} & -\frac{1}{3} \\
+-\frac{1}{3} & -\frac{1}{3} & \frac{1}{3}
+\end{bmatrix}",False,False,False,2,0
+4,fa356fc0c3925e50e692cf0acb9ebe60e5f112a9ef0d953e04d32c8dda9a6e30,6708,\frac{9}{2},\frac{8}{9},False,False,,1,0
+4,453ab3ccea2c209dbee6ee5f627d49aa6c6cf89a3446b91003bc21784ad75cb3,3021,432,405,False,False,,1,0
+4,94b9f1af70ead895ff201e1745caace1e29d14ef7069cfb6035dba2e7a38ffca,3021,432,324,False,False,,1,0
+4,87405f5257d13b2481644f35be8fdd1fef4b3541dc85db25c1908688600acec6,7482,\begin{pmatrix} 0 \\ 1/11 \end{pmatrix},\begin{pmatrix} 0 \\ \dfrac{11}{25} \end{pmatrix},False,False,False,1,0
+4,49cc23db5d011aed2691da792fcf889b22ae3fa2fea51bbaca0ce0f0ebc22567,2748,85,75 + 10 = 85,True,True,True,1,0
+4,d14d503d4778bb8ceb83e6c1993ad62829d81e26d516979ae445032d2c9fe57b,7068,\frac{1}{16},0.0644,False,False,False,1,0
+4,996c26e7da376472183ad33d7ebe71391bf7c0ed18c4757a220275e5074f1af3,7068,\frac{1}{16},0.0622,False,False,False,1,0
+4,d481c767dd3637e4a3ca59e7c0ac300640afaebfa565a0659979aa8f24be9b6f,5019,2,7,False,False,False,1,0
+4,2c0b4690f76eed392ae61c20b2edbca00b81769abbc4ea04c428e74c1d6dc485,3735,65,96,False,False,False,1,0
+4,2021741cde0fbc3453f7034ac24385a3aa05318af3c72beaff30a0d396e22b8f,1767,\frac{3}{5},\frac{2}{5},False,False,False,1,0
+4,5c3c158cb2371c8edca8d249d9c1adc1d271ae8ae7275d3dbfab4031b5088fe5,3946,4,-10,False,False,False,1,0
+5,9d995ebaec5d9499ffe61cafd2cee693747f0dec8c0ec6865fbfca3b4cded0cf,7398,\begin{pmatrix} -4 \\ -12 \end{pmatrix},\begin{pmatrix} -4 \\ -12 \end{pmatrix},True,True,True,20,0
+5,a0a3c4b163af33711cd217dafadcdbb2a50371e2ce86fbed05f7cc05e84250f3,5137,1110_4,1100_4,False,False,False,3,0
+5,9c9e626ebf5577707572e032e6071f384cc0bd992617c9886937bda83887af10,5137,1110_4,1110_4,True,True,True,16,0
+5,1f88a1606adc32226c8dde22755697d422a34f6c09902e211ab2151716511252,4129,24,24,True,True,True,20,0
+5,0423ba5a3bad0cdca3b2e4654693eb8f3b7cabb4327acfaf510ee8910cf9bc3c,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[ \frac{\pi^3}{32}, \frac{\pi^3}{8} \right]",False,False,False,1,0
+5,e5ccf48c43f28049cee6313c39f72ac9531d516a508e05f0e8fb743b10a4f81c,7299,\frac{1}{2},\frac{1}{2},True,True,True,17,2
+5,4baf6505bdc1b77a66e9e34c26d3f918e6522dd8697d641d9ccbc176f4e549ca,6788,2,2,True,True,True,17,0
+5,0ce9d1d55f4657b4c4aec9ecf0f4d12cf4e901421ac8938962d77272d2a96236,1773,\frac{5}{16},\frac{5\pi}{8\pi + 4},False,False,,1,0
+5,39f2718429b23c0b1e18ed571aa815dc8a74fca49a907ecc020feafade3321c7,1372,58,58,True,True,True,20,0
+5,88fd47268d6125fc7be4c7ac621673254b3a384cbb6a7c6ddaf02ad782236c89,6038,60,60,True,True,True,20,2
+5,0a2cd375112de3cc0a85bad1c00601d70d51cd072f589a6295cca08ba1ca2fe0,6973,\frac{8}{5},\frac{8}{5},True,True,True,14,0
+5,9ec85c640cb2ede98ccc54738ecf3611efe1fa96ad02c2677e977f17df56d985,6973,\frac{8}{5},\frac{4\sqrt{13}}{5},False,False,False,2,0
+5,9a8de879cea926ad848d7df67dea2c6e001ec80861f31bc2104a96eb3f8cd6bd,4756,9,9,True,True,True,20,0
+5,83a1b66e2cf4b49c0aa6e0525b4080c053c243cabcbeecf6dfe55b4541f35fc0,3969,-\frac{11}{6},-\frac{11}{6},True,True,True,20,2
+5,d1d3b46a19b46418681376458bfcf2e6e7394a4e3c7e016cd86f6edd4a28fb20,752,5,5,True,True,True,20,0
+5,9d2ef80f824c0abf542fe24e01f0478c41926cff959684e2d868e7f02bb1a3b6,5196,980,980,True,True,True,19,1
+5,87d05c1a01956bbc733b763ef68284e9d271010c04bef3e2b791b11e21cc385c,2439,6300,6300,True,True,True,19,2
+5,2f850d3891349cf273447b3783ea6fb1bc68bf532dd3dd0afdbfe2b01dfa3a9f,7463,-\frac{33}{65},-\frac{33}{65},True,True,True,20,0
+5,4b9a44a2e5fb3bfc8f0a6904a8f4ada048cbe5aa44c858560d5ebec5a0d29a3f,586,21,21,True,True,True,20,2
+5,0ac4a9041cf01bf4bcd9a6b50de8d742ef720b95312b6a6355ab95e675538134,5043,17,17,True,True,True,20,0
+5,4a4dc4e3040175cf9acbf7b723cac9aa5e7e1706fc486403a0e155b49b9335e4,243,8,16,False,False,False,12,0
+5,9a8e452782d6b078a8b501c8e7a5f7f344e614f9c9733d5152733dbdbbf2c720,243,8,8,True,True,True,5,0
+5,766e5eaade4779a9f56d91587644d0e829d56c082ea74f4909102666fc40412b,7094,\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},True,True,True,17,0
+5,2e41f6cf1938f39ec03b258acde367897eccec1b881d860234b39adea04b51cb,7094,\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},\mathbf{P}^{-1} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},True,True,True,1,0
+5,9b92c12683120ad6668ee44ad8acdce04739368bc17dca003f66ecaa2109fe4b,1873,\frac{5}{54},\frac{135}{1024},False,False,False,9,0
+5,51327e62e8b93dfb49c1e7d08983041c79fd26daffb3f8d9803fd18909e047de,1873,\frac{5}{54},\frac{5}{54},True,True,False,9,0
+5,b2393374b0c77be2b64823225cd4e05025b6517190be5d37de187b2ddf268a05,3953,\frac{1}{3},0,False,False,False,2,0
+5,17eb18f1825704de8fc28cc49386976bf2c0e965d80630820211f20c099a1ddd,460,3,3,True,True,True,20,0
+5,8e8e036875a8c925d2e97b30de3b14be3d9cceb996cec2c2e08eedcc7b646727,3243,164 \pi \mbox{ square feet},164\pi,True,True,True,14,3
+5,99419d9fa21e95676c5f53ca758bcc68b777f1371baa35de0d1312e4a693d085,3243,164 \pi \mbox{ square feet},36\pi,False,False,False,1,0
+5,0d6d898b1d35b3234ef7c5ef119910e399b623194f3ea260c45dffee82875d10,6032,6,1,False,False,False,1,0
+5,a4c15e8c8487544aebb1891859efe05c97c92ed614caf31f59c8dbd4185315a9,6032,6,6,True,True,True,18,1
+5,9f88c1ab9a0289db2565e810fb11896929ef1b30e3f1db06974ee21558b25b3e,5745,11,11,True,True,True,20,3
+5,bc75d5fb09bf632d7a2bcb1404f06ea6f5ab906188d6808aa4b91f36d8aabf00,4689,7,7,True,True,True,17,1
+5,389dcae3fb919c0282f6862215e411eee64443444df8585223a0b734b829d7a7,4689,7,6,False,False,False,2,0
+5,02024f7d34ad16d7b7a093f31a2bbc4cfcb3e63284a1c44d0ade6286e9338ffd,2318,210,210,True,True,True,13,0
+5,08723f387762d02b09f247f051020c882bd0fbc0bb54c032c827b1e3ccd2be2c,2318,210,105,False,False,False,6,0
+5,1f58f700a0346eaf7c58df0b6da89985574526ae5937e518e4b2ab1e9fe0cbc7,6822,\frac{20}{3},8,False,False,,3,0
+5,bd2f25cacce5934874b708eab73afab9dc44f107b7051925232441242a766cbd,6822,\frac{20}{3},1,False,False,,1,0
+5,62a7867a5c19f2a66ca4c971c58426915964d97949118258182d20b473a5b8a9,6822,\frac{20}{3},\frac{32}{3},False,False,,1,0
+5,ceaca408295cc0a2e41e7cbfa4b4676dec2d340619cbe22e6601c3706aed4b03,3197,7,28,False,False,,1,0
+5,f77e2ce66f5f68f1e502692db9f96b7301cd3e573bdbacb3593128363bde441a,3197,7,20.88,False,False,,1,0
+5,4c64d6e36c4ebf633bc635a6a02a06ed47524f56ad4224c98c9d02768cd8d434,3197,7,6,False,False,False,4,0
+5,052ac046d0e39b28628e8fbaab38e35db174764f655d675fac2ed014a3b59679,3197,7,12,False,False,False,12,0
+5,b88099c631752a0286e09581d8fb4fc98b63ac80f107ac65efc0f924ea58fcb2,834,252,252,True,True,True,20,0
+5,62ace040498f52398d7277f75bc0610fd282b51d6aa67728b63ad6f0b505decc,7257,-2,\frac{1}{2},False,False,False,1,0
+5,41aeb689eaccf5ae411d51b15775181b4aa5d3e7c7abbc76d28e6186ae5cb6fe,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]",\left( \frac{\pi}{2} \right)^3,False,False,False,3,0
+5,b1d5388f8dd09beb027fb9e062b46e60f5eca5ef56188c21e06408dbf0d2749b,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[ \left( \frac{\pi}{2} \right)^3, \frac{7 \pi^3}{8} \right]",False,False,False,1,0
+5,1309ca9dfd146985129cf1924cd1f9494ee01698a7ac77779ebeb4f8d6cab988,7299,\frac{1}{2},1,False,False,False,2,1
+5,31bcc18d91bee3cb7c15227b5523131e7421c153f7a53d05a788444dd5c66c02,6788,2,4,False,False,False,3,0
+5,e40ecca4a83f6be90299b4d7dbe7f0f31adc600a90c82ab4669a8fdcbabfa983,1773,\frac{5}{16},\frac{5\pi}{2\pi + 1},False,False,,1,0
+5,dd7077ee08aeb5fcc569385dcd4b1612df6e06145775541ff64e7918a4cc06a9,2439,6300,5445,False,False,False,1,0
+5,f3eebc2ca2a3863be26caaa50943bfcd790ebec6937f3ae9492441fd677c0fea,243,8,9,False,False,False,1,0
+5,436a7e88427655ff29f718154edeed8504bdad85dbeddd492f1d84d058a079ab,7094,\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},"\begin{pmatrix}
+4 & -6 \\
+-6 & 9
+\end{pmatrix}",False,False,False,1,0
+5,987e29dcd5a8b770c9fbbcee7712b758e95413765a8eb21c7a541040e2a8c58e,1873,\frac{5}{54},\frac{5}{27648},False,False,False,1,0
+5,9e44ca24c40ee4f1f68f5a5efa3a82e5c169160f607a9b4ac273798cd9605288,3243,164 \pi \mbox{ square feet},64\pi,False,False,False,2,0
+5,c514afa0f64f814e2bedd6d0d66e73b65e0a7f4d89c17f157f51dbf20b83d9c0,3243,164 \pi \mbox{ square feet},156\pi,False,False,False,1,0
+5,985497645f5a483b5717d15f8e72d248158f74dad9750a6952e165aaf19e7d15,6032,6,27,False,False,False,1,0
+5,3c67a42cfe8c8a4895bb91ee91a6c8e9dbdd0c1f5b6edee91cd833109f79c7bd,6822,\frac{20}{3},\frac{1}{3},False,False,,1,0
+5,c51bb904c0a80c8ffe72487918e63c6b9541dc4b7b4368f13be836b19daa113e,6822,\frac{20}{3},16\sqrt{2},False,False,,1,0
+5,a85f41a6c653d19a27ff6b1f0b727ce50090185b0f41320fa73eca66cdf1b26a,6822,\frac{20}{3},\frac{4}{3},False,False,,5,0
+5,c1e79205eb13e92689eab304c08480d4e8d8af44ff9f129df5112346b86e1714,5137,1110_4,1104_4,False,False,False,1,0
+5,e2b4639e0561255cb0e421886f504de2ea5daa689497afa81187ed1bbfb8c77d,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left( \left( \frac{\pi}{2} \right)^3, 2 \cdot \left( \frac{\pi}{4} \right)^3 \right)",False,False,False,1,0
+5,4f7e0cd0746d86984d8ab0120137d7b90fd2ce259721253ece2912a0e846f9d4,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[ \left( \frac{\pi}{2} \right)^3, \frac{3 \pi^3}{2} \right]",False,False,False,1,0
+5,71b76760a5e4a4b313bc731a84ee75d49bc7c8212a7df3c6a4527b6f6ac9b872,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[ \frac{\pi^3}{8}, \frac{7\pi^3}{8} \right]",False,False,False,1,0
+5,1da4ff1d06afd7ed3dae85798a2d09ae6badd3b134c1eefb98e94468c0af7067,6973,\frac{8}{5},\frac{\sqrt{129}}{5},False,False,False,1,1
+5,269eea28c061f7aa64bc4447782b7477bd4774660c7d721b7f5b6c664d81ce3a,7094,\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},\text{Zero matrix},False,True,True,1,0
+5,9488dcf9600504ba718d1bf77de3e305a4d9b0eff39a98915bdc72bc91dc2d8c,3243,164 \pi \mbox{ square feet},100\pi,False,False,False,2,1
+5,1c8b0438285f020aff35f83a7c2c9290000efb7a25d18dd73b0014d603b5a86f,3197,7,29.6,False,False,,1,0
+5,adfcc783234f81b178d3816c8168f40b3e8740e96b2a6f320a23ba19e4115521,7257,-2,-\frac{1}{2},False,False,,1,0
+5,82db38c2e59e45b3c84219ae62b378bb3a590c102223a582e462eb2079692ab1,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[\left(\frac{\pi}{2}\right)^3, \frac{7\pi^3}{8}\right]",False,False,False,1,0
+5,cb2dbbae98ce4d46466de3037fc600818831c9a66dd904f257605960df66c973,5196,980,840,False,False,False,1,0
+5,f56a2145a461b010b8af2b2ac18bffdc400dccf920dfed5a6601086e44f2c41d,243,8,4,False,False,False,1,0
+5,93a06ff498ae2f5f6f9f22da6bd21da9853abfd71488cb4cd78b83fa50d2651c,1873,\frac{5}{54},\frac{5}{48},False,False,False,1,0
+5,725b108ef33dc01d77fa3e46b3d6d82f77e704de82cbc8bd89a1b4002b610baa,3953,\frac{1}{3},\frac{1}{3},True,True,True,1,0
+5,025d765a981abd9957b5a2baf418f252e7de3b3a82d8414ec276b6b14026e114,3953,\frac{1}{3},\frac{1}{12},False,False,False,1,0
+5,3491fa3ae2aa66f1833bded59f10608d4aef2cf639a96b5ce9bf31af68030102,4689,7,10,False,False,False,1,0
+5,d8bb8d7416734a4162e8f276c9cafec0bc31aca336685b05b1b1ffcd7dca82c9,6822,\frac{20}{3},\frac{1}{6\sqrt{2}},False,False,,1,0
+5,e83e42c830d91dea91561efa15c9b2799009cab2f124f97c6eade6b7ee27bb04,6822,\frac{20}{3},\frac{2}{3},False,False,,1,0
+5,d3d62daa19368d276db100114a45cdd316cc4c658de49d97fcbfdb2c07e43ec4,3197,7,\sqrt{436},False,False,,1,0
+5,931578e366987da73c5e71bf68ed61315528ea97fa7eba6327adc2091269b20d,7257,-2,1,False,False,False,1,0
+5,a53537e085e20b101c57349ae3754cfd0b489fd2580ec0d2c61bbe9130a47ebb,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[ \frac{\pi^3}{32}, \left( \frac{\pi}{2} \right)^3 \right]",False,False,False,1,0
+5,51ffede4b0975f0da72d0d209c00da8a1e112598c8ba778f2e9751f2ee3acdf0,7019,"\left[ \frac{\pi^3}{32}, \frac{7 \pi^3}{8} \right]","\left[\left(\frac{\pi}{2}\right)^3, \pi^3\right]",False,False,False,1,0
+5,845ecc9d7e217637ec6d484ca28ea5bab8613776b6fe04133bc1313fcd1318b7,7299,\frac{1}{2},\frac{\sqrt{3}}{2},False,False,False,1,0
+5,bc317bf8505c24f956fa048b868971eff5245729e186d42c77419feb5445106e,1773,\frac{5}{16},\dfrac{3\pi + 4}{8\pi + 4},False,False,,1,0
+5,99dfe553068fab6f24832091346b9c78f72a0014f0eee72b359a833fb4cd3861,6973,\frac{8}{5},\frac{7}{5},False,False,False,1,0
+5,8fff7d8861e2cc170b98d6847481570e20c4de0809ae2f649c1b1a87c85e650e,243,8,3 + 5 = 8,True,True,True,1,0
+5,e202f1fae732ad764215f9e46ee52070d0b97130d4e5dacce0155c825ff8b7d2,2318,210,120,False,False,False,1,0
+5,b0b87edd644fc5ce4cb49b505edc37fa36c64d2ddba90cb8fcca49d34ee2aa88,6822,\frac{20}{3},\frac{32}{3} \sqrt{2},False,False,,1,0
+5,71bacaa96333521f1458276aed96bc5d8f586bed4ef5bdd76b0c8c5ab41d259a,6822,\frac{20}{3},\frac{2\sqrt{2}}{3},False,False,,1,0
+5,1da680128d06c4d58c211e66168a2cb43a29a31f5c4da141e265f0b6c423acdd,6822,\frac{20}{3},\frac{8\sqrt{2}\pi}{3},False,False,,1,0
+6,fea0602fac71be2f1a841c77bffe84941b675bf62c82bd8f641d20bbdf8659e3,1714,2,2,True,True,True,20,2
+6,e0b160615d3b41070cd26e94a51f9b76348470b7da4bf399b79afe0e613e4b03,4092,2005,2005,True,True,True,11,0
+6,25953ec36ae3fcea20a7ebbd1e0969ef76be2a93fcb5577f928fe74fafd47a21,2867,\frac{19}{37},\frac{1}{8},False,False,False,4,0
+6,4fe0b66034a608323edca3d87c32e0d6ed550d8135380a854ef4390f6d9394ee,2867,\frac{19}{37},8,False,False,False,1,0
+6,ae02ba3a9cb30986e814a17d7a55d1becce54f6bf0798735781b608722c37371,2276,\frac{3}{16},\frac{3}{16},True,True,True,20,0
+6,ac4726f911cd357d6aa81568fd57b0158f86ca8b54fe0b623c9b01c8a178345e,6953,13,13,True,True,True,20,1
+6,d3f2d56c334341eff9a9a71e830b579611cc710ffe2c85f44e607b05c2ebcb70,7267,35^\circ,35^\circ,True,True,True,18,1
+6,c96daf276e8dba2c98b6a52a193753679c68d0ff64d45c86d5bc1bf2a01ad7c5,6878,\frac{7}{4},-\frac{7}{4},False,False,False,8,0
+6,f7caa43f390f60f678e9c93944ac768eee3af02f2b37b4af966da2061c5b296f,6878,\frac{7}{4},\frac{7}{4},True,True,True,12,0
+6,c436cf3004d568cc2253767a000e4bb7f7ea675f35f782d521875f8c9b9735c6,5113,4,16,False,False,False,1,0
+6,c7b434ea4554e33088e1d04e32156c1c3d252d9eb29d3955ae783fd57a92c7ee,5113,4,9,False,False,False,2,1
+6,e7798a0128eaadf172c51c0d9d16b2e2792361f3abcbde289d5475d80203ced0,5113,4,4,True,True,True,8,0
+6,d764cb4b72a7c3f22f748a912e8648c21886f4e5ee2b1c9e51dbf32fc7f6ffcf,4688,"\text{(E)},",E,False,True,True,20,0
+6,09475e8f0918e4af1404b651d3e2eaf3f135b5029bde08e24c61e0bdb590f8ac,1702,13a^2(a+7),13a^2(a + 7),True,True,True,10,2
+6,285882e084662edf87130b864556a0e62e71db1696be63a53c05fb4641c8d850,1702,13a^2(a+7),13a^3 + 91a^2,True,False,False,10,0
+6,a33d4096a67f6b36ebcc55a5f7301323b5a5eed1faa63e2185b36fbfae5bad7d,1929,194,194,True,True,True,20,1
+6,8abceaf9cc350a2f466e460a662768040c30add050fbf2d4e19c569a208367a5,413,-10,-12,False,False,False,1,0
+6,067222908bab48ed7530178c68250f63ba0b4c147d0f3b29ba4aa948134e59e0,413,-10,-24,False,False,False,4,0
+6,dc532969119f6e982dc27274e6a89193c55c0275c96fc650ec7d871a7235ca48,413,-10,-2,False,False,False,7,1
+6,2ba155c706bcff8cfb058785a2529290d96176d9deab59593d5ad9ea8fab6cc9,413,-10,-22,False,False,False,1,0
+6,06241a137fd971bfe33988671616cf6fa93c6832df3a771153dce186d2bc57ea,1858,140,140,True,True,True,20,0
+6,c353b65176374a55c9459c7a87e2bcb23ccc3426cd39b47100f8d14b58115c78,1953,0,\frac{1}{24},False,False,False,6,0
+6,030d40135eb5c06e225d48cef10d06429c12c58c11c05006f36062d290b9a8fa,1953,0,0,True,True,True,12,0
+6,587acaa419ea047512fc9947a28390d4ca322a47a229e8fe46a9a1651e1bc550,1953,0,\frac{1}{30},False,False,False,1,0
+6,b75efdb7eca126ffb8f2651a44a4f1e7c479a580145faed523ea67c75d5de81e,2234,\frac{1}{16},\frac{3}{32},False,False,False,5,0
+6,2a384ffc78124b373df30df9b5adf9bf695f500ad7c2c24bc228b0060249311a,2234,\frac{1}{16},\frac{3}{128},False,False,False,3,0
+6,8afc7728de95d231b45c5f518c7c8e6b935e0e5e1a2da47350e1f1772ee736a5,2234,\frac{1}{16},\frac{9}{128},False,False,False,3,0
+6,083b996727e0b46d8a664e3737dff6c55a11949bd7b463060964c10424485ec4,2234,\frac{1}{16},\frac{3}{64},False,False,False,3,0
+6,32118e3de3972bf03ac57c44c79aeef2d60e9e1755b80ebc9738e3f0a283af7d,4289,\frac{1}{668},\frac{1}{2^{667}},False,False,False,19,1
+6,009f54d18e4d835287c5032361ebde2a19a1b964c8943daf268016670f18ef7b,1704,\frac14,\frac{1}{4},True,True,True,20,3
+6,63eaf1d8df524db9aa5bd1576153c5cf3e7bc898f08e9a18ae5514c701b8fddc,3014,36\pi,36\pi,True,True,True,20,0
+6,e6085bfedcbff0ea1258d64eb3a2b0d60caa33c077b394bc6077cf5b3fb02853,527,10,13 - \sqrt{279},False,False,False,4,0
+6,8eafbd43587ffc946e8e548a4354376097f35fc03e4e678dfc0260584dac4749,527,10,10,True,True,True,5,1
+6,fbbaad8a71684b9d43fda03e114ccac238cf07f96223c51eb36d9c545e7f5d1c,527,10,\text{The given equation does not represent a real circle.},False,False,False,1,0
+6,f4fd953f3d6c3c67634bf0cc117b57830d6f5a1c0cd10c7a1284d818aeafa437,527,10,\text{The equation does not represent a real circle.},False,False,False,2,0
+6,dd680605c506624cf56a98a0b5f3e7f60611d2d7ffb1a83165493f7c3c27166b,643,16,16,True,True,True,20,0
+6,4b04e29019c7ad1d3a5b2712de9ed063936fd29f831a074fe1af072d9c74c384,1024,11,11,True,True,True,20,0
+6,bd4ed05076e66de495ff0f258a8c1818dc81b9184dfd96ee61746d2446b58474,6515,183,183,True,True,True,20,0
+6,9c60e2aff877dec3d96310ac2c2ae28e27d21dbd7dc72012120f0aaff4c0fcb3,2502,255,255,True,True,True,20,1
+6,57b13870ddb23b14c787f263152977d68d654a9d98c5823e3c81279fd302d8c1,2424,1,1,True,True,True,20,2
+6,56217b1b4321f3f7afa0c94acbc7d02b373def0a21a0992bbadbe8e4f22e4e27,5478,-37_8,-37_8,True,True,True,20,1
+6,1a1706e24611ac9b6d7256a5d0b0704d598351aab89344215e29f27aba8813ab,6031,13,13,True,True,True,20,3
+6,aecb787ff9ac5693048a46418a50120e4018224fe207599ac8c2d9ec18a9914c,2871,6\pi,6\pi,True,True,True,20,0
+6,67e590366ed86b92911aedc51a2b62e75e02856140855145d01296f8b5ceb43a,6860,\frac{50}{3},32,False,False,False,7,0
+6,e5b545a274f36cafc2ea22faebad99e27f00904e048268d4e7d01ae89dda2544,7101,"(2, -2 \sqrt{3}, 0)","(2, -2\sqrt{3}, 0)",True,True,True,19,0
+6,5104f48ba89a6ef657bfb1adf34c5c79a046ae841270d30da2b37d7f6d37879e,775,74,74,True,True,True,20,0
+6,2b5a8bb97afad6434f3beb1d5fc197fb329d2d1df87dcc55f0af646d4cd1af68,4889,10,10,True,True,True,20,1
+6,29286565704ad17832b2b7afff83fe38cc42bd06ecaccbf25c8354454380a3be,4092,2005,-995,False,False,False,2,0
+6,bfdb74bcf6ea22c4abd6835a941c6d1926e9f2f8b9c650952dad231834bd19c9,4092,2005,-1001,False,False,False,1,0
+6,e6c3aed0a94a2652c03c5a5b116caf065f7a59302f50ac99817b82ad4c2e18e3,2867,\frac{19}{37},3,False,False,False,1,0
+6,7e50cf05a7544a33b67f72c37cef525e2ecc7ea18b0c7ff37bf895e55b3f7ea4,2867,\frac{19}{37},\frac{27}{64},False,False,False,5,0
+6,3b876279a9851f9f0c8d9c2283d5f823a4d65ed809e31af9d3fb39105fc6c464,2867,\frac{19}{37},\frac{9}{64},False,False,False,1,0
+6,8cf1e0bcff35c37a90ea610094bac937f3395c64e3f57f63afe6cfa8c0a0fb2d,7267,35^\circ,35,True,True,True,2,0
+6,2f9f84b0063797e87c46fd0fc9964e01e9538d1d29612f30cad61f1e035fc56c,5113,4,3,False,False,False,3,0
+6,65cee7a530dd9b4d74e3004b7f11b845fb6bb038884e6259bf06b7802824b91b,413,-10,-9,False,False,False,2,0
+6,e37ce27ac01d0e8991334ce63f0738f2765e66e57a9e185573f2928ea9fb23f3,2234,\frac{1}{16},\frac{7}{128},False,False,,5,0
+6,bf3b1be7acae05deacfde66c4525f42e75a9648785ff74ec32ce9602942b9a04,4289,\frac{1}{668},\left(\frac{1}{2}\right)^{667},False,False,False,1,0
+6,33a5b6ca8ce90948b0658bf8137cef2761507831c83fe1549b44dfce27271219,527,10,"\text{No real circle exists, so the shortest distance is undefined.}",False,False,False,1,0
+6,ea3695f84eac1198e93b5fe715968d133404cb8baab5664b950fbeea658f20b3,2867,\frac{19}{37},\frac{1}{2},False,False,False,1,0
+6,db08fae15d2e191a9e43ba1ee1d4bbd6fd81253cb32662cfe21f4d64c707e801,413,-10,-23,False,False,False,2,0
+6,bb2552c16eb3e3a2eb9424d3891cd3e8ce0feec49477bf047768f33361af9a37,2234,\frac{1}{16},\frac{25}{128},False,False,False,1,0
+6,88bcb8aa1def506ffbfeb9ae19584e5fcf54879eaa228dade0453f3301528ad2,527,10,\text{No such circle exists},False,False,False,1,0
+6,4dc87ba51b2b718082078b779c1ec94dbfd22895b05fedf8b70ce940bc4bed57,527,10,13,False,False,False,3,0
+6,62910cf1e04247d49255a905ea117ac7656e5c462709ea2d3085287c84d2d097,4399,98,7,False,False,,1,0
+6,2c19b58bee3c86e67361f23d4462f86f0de54973b1370168b160567964f9bbdc,2867,\frac{19}{37},\frac{9}{16},False,False,False,1,0
+6,93ac6c5ccb8819a4fed5666a9bf4eebe8965e43e0ed89a0a3785479f8478e174,5113,4,18,False,False,False,3,0
+6,3811b3f79b6266080dd3ebf9ea437b1f68b5e99c03f558b6ea71996226d5177a,413,-10,16,False,False,False,1,0
+6,1fb8f725563bf9fa7d2adc36918bc63bf1b3e1b780dff96e1781823c62c0dd79,413,-10,18,False,False,False,1,0
+6,dc82a7498638b5d1679b918630e09c930f530c875dc17f43d3db474a5e4153e8,527,10,12,False,False,False,2,0
+6,fc922bac4deccd664ae729a0bcddf48f7bcab2318ef0e6c9853fed2bd43fb5f9,527,10,"\text{The equation does not represent a real circle, so no shortest distance exists.}",False,False,False,1,0
+6,a2d05c67d86eb5fe40e7e429235fca3c93ca47e8ca60d00f68c14fce86801a11,4092,2005,-2001,False,False,False,1,0
+6,786fe0fc906cc10e675b14639d7da7a7c01aa2b2de80e25a7e3d9ea1772a5956,4092,2005,2004,False,False,False,1,0
+6,d078b1fc270ced5a92ed3f1077e45651ce574a6ca83e5f609f64ddf95b8bdb37,2867,\frac{19}{37},\frac{1}{16},False,False,False,1,0
+6,f10ca0fc9938a179eeb0629729479fbead6effd26297d5fab1d99cfca9571f6e,2867,\frac{19}{37},\frac{1}{64},False,False,False,1,0
+6,83aa1d296b2bf17166920d9db2982dfd72fdb1cd4f35c20f3e16017e840afa69,413,-10,-20,False,False,False,1,0
+6,7e5c8c3b67c113ce6aa80a9aafc690de3769ef36ffe4b79693e26de58e0bfbf6,1953,0,\frac{1}{6},False,False,False,1,0
+6,c54ce3f214e39ff52de7b9faa8e98042b386f642425d5bf36b75a9419a6717fc,7101,"(2, -2 \sqrt{3}, 0)","(2, 2\sqrt{3}, 0)",False,False,False,1,0
+7,2648d4a0216b8718102cedaf6f74ca7e15715adc8f2f17262fd5c71667c597ba,4736,3,3,True,True,True,20,0
+7,05235b2adfe2605616c0794d44a92fafa8427a1943fe3cdca1e131202fea8a8c,252,{17}.,17,False,True,True,20,0
+7,ad17b6b38d79e6a1095119ca5442af6457a1de22af896424a9f86e9cbd644aea,3445,"\left(\frac43, 1\right)","\left( \frac{4}{3}, 1 \right)",True,True,True,20,0
+7,a318622f70f1878bd2b8a37e87d8f986eeb8c1d9c7ed48e09944c46e173422b0,4123,52,52,True,True,True,20,1
+7,c66d1783261c3324de323e763a1178c630df4388afcd23ff36fb9af686aa4cd2,6559,88,88,True,True,True,20,0
+7,d0ccde116fcee9606d07b5add2c683151feb6e57822a50e641ae1482771d1915,4559,\frac{18}{19},\frac{1}{38},False,False,,1,0
+7,896307a784844e6ae7029e13a4a1635c863f5bb9b49d8ecd141e914a0f93da20,7315,\frac{\pi}{4},\frac{\pi}{4},True,True,True,17,0
+7,63c241c9d4b7f84d86147b35e5850a030d2405e20b404e7fc7be17bcb06f1c03,2368,\frac{1}{52},\frac{26}{663},False,False,False,2,0
+7,39b9424c68d9b171d02904238cdd54a6581e36145e007f1fb4dcc6db5a602015,2368,\frac{1}{52},\frac{1}{51},False,False,False,11,0
+7,77c95c46d03dce80ec6ac477a0f3e7626a197b2ee3e2e43be075c104aab54678,2118,70,70,True,True,True,20,0
+7,c14a8e644d9ed332d694e3b15221eb1509335ddf58bc1b7ad7b4aab0efa57dde,6652,9y,9y,True,True,True,20,0
+7,dafa16f22bb6af86774ffe9979395678203622a2be2d4fd65b46ce8a995757f5,1184,2y,2y,True,True,True,19,0
+7,e7d7894d7615dbf690e51ece27535fb714d6d94195723347c0bea886603336fb,6781,\sqrt{2},\sqrt{2},True,True,True,17,0
+7,9c045f0499fc973c36415a28f1644d201fd6a0813861b59921956bf129c1fd59,6781,\sqrt{2},\frac{\sqrt{30}}{3},False,False,False,2,0
+7,90c615c60f4f779f0f2c0a7a315be32d9122b7177021ee73aa8633b8e9fdf482,1236,4,4,True,True,True,15,0
+7,8685a943e4089ab0bcc4efe4db552f4a9945077622a1b4e18a25f9239598f3ef,1236,4,3,False,False,False,1,0
+7,bed5117fca5513bf48602fcfb28af296398ffca962492c5dcfb20c4f4f94c4d3,1236,4,1,False,False,False,3,0
+7,24009f883e5f2d2b19a3ee0c4192e9b9f520c2ec704e2f68b7458aba55863b4e,1476,5,5,True,True,True,20,4
+7,ad135e619b5793c5fbee19ea6b145483acae4f5b83ea2ca31c8431c4e45fbca0,6250,120,120,True,True,True,20,1
+7,a3ec4f30f412dbf919405eb477b0876b4a4d27abb883bb56bd7c1b3bf4865d73,6159,240,240,True,True,True,20,0
+7,446c33e27c8d15a94aaa5483b13069d4fc4858622856faac80e60572484a0163,2960,185,170,False,False,,1,0
+7,6a9e0140d305b4dce16e68a59cc14e721dad49de11794dc59f6765487c4af5bc,2960,185,260,False,False,,1,0
+7,07cc9af0f96e02b548bdfb5e3b6f89b5565326c2245b54341d6b37eb0e8e2fe5,2960,185,254,False,False,,1,0
+7,19285e5241c1486498f311df19f4f7553f9bd7e885e845c571d54ba036d76214,43,\frac{1}{2},\frac{1}{2},True,True,True,10,0
+7,bd2c2d994e7d4bc947f003fc0405f168307bb3ba6f602e99f747a73b84ac7d9e,43,\frac{1}{2},\frac{37}{74},True,True,True,10,0
+7,d55557b8de3b6734a5bab73a06cebabfdfaf1c133440a41d353796384a0feacd,1022,6,6,True,True,True,20,0
+7,5410426543ca61d00fbe255cfa94f5b356fca3d1691f844fb6ba33d87d968b67,557,28,28,True,True,True,20,2
+7,43ed6f28a4b4256f6f1232471ab3d86915a7396623625e6e5848ba298db2e341,6185,2 \pi,2\pi,True,True,True,20,2
+7,43fb50d8b0bb1d024d04b67e0219a244263e78657d0d3ad1eff468e1ffadea2c,2153,216,81,False,False,False,1,0
+7,a2c59c9f881584e95056690c17875086a6700c87efdc0b353cebae17709a8663,2153,216,133083,False,False,,1,0
+7,ccaee1ec0c458d768c79960d7cefe730ced246e2860df3299189935d3de19d82,2153,216,5040,False,False,False,2,1
+7,b13ca3ce67418d40bf7f97d5142dce453284ffa4169d0ecd7d768b98972f861a,1595,7,7,True,True,True,20,1
+7,5c3091aee03c280b433d3dfc660b91e79fc2faae669517149e5b2083bcf4fa38,5869,6\sqrt{3},3\sqrt{3},False,False,False,1,0
+7,9312941df9c9840227cf151750d5384c16cc01004ccf641de6fe05b61c56c539,5869,6\sqrt{3},6\sqrt{3},True,True,True,14,0
+7,9af403842904c35fee03e17d03bb5fab2f8a597960241f53845d2a09992e4584,4052,198,198,True,True,True,4,0
+7,6a5affb75ba8e66c2377107a9dc7afdc1124b1af2f5a8d0afa01549c74a040de,4052,198,199,False,False,False,7,0
+7,ea2128bf225bb0b05f63fc4b4ccb63d3bcb45ae73588f2da583a46ece633cd31,3177,39,13,False,False,False,1,0
+7,0651adb73e698db372211204023f6d0b2380f37ef84f66576d873f41ac5e43df,3177,39,49,False,False,False,1,0
+7,40c60adc238612332aaa7b2496a2605f9c28b762db4cd34dd3a471d518cc2e6f,3177,39,52,False,False,False,2,0
+7,5c6d269dacdd7f6559c0fa0aa2ca4d2d4c2cb99f7fa582784645671a7ded5f4f,3177,39,40,False,False,False,3,0
+7,ced1fd79bbbead6b4b48fe02c17b713ec9c4f1e40c64db6e0d2e335a370c9649,3188,6\sqrt{3},6\sqrt{3},True,True,True,20,1
+7,44118d8066ccf6cff3b8f012c40328dcda9da889c0b5d1a48dc3e2a313400b0c,3198,6,6,True,True,True,20,0
+7,297f3a5d37e71f8e28e22fc3b6d1db7d2406e006c867dd7ac71f355d6abd7bc3,5539,124,124,True,True,True,20,0
+7,a56d6fe96459a4b7193db7bbe6b1845c3b2029d5c14a0087d6e163dc73c30bf6,389,-1,-1.5,False,False,False,6,0
+7,e521276d33953c1c4c1c6fe10c5cc3f85c4488f9269c2e284b2a68a71555ca71,389,-1,-1,True,True,True,14,1
+7,23258ed7737d2e8572a27a4eb81a414993cb14f171216acae76682cbeaf5c609,3896,q^2 - p^2,(1 + pg + \gamma^2)(1 - pd + \delta^2),False,False,False,1,0
+7,949c5d5f29a1da0b4881f1eb866f917cc17554f8aa8d304588bb815fef5ef0d9,3896,q^2 - p^2,p^2 + 4pq + 4,False,False,False,1,0
+7,dc46456634c2ffdb9b59de6281f61305479a9797842b8691e137b9ed90555c9f,3896,q^2 - p^2,p^2 + 2pq + 4,False,False,False,2,0
+7,6aad70dc0b19035f885f07131967ccc7973d11cbea364ee71176584abc377e4a,4471,"(-4,-4)","(-4, -4)",True,True,True,5,0
+7,15304f799857c7abe272f3a02fc142ce3491b0152ae422d4282be349a9f97487,4471,"(-4,-4)","(-4, 0)",False,False,False,3,0
+7,f072809f519b7124bc9af7f45338c4ee10ba84a720ad93760ada55adf272744c,2368,\frac{1}{52},\frac{2}{27},False,False,False,1,0
+7,2e187962783e9211cf7366995e1be6384efd3bc90d464817bf6f48692121dc83,2368,\frac{1}{52},\frac{1}{68},False,False,False,2,0
+7,c48034e3200690dec466118f8aec9f32e563ba7d5b12f5d2d8208c657a75bcdb,2960,185,155,False,False,,1,0
+7,1d8be6b772b4aed162ed75b1ca282135903d11bd5d482f791354594d50fcf06e,2153,216,3024,False,False,,1,0
+7,b473ae17231a6f4e3646163d5996818ebec566a3e7511cdadd05a934505441a9,2153,216,15120,False,False,False,1,0
+7,69ce38c00407fc065c001cf25cd649df0e0625461d87213b519079e4bda7f9b1,2153,216,0,False,False,False,2,0
+7,80bde1ccd6ced639daadf1fd2bd8d7c02c3852b9975cbb5107549b13b3383bcd,5869,6\sqrt{3},\frac{9\sqrt{3}}{2},False,False,False,1,0
+7,a222929b41da52c2a0c800fba3c66f06deb56b1ce4cf2e8585065db5f71a7986,5869,6\sqrt{3},\frac{\sqrt{3}}{2},False,False,False,3,0
+7,4b77ae68778be1e3d3ea2ace7caff9f70c7babef480c257904bf0dcceed6e6a7,4052,198,100,False,False,False,1,0
+7,66504442f98123ad79d5a045dbaf25f4b86cc575f73a9072457b2d4795742677,3177,39,48,False,False,False,1,0
+7,49a8e749a7c372bfce2300c8328dadc9a93d5a5a2287171bafeea1106328444f,3177,39,45,False,False,False,1,0
+7,3b4c6ace5a912a3a816ebc8d24f4a69bfeb5f5b7d33dad036d06db2035494809,3177,39,56,False,False,False,1,1
+7,96beede7a164fc99b03d077d00cea64675f8e65d1895058b139abd7190e60a55,3177,39,63,False,False,False,2,1
+7,69cb1037ecee2418d1a95772494a1354bcc84afed108ef53b03e7ea671b5757f,3896,q^2 - p^2,1 - 2pq,False,False,False,1,0
+7,6d0b1bc048b89bdf28dc36f65d303deaeb26daa3184f4f7162b4362a3cc17f42,3896,q^2 - p^2,1 - pq,False,False,False,1,0
+7,ec45bb819327ef5549647ea647d33f13e411a413e70da2b52fbf5d14b0062bc4,4559,\frac{18}{19},0,False,False,False,1,0
+7,3b03dddf6251be5a81145d81577fef59996c62a54dc2eae424388b4c2a213c98,2368,\frac{1}{52},\frac{2}{51},False,False,False,4,0
+7,ae13181f27bdc6bec9d8994f758bc6e32d5fd43d9378923311cc95319faa21db,2960,185,127,False,False,,1,0
+7,f029b4f70bdacff4db59e92bd5486c6835da3c28c4708c2849582636738edc0b,2960,185,11650,False,False,,1,0
+7,41c87edaa4d274a0000f6d03620e132841b54c4ac37f32345a976ee033b37e2c,2960,185,142,False,False,,3,0
+7,1cdcce467f9dad0864504f36dafd968b68914bb59e2235c5aa303b51777d834e,2153,216,133497,False,False,,5,0
+7,913cd7aa55f52fa0a8fbd15a611d5e1c0318403b350240ca220e31d74aae91f6,4052,198,99,False,False,False,1,0
+7,0f9a1af0a08fd50213d6fde9215abc813ba93de641057a81f54d326733f6120f,3177,39,17,False,False,False,1,0
+7,68a15408d002aa9fe85a512ed336c87a6c1febcb5a056101a6ee78e569c1ed56,3177,39,24,False,False,False,2,0
+7,c9e4d6b472ccabb2ce7d88b04370465f3d930713f24e03065f2849c3d4d98dc5,3896,q^2 - p^2,p^2 - 4,False,False,False,2,0
+7,5ad2daa2e6cb5fa51bed9322c804497ece50c54b7eabc4c49b21c545cb0c228f,3896,q^2 - p^2,q^2 - p^2 + p(\gamma - \delta),False,False,False,1,0
+7,9a9b592c59625669f7629d7257651464a866c95c34838ba2407e6ff7b8beb5aa,4559,\frac{18}{19},\frac{1}{19},False,False,False,1,0
+7,36d92cde48c39f294b368bd4fc3aa6de17a8696d2e37d3b8fa3702af7cb324de,7315,\frac{\pi}{4},\frac{\pi}{2},False,False,False,1,0
+7,c7872c71a39d2bedc403fd449f3e449e6354eadf98173ba8836e621bfffb0759,1184,2y,ny,False,False,False,1,0
+7,3fb0446d06b3e4e38337b83696a3520cd4e3da16b872ad3368b8ea73345cea3c,2960,185,53,False,False,,1,0
+7,b3d5ab189e40ddba194a4530ac1b4b72b997fbd0294c878e2327a91147cb4658,2960,185,27554,False,False,,1,0
+7,bae05e8f56759defed76511bb360602ba58a12f7e566f3e85193481e8c2e433c,2153,216,810,False,False,False,2,0
+7,90c337c4bd1c471e682353e3c6a05ef0d449c2026ffda39a2a8497f2a484d418,2153,216,27,False,False,False,1,0
+7,b794a93ef8a86a2ddb3abcdea082dc45bd54ea3ebe59e77bc9757558a54dee86,3177,39,23,False,False,False,1,0
+7,d8e7849f6d30af3fb6b7cb38b4c9de754aedda77d145dc55ae12f8427937b466,3896,q^2 - p^2,q^2 - p^2,True,True,True,1,0
+7,fb58da220de0bb84fb73ac747408fd537cc286c8a1a4b3e5bb774d6ac5d20e6c,4559,\frac{18}{19},1,False,False,False,1,0
+7,bb401d2613df6b2e8ebb006727762b57131236a968288cd869cea14f4dcf7214,6781,\sqrt{2},\frac{1 + \sqrt{21}}{4},False,False,False,1,0
+7,8ad7f55cf074234c05f4cf4b76f3329e045925992106285d8368e11a83feb1e1,2960,185,23,False,False,,1,0
+7,1f6e6d5b93fd98124b7d3bf27568179fc83fcf44a62ec22bfbc3f0bc521b2858,2960,185,241,False,False,,1,0
+7,16722f3550a47ac5c15983623fa081b673fa2fd063cf1b527126076c1be43de2,2153,216,72,False,False,,1,0
+7,7c2c261de93b00ea3e836e52e1e388d39813afc81b2821ae973580c15dca7b77,5869,6\sqrt{3},3,False,False,False,1,0
+7,685472f826fec24ed92a1e96da6f48ffe3ce2267c7556ee994e9f9e36f932ec4,3177,39,10,False,False,False,1,0
+7,c5f3018020cb0778d92805dbde8bf7e4e7b8d182a2c2122512c827af6a486d6f,3177,39,70,False,False,False,1,0
+7,c09a3bf8f8b168002e3a0d3e13fa847da10e9eaac576dd4623619ea00dfab11a,3177,39,7,False,False,False,1,0
+7,6801b6c29eb28044cb3900e0b5381c9eef94ac3e710edf0a9313d98e0856d0fa,3177,39,43,False,False,True,1,0
+7,59650d4332c6cac9d1b31d128fd77d2e2698b1487d485ae59e0ecb8b4b938692,3896,q^2 - p^2,- (p - q)^2,False,False,False,1,0
+7,b906542b8eb84654ce78053806beff56897779be9f737517a89896e7fb03ae58,3896,q^2 - p^2,p^2 - 4q^2 + 16,False,False,False,1,0
+8,955450657db036b5cf41687878bbaeea999df2236464cfa6adefdf9702330fe2,3688,8,4,False,False,False,2,0
+8,d37339b119e15dba40db2e54f69fb1dc3f8df09fe8fd01411470018ee0ddf354,3688,8,9,False,False,False,1,0
+8,be74f62d85b58412762aabf8317de8558f7869dc259e9ce0ea92c5e965b3c359,506,\frac{2}{3},\frac{2}{3},True,True,True,20,0
+8,6b9a2c0f5e36418d6208dc1dd3f0f89a37d8e649d73a2d4eabb75ada14fd8a78,6673,4,1,False,False,False,3,0
+8,57bac7336aba03d613b84c0f7e21cb9590758689e26b772052d04afaacef4563,3954,4,4,True,True,True,2,0
+8,5b0eec735927e016186c4f1986f164264dade15ff802f3d95f2d88b51743013c,4758,991,991,True,True,True,17,0
+8,3b4ba8344a2f223ae5a2f23ebfcc1f7b4d3543e880cb179b22d99fb0cf5cb6de,3842,-8,-8,True,True,True,20,2
+8,2963cc6e2010f07685a1bdbe402b9b864b0c99c043154bdc12fbfbc7e52040b7,2399,90,90,True,True,True,20,0
+8,d6c42286ebb0862c1c8d7e02c67016762ba8da59c1933073b3284b1c20763ac0,6419,90^\circ,60,False,False,False,7,0
+8,62addf70f303fbd5c11c0e2c0b967540a3d15b7ca1bd6368cea7d6d44a0b3ed5,6419,90^\circ,90,True,True,True,2,0
+8,69eaa48ca088b069d4b17bceb33a5c5fd569ae8e5afefcf3d4cb866b3476cc9f,6419,90^\circ,90^\circ,True,True,True,3,0
+8,3b91d0d4dcc4f1f69fca091270a0cd63b61da34665852f259509824fbd54f419,4027,-4,-4,True,True,True,20,0
+8,d5a7771221e696a0cb4c4f9683a8b14a6513afcfa2cfe051a298c5b20acfd730,2197,28121600,17576 \times 100 \times 17566,False,False,False,2,0
+8,3eb89fa0ba06fa8d469f82ddce115c2c49eea33b5068574e46ccc9ea0e187304,2197,28121600,28121600,True,True,True,2,0
+8,f3be6cf0dc9e63cb4cb890ca8e1aa25454abdae7a7b08d3047eb082724d5a738,2197,28121600,0,False,False,False,3,0
+8,a4b60137428e2cb4b00476a59a6ac0f05d97a923de1664bedd1efe096633e6e7,2197,28121600,"15,\!818,\!400",False,False,False,1,0
+8,543a7a95e4fe934f90691bd936b66980c4da68205c424313511374ebe00003a0,353,"[-2,4]","[-2, 4]",True,True,True,20,1
+8,46ff863de1a4b2de1e8f813a7db8ab30883c4bb4a7d77ca143a91d5b98503dfb,2907,24,24,True,True,True,5,0
+8,034c917bbb8a21c1d4380c09f429adb82d4dcea0e4119066a40e2f24b051ab88,2907,24,3,False,False,False,1,0
+8,1175dcf2055fe8342ef3ce9ccaf21fabf42dc88fb67c678c39369a9c7b3a5ae7,2907,24,5,False,False,False,4,0
+8,57c7e89de928a80ccf20d27f108872470ffb5f37c58db3816b824be6029a1967,2907,24,12,False,False,False,9,0
+8,1f5ea02bfe0459afed8ce463a1b972e313d8f8d34f10f15180be38bb2d74db58,5465,23,23,True,True,True,20,0
+8,d9604b4fd3076759f2d948571c8c52894ee43f7ad9fc948e6dbe84fa75051158,3968,\frac{27}{25},1,False,False,False,4,0
+8,a47b80decea36441305ac35eeac4d1b70e30b8e94836adaeb2d17da72198e63c,462,5,5,True,True,True,20,0
+8,39a690b258995f7484290b3651bc4009bdcf8609a9e3db73acce0b40120663d3,1510,108,108,True,True,True,20,0
+8,3e1cb21dc3f4276afade51f83deacd984a3920cb681ce630a23a0c69709bc9c3,2180,13,\text{E},False,False,False,1,0
+8,683ef6b4f9351bf65fd2de8189717fd3b6e307c94aa39b4ad9202b9617956585,6148,05\!:\!00,17:00,False,True,True,13,0
+8,4ae7b5e61cd02c8e45a503ed41e20d06c710f60d515204d5159155d498b64dfd,6148,05\!:\!00,05:00,True,True,False,7,0
+8,0666ced4ea86a6e261c0cc62ff1527c6fae085e1552a4ec6b433c36ce7780b9e,2714,17,17,True,True,True,17,0
+8,074c25b12888f7b367e52950e2b25f4525f15131d7a8de9d5eed4dfb48c18a2d,6129,60,44,False,False,False,1,0
+8,3eda5ccdea441c6d5edfa49d21ab210a131e58aedcc49b43d14d772158c45c3f,6129,60,32,False,False,False,1,0
+8,cc7d0a44b5187e6fd56f7c5679066050ea230c5881a887c82eaf3da4f770a3b6,6129,60,40,False,False,False,2,0
+8,0d91e58567335a203d9198a48574e57895b1b50529cab3bb998f29dcfb41f988,6129,60,16,False,False,False,4,0
+8,4011a3ceec62aa40122c6aa0dbad2bf2b21a113eebb4df45495aad6d976a1f13,6409,132^\circ,132,True,True,True,15,0
+8,224cdeb36920e685c18d8652f9ed3e51d7a0509c21c2ebc462c34f98845d5814,6409,132^\circ,132^\circ,True,True,True,3,0
+8,6192f78c60a2b4b97d5facb2b85b685d63677a09a310267103ad809b84651782,4060,"\left( \frac{25}{13}, 10 \right)","(2, \sqrt{96})",False,False,False,4,1
+8,0372950aaf412b80d349b799f56b7fb750d0f71fd1b19d696164d0badba41457,1289,2,2,True,True,True,20,0
+8,cefdf6da15fbfafd2866a9ddd38346e2c06d04544bc0c5745d992c903a293251,6428,14,6,False,False,False,1,0
+8,cb126990dc1f20c63aff0b035d022009398712d10fcf963fa27a8ae538380e5d,6428,14,26,False,False,,2,0
+8,3511e70b5954fa7454675ca67121c2f40238cbbe4f2a2ea48bc81bd0af1a9f3f,6428,14,14,True,True,True,3,0
+8,4ddb28bb386e4f2e3c70e979b1c8a75ba95b2e85cc65f8f94ed4dda03de24150,1467,-8,-8,True,True,True,20,0
+8,c398c325e2e976f62e39427b821fbca0e276c3f16809946435c784eb990fd8f4,2744,30,30,True,True,True,5,0
+8,25b8496bd4e8bacd175fd509623a33e3282f35e8067b8e478a2c2af0b01f66c2,2744,30,120^\circ,False,False,False,1,0
+8,47a496b39eb61154e07705c6e8d4447c363e0737962c940e390d1b276ab0968d,2744,30,60,False,False,False,9,0
+8,5de4e244b2e05dc792af6b80b407db36aade1b2b15f3d86b6248396b2d93b616,2953,81\sqrt{3},81\sqrt{3},True,True,True,20,2
+8,afd611859a27b9d08361a17269f7f3dcaed4c89697c24e4f6a2ad786ad40801b,1197,1520,1520,True,True,True,20,0
+8,d56280c912e03248bf2159356f2ea4e540d307886c9bbdb3c0ae8232df07bd11,3325,72,2,False,False,,1,0
+8,c9bca1103d3663f1426cd75660b609ea676d081d07e29de49585d625d3478876,7208,\text{(B)},B,True,True,True,19,0
+8,bcee621ca4e9c7e8f36ea78981d5ae4a71d50ecc6b73e4b9a691c4587590588f,1044,"\left(-\frac{5}{9}, \frac{16}{9}\right)","\left( -\frac{5}{9}, \frac{16}{9} \right)",True,True,True,20,0
+8,2e26dbb80bc10eea3a45993bddf1f1b5197a96b3eb1f4cfce1c2634e1b8096ff,3688,8,2,False,False,False,2,0
+8,d57d0c203344314103b0b87d33484caa0621edaeceb4dfd7c9b4e5d3c6c29d84,4758,991,999,False,False,False,1,0
+8,2974e1e8cbc6fcae8a4701a39f9d5e3636e67658167833083f4b54fd472e52e9,6419,90^\circ,120,False,False,False,1,0
+8,29e74d96516cb36418a33c8f866d20810ec030e1d47208f9cbc562db47599090,6419,90^\circ,30,False,False,False,3,0
+8,22f596b07b66311e13c86a8501ee47ad31761e366ddb2fcbaa43326c00978a3e,6419,90^\circ,120^\circ,False,False,False,1,0
+8,f09addaa145a1809631c0ee6a385edcc805260c68d53812cbad09d7b16d5c43a,2197,28121600,"15,818,400",False,False,False,4,0
+8,a0a1c9039529634d49eaa327bba66c9110431859994d3e79b8a517a39ad4ec08,2197,28121600,17508400,False,False,False,2,0
+8,b0e969576d634c5087c57f182ae4374bf21cc6146ddbd240dee64df15e9ceebf,3968,\frac{27}{25},1.02,False,False,False,2,0
+8,39ed73332e45ebe220c6ce4be6a1f4b7dbc8be54daeeb5700a5b42a938d13b40,2180,13,27,False,False,False,1,0
+8,10c341cf36ab51affad70a4409165f77d4f211bd14b36a1b2dc823c0089220bb,2714,17,10,False,False,False,1,0
+8,152c0d688948988ba4e8002dab269ff19534a3b8ad69963483e28403c67fbd67,6129,60,88,False,False,False,1,0
+8,08d841b2ee1c1252ffd11a65b3a07af5e16725a990a95635c2634df42d6033e9,6129,60,28,False,False,False,2,0
+8,ef5763d844aad71b337da259012dd24df6d9e27e4dfc15e62ba58e35afd1e363,6129,60,30,False,False,False,1,0
+8,b5e9136e5a9e8393c59c7552e35ed3c30458b9c5086679eea012ea50fdc80733,6129,60,60,True,True,True,2,0
+8,6b4748cd264ac0b29c98b5cb3820e534f5dec4934ef28ec6e9767b355ce1ed88,6795,6,6.75,False,False,False,1,0
+8,874d5726c7d74eddbe92189fb36a7f2702fea72db46670c14df1b25621dc9e07,6795,6,\frac{ \sqrt{319} }{2},False,False,,1,0
+8,2d3bf4a85ee18276ea5178139e2c03affd2e0f14c3b71ab3e70272fe878aa4f0,6795,6,6,True,True,,2,0
+8,2ec814321a306e899fb814f5fe356782fe9e3697bdd57aae6aa471746319c007,6409,132^\circ,155,False,False,False,2,0
+8,5ff8b3a66e743712a415f58d8730f3d514b40a40d10fa31305ad4f57d1139144,4060,"\left( \frac{25}{13}, 10 \right)","(1.99, 9.996)",False,False,False,1,0
+8,8f0f69dd2ba86aa31f2d017b28415d306ac9a07f7683b38567f9d1024b2ed894,6428,14,30,False,False,,4,0
+8,0af8351e88eea2c4ead2dca668b979d53c2ed9c23d7d4cb6c2d4c0fbc75e1b16,6428,14,32,False,False,,1,0
+8,a74fca4da6e43fa0914e368de62b9f8dc324f095684f9a3aeee70516bdf530d7,6428,14,24,False,False,,1,0
+8,54606e3c6092e3a06d0562a1ff3da6a7a1738c6124302f02fe4b5c1cbaf207a9,2744,30,30^\circ,True,True,True,2,0
+8,472baedb0a9e611daea72454e973409b2280877c7daf07dbb9f7d65be6266fe4,3325,72,44 - 24\sqrt{2},False,False,,3,0
+8,cb32f84f19abb3df14fc437dfc447e0fffc298b2d6d2989c6bc3fece194153a7,3688,8,8,True,True,True,3,0
+8,1a7ffe0ccfd5a68261225c2a9a3c0ee6f9c7fade95f0d7be78288cf633867d31,6673,4,4,True,True,True,2,0
+8,076b4154e76d84f49df46a98a464388861e82c5eeb3725a95f03ed8f4eb5237e,2197,28121600,15818400,False,False,False,1,0
+8,15005cf61ce31eab4e0186a27599f1df8c0b55fdc8d49bf7fb485e10d0cbdc9d,3968,\frac{27}{25},1.08,True,True,True,2,0
+8,4a892211df00a69ee2ef59e7dc8fec10fd52f6c17214f5d454451ca17aaa0a12,2714,17,\sqrt{164},False,False,False,1,0
+8,9f4765a539ae9b2a28025131128b82b0382b755011808c03b29875e80f9e61e3,6129,60,108,False,False,False,2,0
+8,46bcf391b57193a92014b63ad31acd8500b2d58816a8e094df2e1c1e13128efd,6129,60,100,False,False,False,1,0
+8,f39e2cf23e890bcf34cc4e973876572e2be9273f06e7187e3033f1336aa19ef3,4060,"\left( \frac{25}{13}, 10 \right)","(1.5, 9.396)",False,False,False,1,1
+8,eb5790a04b5ab8d8b517280710e17d1f1a405fe7082110ec9efcd94458457c6b,6428,14,42,False,False,,1,0
+8,ea9efba4291212a4c42f3afbaa5fedd5f261228ea88c3937188b402fd42d7133,6428,14,40,False,False,False,1,0
+8,46cab732a11cfc2f55eadc351c9cf866b56cd8242a78f54758147f85212b3ead,2744,30,90,False,False,False,1,0
+8,b2a14be1cd11f4e4d10d3a8786ca594b1e6b8e952659aef2cca0ca21021d2a05,3325,72,144,False,False,False,4,1
+8,f7e0219d2856d979c41eaad727c41df448273c64871dec17fd85606b2d2749af,3688,8,3,False,False,,1,0
+8,b206eee1fa7ce623263034f93d0a8ba56dad8890669eb01197252c3aece9f56b,3954,4,0,False,False,False,1,0
+8,30e1ad179ebe810a66c1ec90ed0ac3ff5f19a7bb9b9f52f525e04dd9f2d3b4ce,4758,991,987,False,False,False,1,0
+8,44b4ed5b49ce78639a657a6e54d9e091887604f965846a808b6881d4aeaecc47,2197,28121600,100 \times 26^4 \times 675,False,False,False,1,0
+8,33425df3665f1a7a9437d905216b4401baf38e54295c28f98dccdb13bb559189,2197,28121600,439400000,False,False,False,1,0
+8,50598850c1027f2b90f7ffcafe5f409710bb89e987f2f726a751a5e79b5938d5,2907,24,4,False,False,False,1,0
+8,3f747adacdf6e1777ec18bf152383efbb7babcc050a29b48b814b1c60d1f7007,3968,\frac{27}{25},0.17,False,False,False,1,0
+8,c8d8ce54de099ffedb85b32b386d32c02b94533f2cb026efe4ab01e7b25e5561,2180,13,C,False,False,False,1,0
+8,b9b4d80975f7e8e2db52e6fb1d04be1274c57a5059be36c7788d12df18f68710,2180,13,126,False,False,False,1,0
+8,a8d653cc57034e58e3f576f45eeb3da8c1895ba50b1d197f251e0af085f4cce0,6129,60,18,False,False,False,1,0
+8,847e24a51fbd6c53c1077edf6762cacf15074917ffbdc9f6010d24c0285885b3,4060,"\left( \frac{25}{13}, 10 \right)","(1.9, 10)",False,False,False,1,0
+8,0bc97d458081f66d8dfd8b3de4a1a1e0a239bc67f0ec10daeeed88318aff47d0,4060,"\left( \frac{25}{13}, 10 \right)","(2, 4\sqrt{6})",False,False,False,1,0
+8,2e6a2837244129b3e68a36ea26e1816bf908e1a9937559571965675426d86c72,6428,14,38,False,False,,1,0
+8,9083051b98d807dcbbb3f90e651fadcce2ad2a41bed1d2d940a842cd172e733c,6428,14,92,False,False,,1,0
+8,70c94626cd12f28ec4e97a5042de32eb59b91e7be5210ee6ad9761491009485b,3325,72,16,False,False,False,1,0
+8,e47781f95d7e807531aa1c19b6321589eeb018fa75bd202519e8e4abb274a8c2,3325,72,10,False,False,False,1,0
+8,4a5489d148c74319ba596ef6046190c1c73da6d3cbd34069405079d688f9c250,3954,4,6,False,False,False,1,0
+8,e797bce93f4786d17ffe141e1471757d10056a66c876e1a348baf9d2a67aee7d,2197,28121600,26^3 \times 1600,True,True,True,1,0
+8,f27ae5c33d436abff5e6c8788136715e3a9f8947d1f07ceb870b2012f858e5a1,2197,28121600,"28,121,600",True,True,True,1,0
+8,971445e5d9f37019bc20c72aaa426e15d0f28a0ad5a9d2f533fb543c1cd8038d,2197,28121600,158184000,False,False,False,1,0
+8,92de05665ab3bdeb5ed2a7283bff50548b7311eaaecad206a9b7f29a59a106ba,3968,\frac{27}{25},\frac{53}{52},False,False,False,1,0
+8,9cf62e8312611ce8af41e505c5304e86d867389895c1d0acc4892924fe831196,2714,17,2\sqrt{34},False,False,False,1,0
+8,4312af3a09e69bd8cfecbe0c5c9e63bb7e1d2b05d1998539e26f8189a5a8d196,6129,60,34,False,False,False,1,0
+8,9b366612e512288e4d32878fc6c4b423bd2039828510140cfd679ebb8c9f1b94,6129,60,116,False,False,False,1,0
+8,8feac3d0c4573bbb0648911d4aae9527ece07340c510212ef4c17c2083d1c4dc,6795,6,a = 6,True,True,True,1,0
+8,6b9f5a461b6ac25ddd57116b904926202a6b1b7681a998c6e6cfa042f0a1180d,4060,"\left( \frac{25}{13}, 10 \right)","(1.9, 9.88)",False,False,False,1,0
+8,0d0441add278b4d4c368b77123fbcfaff40ddd2f750ea41100048afbb05c65a2,6428,14,34,False,False,,1,0
+8,7bb0e047deb60cee4455ceee797f3aad86f2bbce2f1f8e5059f956feba2f4586,2744,30,90^\circ,False,False,False,1,0
+8,7e615fe69aaafc3e7ed690d7847be69a4db7026b13df22f89acd2df283edbc4b,2744,30,60^\circ,False,False,False,1,0
+8,83e7e1e2a42dae2c9fecafc487f4c875d80ac63079486b4057c7bcf59e6443d6,3325,72,88 - 48\sqrt{2},False,False,,1,0
+8,02764760272538972ba90435b5d29ffa9c297bfe201f3c68d5a87469affee1b1,3325,72,288,False,False,,1,0
+8,b7b9e9ba834c37ecb2a6e070492bff906101e0f9e1e8b45cb3ba5732d2354d06,7208,\text{(B)},\text{B},True,True,True,1,0

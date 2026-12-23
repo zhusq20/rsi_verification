@@ -1,0 +1,7 @@
+% Compile from rsi_verification with the graphicx package.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{research_notes/fixed_judge_eurus_02/length_4096/length_limits.pdf}
+  \caption{MATH-500 accuracy and truncation under two generation limits. Each checkpoint produced one greedy response per problem with a 4,096-token cap. The shorter limit counts any response still generating after 1,536 tokens as truncated and incorrect. FP and FN denote additional false acceptance and false rejection during training. The last two rows compare the same FN 10\% run at steps 175 and 125.}
+  \label{fig:eurus-generation-limits}
+\end{figure*}

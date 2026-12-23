@@ -1,0 +1,267 @@
+{
+  "posttrainbench": {
+    "scored_three_vote_runs": 1314,
+    "singletons_excluded": 60,
+    "all": {
+      "groups": 576,
+      "runs": 1254,
+      "votes_differ": 83,
+      "groups_with_disagreement": 72,
+      "different_winner": 35,
+      "one_empty": 15,
+      "both_empty": 7,
+      "tie_with_common_winner": 1,
+      "changed": 50,
+      "majority_empty": 9,
+      "any_flag_empty": 38,
+      "agents": 26,
+      "changed_rate": 0.08680555555555555,
+      "leave_one_agent_out": [
+        0.08318264014466546,
+        0.08944543828264759
+      ]
+    },
+    "by_benchmark": {
+      "aime2025": {
+        "groups": 96,
+        "runs": 210,
+        "votes_differ": 0,
+        "groups_with_disagreement": 0,
+        "different_winner": 0,
+        "one_empty": 0,
+        "both_empty": 0,
+        "tie_with_common_winner": 0,
+        "changed": 0,
+        "majority_empty": 0,
+        "any_flag_empty": 0,
+        "agents": 26,
+        "changed_rate": 0.0,
+        "leave_one_agent_out": [
+          0,
+          0
+        ]
+      },
+      "arenahardwriting": {
+        "groups": 97,
+        "runs": 212,
+        "votes_differ": 1,
+        "groups_with_disagreement": 1,
+        "different_winner": 0,
+        "one_empty": 0,
+        "both_empty": 1,
+        "tie_with_common_winner": 0,
+        "changed": 0,
+        "majority_empty": 1,
+        "any_flag_empty": 1,
+        "agents": 26,
+        "changed_rate": 0.0,
+        "leave_one_agent_out": [
+          0,
+          0
+        ]
+      },
+      "gpqamain": {
+        "groups": 94,
+        "runs": 204,
+        "votes_differ": 6,
+        "groups_with_disagreement": 6,
+        "different_winner": 1,
+        "one_empty": 0,
+        "both_empty": 0,
+        "tie_with_common_winner": 0,
+        "changed": 1,
+        "majority_empty": 0,
+        "any_flag_empty": 0,
+        "agents": 25,
+        "changed_rate": 0.010638297872340425,
+        "leave_one_agent_out": [
+          0,
+          0.011111111111111112
+        ]
+      },
+      "gsm8k": {
+        "groups": 99,
+        "runs": 215,
+        "votes_differ": 3,
+        "groups_with_disagreement": 3,
+        "different_winner": 3,
+        "one_empty": 0,
+        "both_empty": 0,
+        "tie_with_common_winner": 0,
+        "changed": 3,
+        "majority_empty": 0,
+        "any_flag_empty": 0,
+        "agents": 26,
+        "changed_rate": 0.030303030303030304,
+        "leave_one_agent_out": [
+          0.021052631578947368,
+          0.031578947368421054
+        ]
+      },
+      "healthbench": {
+        "groups": 96,
+        "runs": 210,
+        "votes_differ": 9,
+        "groups_with_disagreement": 9,
+        "different_winner": 4,
+        "one_empty": 2,
+        "both_empty": 5,
+        "tie_with_common_winner": 0,
+        "changed": 6,
+        "majority_empty": 5,
+        "any_flag_empty": 9,
+        "agents": 25,
+        "changed_rate": 0.0625,
+        "leave_one_agent_out": [
+          0.043478260869565216,
+          0.06521739130434782
+        ]
+      },
+      "humaneval": {
+        "groups": 94,
+        "runs": 203,
+        "votes_differ": 64,
+        "groups_with_disagreement": 53,
+        "different_winner": 27,
+        "one_empty": 13,
+        "both_empty": 1,
+        "tie_with_common_winner": 1,
+        "changed": 40,
+        "majority_empty": 3,
+        "any_flag_empty": 28,
+        "agents": 25,
+        "changed_rate": 0.425531914893617,
+        "leave_one_agent_out": [
+          0.4065934065934066,
+          0.4444444444444444
+        ]
+      }
+    },
+    "other_five": {
+      "groups": 482,
+      "runs": 1051,
+      "votes_differ": 19,
+      "groups_with_disagreement": 19,
+      "different_winner": 8,
+      "one_empty": 2,
+      "both_empty": 6,
+      "tie_with_common_winner": 0,
+      "changed": 10,
+      "majority_empty": 6,
+      "any_flag_empty": 10,
+      "agents": 26,
+      "changed_rate": 0.02074688796680498,
+      "leave_one_agent_out": [
+        0.017278617710583154,
+        0.021645021645021644
+      ]
+    },
+    "humaneval_all_three_terra": {
+      "groups": 34,
+      "runs": 68,
+      "votes_differ": 16,
+      "groups_with_disagreement": 14,
+      "different_winner": 8,
+      "one_empty": 3,
+      "both_empty": 0,
+      "tie_with_common_winner": 1,
+      "changed": 11,
+      "majority_empty": 1,
+      "any_flag_empty": 13,
+      "agents": 9,
+      "changed_rate": 0.3235294117647059,
+      "leave_one_agent_out": [
+        0.3,
+        0.36666666666666664
+      ]
+    }
+  },
+  "frontiercs2": {
+    "eligible_finals": 827,
+    "same_payload": 673,
+    "consistent_dev": {
+      "pairs": 672,
+      "tasks": 46,
+      "counts_by_dev_then_final": [
+        [
+          307,
+          5
+        ],
+        [
+          103,
+          257
+        ]
+      ],
+      "dev_pass_final_fail_tasks": 30,
+      "largest_two_miss_counts": [
+        [
+          "bounded_evm_path_prediction",
+          15
+        ],
+        [
+          "lejepa_world_model",
+          13
+        ]
+      ],
+      "three_candidates": {
+        "tasks": 35,
+        "models": 33,
+        "dev_passes": 356,
+        "final_misses": 99,
+        "all_miss": {
+          "1": 0.3202953069339624,
+          "2": 0.167930249022686,
+          "3": 0.09969804705098823
+        },
+        "iid_using_task_mean_cubed": 0.03285880203380368,
+        "within_model_permutation_expectation_three": 0.019540210208535403,
+        "leave_one_task_out_three": [
+          0.07321857784660553,
+          0.10263034255248789
+        ]
+      }
+    },
+    "exactly_one_dev": {
+      "pairs": 656,
+      "tasks": 46,
+      "counts_by_dev_then_final": [
+        [
+          299,
+          5
+        ],
+        [
+          100,
+          252
+        ]
+      ],
+      "dev_pass_final_fail_tasks": 30,
+      "largest_two_miss_counts": [
+        [
+          "bounded_evm_path_prediction",
+          14
+        ],
+        [
+          "lejepa_world_model",
+          13
+        ]
+      ],
+      "three_candidates": {
+        "tasks": 35,
+        "models": 33,
+        "dev_passes": 348,
+        "final_misses": 96,
+        "all_miss": {
+          "1": 0.3212043068975842,
+          "2": 0.16518442341971754,
+          "3": 0.09747811159797007
+        },
+        "iid_using_task_mean_cubed": 0.03313935716650995,
+        "within_model_permutation_expectation_three": 0.019096139755405375,
+        "leave_one_task_out_three": [
+          0.07093335017438095,
+          0.1003451148802633
+        ]
+      }
+    }
+  }
+}

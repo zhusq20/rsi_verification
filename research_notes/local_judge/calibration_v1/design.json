@@ -1,0 +1,18 @@
+{
+  "pool": 7368,
+  "excluded_training": 128,
+  "excluded_test": 500,
+  "parquet_sha256": "81df2d58fce0a4bd16dbf03ab4e3d57251ad52cf13a36199807ba66134a2da75",
+  "base": "data/models/Qwen3-1.7B",
+  "adapter": "runs/tango/baseline-03/generator",
+  "adapter_digest": "ba066498d2ae5cdaf76d3f91c33c31668ba375ac8c3d3c65534326e28aeeda1b",
+  "size": 2048,
+  "seed": 314159,
+  "shards": 8,
+  "samples_per_question": 1,
+  "batch": 64,
+  "max_new_tokens": 1536,
+  "temperature": 0.75,
+  "top_k": 0,
+  "thinking": false
+}

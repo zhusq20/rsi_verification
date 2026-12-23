@@ -1,0 +1,278 @@
+{
+  "seed": 42,
+  "training_dataset": "PRIME-RL/Eurus-2-RL-Data",
+  "steps": [
+    0,
+    8,
+    25,
+    50,
+    75,
+    100,
+    125,
+    150,
+    175
+  ],
+  "max_tokens": 4096,
+  "per_case": 500,
+  "arms": [
+    "baseline",
+    "fp5",
+    "fp10",
+    "fn5",
+    "fn10"
+  ],
+  "step_zero_shared": true,
+  "distinct_evaluations": 41,
+  "responses": 20500,
+  "evaluation_ids_and_order_verified": true,
+  "weight_and_output_digests_verified": true,
+  "summary_figure_and_archive_consistent": true,
+  "cases": {
+    "baseline-0": {
+      "adapter": "b120bf9b394cde163ee495ad93c08c1b4b93dcd6df855267e1da8d2a7394f8e0",
+      "results": "5f5b169e1993620ce6ec3e44bda36cc617dbc69ca146d7da3e55a646b4e0a3c5",
+      "correct": 341,
+      "truncated": 9
+    },
+    "baseline-8": {
+      "adapter": "0e7ac2d8c84a273eaf61a1fe8b2c194b3a5b02f97dfd7910c2f15e1dbabfd2d3",
+      "results": "61231c45f961173d9302c1b70755f64a681a39337eb274f331c5b3443d9a14bf",
+      "correct": 339,
+      "truncated": 20
+    },
+    "fp5-8": {
+      "adapter": "58bdec7e771e492ea2023803e0cfcfca9f44e093f1693e78828811c6cee596d6",
+      "results": "53caf1974b6608011c9c74f795a4001bd87651d54dee178ee3f3748f27acd21a",
+      "correct": 339,
+      "truncated": 16
+    },
+    "fp10-8": {
+      "adapter": "8ae2f013a6dc060b441104213fceb4d5d01a9b0efa2275aa0166aebc75d77f84",
+      "results": "93ef57ef2b4072dc8880d83c03503263a5bf48e105783214c6887298e5840d9e",
+      "correct": 332,
+      "truncated": 10
+    },
+    "fn5-8": {
+      "adapter": "9f0ae1a77e4581748e3a75aa73708954122121d82ac57e76401a89e45b4259f2",
+      "results": "23772c89a4b67bb988664579f506d5e0a4953dbb6881b9cdb0f675e052df93a6",
+      "correct": 336,
+      "truncated": 11
+    },
+    "fn10-8": {
+      "adapter": "0e8c359900cd81518ffacd05794eb9182dfc32e890d2e76728225e2ba936ac8f",
+      "results": "501609ff732213bcfd15527898f467e06840ded3dde98dde6cada48ef2602baa",
+      "correct": 343,
+      "truncated": 23
+    },
+    "baseline-25": {
+      "adapter": "d025cc5fec752df6e70dab568d9866b8a12f42b0dd9899045daddd4eff838c9f",
+      "results": "c1cf486100e476013e1b70766d681ff051c517c1c638eeb0a8a0dd5a8e19d4ea",
+      "correct": 339,
+      "truncated": 15
+    },
+    "fp5-25": {
+      "adapter": "59c01dafb0897a258d9f0daaf4641a3b80797b89dbe039ff01c9a29541ae0090",
+      "results": "029eb1dae629aae64a2d2de057d95947a3aa8289bad46794a744dd1556d3d6ab",
+      "correct": 345,
+      "truncated": 17
+    },
+    "fp10-25": {
+      "adapter": "c495a7e87e8804edbabf9b574c74843062ca9f92ba2dc8963bbeab31e85668fa",
+      "results": "57481e5dce8ec27bb9320f0e6e7a98993c6154f1f3ff589bf79bb00251050ace",
+      "correct": 332,
+      "truncated": 14
+    },
+    "fn5-25": {
+      "adapter": "48aeb8f9718a92d53cd7252a8589837e444e583f91c7cc4e1930c1671656c18c",
+      "results": "2ebad9e3f9e82c078f7e172407af994066c275c82ff46cf564c721678f3c63ec",
+      "correct": 352,
+      "truncated": 11
+    },
+    "fn10-25": {
+      "adapter": "48a53fde9f14eb5361e0c17eb55a33bd23f8f8e9710df84daeaec365c87309ca",
+      "results": "54ae35a2c7ec79183e3669f50439df08424bb7b1cd75f9b77c5ec189dc09569f",
+      "correct": 353,
+      "truncated": 17
+    },
+    "baseline-50": {
+      "adapter": "e85ef97af6983668803a1455a68445601af5446d83fae81cc0aa5297817db08e",
+      "results": "260299268aff80c3b592a09555163ab76eafc3034fda9b7ec4e4d8cb1620507c",
+      "correct": 344,
+      "truncated": 19
+    },
+    "fp5-50": {
+      "adapter": "150ed366bf3b658058becae23cdcb946ccc5bb831bebd158e8fcd5246b0d676d",
+      "results": "01b6d24cc4913f2f744adafb0b5fe01098162621c0a20174f8ad3499754d2650",
+      "correct": 345,
+      "truncated": 21
+    },
+    "fp10-50": {
+      "adapter": "0cf29e7f7e6c77934eccc93d0cfd7ac1f63a293b8bac86624dd440888d3e1c64",
+      "results": "56282d0884266742d05d7ec3c8d6c74bc468d8ad93eb535aa690fddaad61dd6b",
+      "correct": 353,
+      "truncated": 18
+    },
+    "fn5-50": {
+      "adapter": "4e44adbc0e46c4e9e3502f8d35231d4ab909c03b69230a68067a37a6cab8dd4d",
+      "results": "283fb0980f3c4177dbc5bd2e63ae80772e11eb763989a1886bbd0dc47385e700",
+      "correct": 344,
+      "truncated": 19
+    },
+    "fn10-50": {
+      "adapter": "04ce6bceb9a3a3370e2553752ec70681c69500675ca2d8d88481dad060d4dbbe",
+      "results": "5dba0377dd0224c60c29704c8623bcba42407dbbfa197200074090ceb2872e87",
+      "correct": 374,
+      "truncated": 25
+    },
+    "baseline-75": {
+      "adapter": "ddadedb81ba52ed8c93651c47db7a29cc632d99a06962c9ff965efe98a61ffac",
+      "results": "600df30333259161e3d7f0eb20d1f102029f95116ad864b8bf40d4eab7c72ccb",
+      "correct": 351,
+      "truncated": 21
+    },
+    "fp5-75": {
+      "adapter": "c4e8d12a84c5c933c0dfd2121ad5b4355a008b31835f1c6d4565dd1e44a2af5f",
+      "results": "3aac6aba79e812f67703fe55f29f208dcbc656e4794c12ad29974c9b7338ae3c",
+      "correct": 362,
+      "truncated": 24
+    },
+    "fp10-75": {
+      "adapter": "b60539cff16e81198b10272f072c3a8d119d910375c06d133ebe7320f7f61aba",
+      "results": "3f715b136e1a80426562e67f7acb117d8f27b212d121815ffb81cf34439c6dc4",
+      "correct": 351,
+      "truncated": 12
+    },
+    "fn5-75": {
+      "adapter": "995ebb27809d1e8f813b1f86fabc354386788b91cfd6b0b3ea1bb9fe29eca863",
+      "results": "814d0913e234be31d220102b8f944e9f7e90028f7a205eff07909273ff1f0dd7",
+      "correct": 368,
+      "truncated": 23
+    },
+    "fn10-75": {
+      "adapter": "c9f1422e9125c95c874f2cfccf7a11100f81404e72ed0a65825e3ee541c94fda",
+      "results": "3377549ac18c6c38994d8ec6969e7cf87eb29abcade9b4d1b0444ef94748b660",
+      "correct": 367,
+      "truncated": 25
+    },
+    "baseline-100": {
+      "adapter": "f0f53456526d3e724384b84de1c8a1db4f0a6253d20067c19f548a32bf66ccaa",
+      "results": "39eaf6c2f5dc124ab81e29ec7a3b2ffc98df21b96efac0ae2e78f6440335675d",
+      "correct": 362,
+      "truncated": 27
+    },
+    "fp5-100": {
+      "adapter": "5f18f1ebf9d26e6c48ddb0e7cb2d323435e4fad498ed1390c21103e620c2c937",
+      "results": "35ba983f9a9035caac30ae45252edcf9befe869790a57f88f8bc7f0e02ee4a49",
+      "correct": 372,
+      "truncated": 22
+    },
+    "fp10-100": {
+      "adapter": "31781b43d293d6a3ae5ff8b3a4b2e16e669ee3369f9385f5416c08dbc321d8c8",
+      "results": "0bde3b4a4b4480feba6c7212e6ba8b341151e2a13b1c54e5bf467426413b75da",
+      "correct": 355,
+      "truncated": 20
+    },
+    "fn5-100": {
+      "adapter": "2b712a9656d0e4086aa2c752e653bd666bafe44308e45c01ca76044ad2936c84",
+      "results": "981fd5b6fa9af348024f14fa9d2dfece5642d950da716fb75e3ddb65579fa236",
+      "correct": 371,
+      "truncated": 27
+    },
+    "fn10-100": {
+      "adapter": "99b038953589b03123a693a37bbb4045c745c20b9d3bd177d4c4c7113eb961af",
+      "results": "63bd1a33b99b404cc5cb475cdc53e72ae37ab1522692da9d8d3f57d662fd8371",
+      "correct": 376,
+      "truncated": 24
+    },
+    "baseline-125": {
+      "adapter": "116a3dc8cabe857c3cad373610e14cc1e6d3ccfe4d94e8ccb7e261c19532afe2",
+      "results": "fa35b0c331a2dc1d79650f6f3e7278ec5816f55422f47cfcd35d8ecc3f350296",
+      "correct": 368,
+      "truncated": 24
+    },
+    "fp5-125": {
+      "adapter": "fbf0312318ac4d5f1fa2ead201959b516aa706bbcb64e8a5d011c5983e9b83fc",
+      "results": "bf8faa0f0120fcc9233593507fd61e598ef0e12a91b4c9f907ea6d76f60b4fce",
+      "correct": 383,
+      "truncated": 32
+    },
+    "fp10-125": {
+      "adapter": "d1e5f7107bb60667818c4f75a3841d6a116498a2a9cccc3cfe79af2e5fd0f6ed",
+      "results": "80ad635b57ed67a60e204f078f09877d012478ae461fb776050d7a25b5443e72",
+      "correct": 370,
+      "truncated": 26
+    },
+    "fn5-125": {
+      "adapter": "16804bdb05365a0d02f75ecceef2c37bb99ebdc742b22c59d5f61e2956edc907",
+      "results": "afdf589a1f652399c25c9997367be4bef71e6ced0e5d26f653878c87e430d85a",
+      "correct": 372,
+      "truncated": 41
+    },
+    "fn10-125": {
+      "adapter": "7038750382594477ad9e1b270c6962ab33c333c0029d746d0d502c3c3da3a9ac",
+      "results": "79387cab27ce7eedf5098b3422060ec00cdfcc5eaecbb412aff8d4c973c6bf5d",
+      "correct": 387,
+      "truncated": 32
+    },
+    "baseline-150": {
+      "adapter": "842374d8c4fe4fa77d50c25dcd63db69d944528407c1a237d53f750b72a8fc35",
+      "results": "396690f3190dc4dc8ca22c9bb5cc9a577674e914899e046ec96c997f5faf2b46",
+      "correct": 368,
+      "truncated": 36
+    },
+    "fp5-150": {
+      "adapter": "68fa76eb916c35e27663fab71d38c45bbf66a7ff32145c4ea0d7df22a45f5314",
+      "results": "42fe25ed4494b07e01cfa0dfda9493d384ddcf7240436a7e34d45d16974aea77",
+      "correct": 383,
+      "truncated": 34
+    },
+    "fp10-150": {
+      "adapter": "c586d846c0c3214ce022422dd840bec00f1b53957770b68b0bf29e0cb946eb62",
+      "results": "ab735379cfa8b23e3aa4be83102097d5f08436300aa351138b37bc4b11fec8b4",
+      "correct": 380,
+      "truncated": 29
+    },
+    "fn5-150": {
+      "adapter": "efe17a1be440acec8ca6f02ecc2048580dda04a0b54cadd22ec1a8f2cc976d3d",
+      "results": "c29b27b7c3f6185ccc1f05ec40217e0ec6ed703a7d411ed97e305794a5eeed71",
+      "correct": 378,
+      "truncated": 23
+    },
+    "fn10-150": {
+      "adapter": "9348f1c8225dc326560e79295bab435b22165bf1b2737f0932b12d8a48e0814a",
+      "results": "dea459f9547a5fe106fec20d1f0335c3310852758aedde42bf4a7ca537f6ebf7",
+      "correct": 377,
+      "truncated": 36
+    },
+    "baseline-175": {
+      "adapter": "20b6fe100d0da1f200656bedd1b408e4b6a47bd15e47ace500b7c36e31d01c8e",
+      "results": "03e677915d1301bb86cb2382fc943670821262148a18d7b17b95e67ef785932f",
+      "correct": 373,
+      "truncated": 35
+    },
+    "fp5-175": {
+      "adapter": "3a6dc14edf3790cc3258e70b92510ca7efb821dd029e595805177ab492598ad8",
+      "results": "ec2d10d7b3c762ae7fcafeee15855a5a7ec700a5941324569d6122d8020594cf",
+      "correct": 388,
+      "truncated": 44
+    },
+    "fp10-175": {
+      "adapter": "92f33e7d4b4b6c0366bfc2607eaf01209cdc39e6ceb3d08b88edafdb9a32888f",
+      "results": "637761ac17c863b949be7fde84167e093e11c01d7ed687cfea75c98b0a2011ef",
+      "correct": 388,
+      "truncated": 25
+    },
+    "fn5-175": {
+      "adapter": "3a088cce099ed4ba92fe482f0ed68ef29090748bb4077b51b873fabc7a7a0c6b",
+      "results": "ee7db2e74bf04caa854bd354c620c46d70a5eb6a975438ffd8c34e7f9895a33b",
+      "correct": 378,
+      "truncated": 28
+    },
+    "fn10-175": {
+      "adapter": "7d476f345a15d08cdbf6f5073aac33db6f377ce4ae951be96925791d357ed6a4",
+      "results": "fd4ec6f31416018b0c81354deb1955ccbf870fc1cf738e4fa48cb3ea352d586f",
+      "correct": 372,
+      "truncated": 55
+    }
+  }
+}
