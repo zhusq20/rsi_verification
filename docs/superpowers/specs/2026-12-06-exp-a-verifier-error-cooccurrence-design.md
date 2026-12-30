@@ -1,7 +1,7 @@
 # Experiment A 第一步:冻结候选池上的 verifier 错误共现(设计)
 
 > 日期:2026-12-06 · 状态:用户已批准(2026-12-06),尚无任何实验结果;查看界面见 §10
-> 上位计划:[reports/AI_Verification_RSI_Alignment_Research_Plan.md](../../../reports/AI_Verification_RSI_Alignment_Research_Plan.md)(v0.1,以它为准;更早的 rsi_plan_v2–v4 视为过时)
+> 本设计沿用[实验 A 原始计划 v0.1](../../../reports/archive/AI_Verification_RSI_Alignment_Research_Plan_v0.1.md)，早期 rsi_plan_v2–v4 已过时。
 > 标注约定:**[用户]** = 用户在对话中定下的;**[我的决定]** = 我替用户做的取舍,可推翻;**[实现者]** = 留给写代码的人。
 
 ## 1. 要回答什么,为什么先做它

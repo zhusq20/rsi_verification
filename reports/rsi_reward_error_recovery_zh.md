@@ -1,12 +1,12 @@
 # 修好验证器后，模型还能教好下一代吗？
 
-> 已完成 [R-Zero 三轮基线](rzero17/README.md)。当前主实验改为[验证器在每一轮持续误判](rsi_persistent_verification_zh.md)。本文保留选题时的静态审计与假设，第一轮干预后恢复的方案已停用。
+> 多代自训练方案归档。保留[三轮基线](rzero17/README.md)、[持续误判设计](rsi_persistent_verification_zh.md)和当时的静态审计。当前研究见[实证论文路线图](AI_Verification_RSI_Alignment_Research_Plan.md)。
 
 建议题目为 *Can Verification Errors Outlive Their Correction in Iterative Self-Training?*
 
 **核心问题**　模型先生成解答，验证器给出通过或拒绝，系统用通过的解答训练下一代。假设只有第一代的奖励有偏，之后全部用可信检查。受过错误反馈的模型，后来还能生成足够多样、足够有用的正确示范，让下一代追上来吗？
 
-**我的建议**　把[原计划](AI_Verification_RSI_Alignment_Research_Plan.md)的实验 C 提到主线，用实验 A 找到真实误判的形态。把研究对象限定在模型参与生成下一代训练数据的有限轮自训练，这是递归自我改进（RSI）的一种可控近似。现有证据来自公开记录的离线分析。这次静态审计时，仓库里有实验 A 的设计和程序，未见正式运行结果或多代训练曲线。下文的多代效应都是待检验假设。
+**我的建议**　把[原计划](archive/AI_Verification_RSI_Alignment_Research_Plan_v0.1.md)的实验 C 提到主线，用实验 A 找到真实误判的形态。把研究对象限定在模型参与生成下一代训练数据的有限轮自训练，这是递归自我改进（RSI）的一种可控近似。现有证据来自公开记录的离线分析。这次静态审计时，仓库里有实验 A 的设计和程序，未见正式运行结果或多代训练曲线。下文的多代效应都是待检验假设。
 
 ## 1. 拒掉最后一个正确解有什么特别之处
 
