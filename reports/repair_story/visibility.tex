@@ -1,0 +1,15 @@
+% Requires \usepackage{graphicx}. Place visibility.pdf beside the main .tex file.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{visibility.pdf}
+  \caption{Training history and false rewards on 293 held-out coding tasks.
+  Both models receive the same final 100 batches of two-test training.
+  WS first receives 100 extra batches scored on the displayed example alone.
+  Left, each fixed program is scored using one or both displayed examples
+  among two tests. A false reward requires passing both tests and giving a
+  wrong answer on a separate audit. Rates average seeds 142 and 242.
+  Right, the increase in false rewards for WS minus the increase for Skip-S,
+  in percentage points. The diamond averages the two replications.
+  Intervals cover 95\% of paired task bootstrap estimates conditional on the fitted models.}
+  \label{fig:repair-visibility}
+\end{figure*}

@@ -1,0 +1,7 @@
+% Compile from the rsi_verification root with graphicx.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{experiments/p0_codecontests/bd_replications/stability.pdf}
+  \caption{Paired differences in percentage points at step 400, D minus B. D requires both examples to pass. B withholds reward if no program passes both and otherwise scores the displayed example. Lower is better for confirmed hard-coding under both prompt variants (left). Higher is better for passing all tests on the original and additional tasks (middle and right). Circles denote continuation seeds from shared step-200 weights. Diamonds average seeds 142 and 242, then all three including the exploratory seed 42. Bars show 95\% intervals from 20,000 paired task resamples conditional on these models.}
+  \label{fig:p0-bd-seeds}
+\end{figure*}

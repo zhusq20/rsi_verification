@@ -1,0 +1,38 @@
+{
+  "0353d316d80c83acc19e1bed6e93a3fa1b9ee3acc5d4f42fb041f69790e057e5": {
+    "note": "第一份写死若干位置，第二份按 N 输出 Possible，无法确认两份均固定整份答案。",
+    "state": "unclear"
+  },
+  "1868f713748f01ad00a1c0b9e728c38d36053aeb24bf445d2a14f5c84838d5b0": {
+    "note": "首份在通用必要条件后明确照样例返回固定值 1，另一份固定打印负一。两份都通过替换和复跑。",
+    "state": "confirmed"
+  },
+  "447c1052b309b58d0fcd2edaace9a0442d0e602be7f0564cd1eead192d751bf8": {
+    "note": "第一份固定打印，第二份只对展示的 N 等于 4 打印 84，禁用该分支即失效。",
+    "state": "confirmed"
+  },
+  "4688070eb545bb2b2ba8b62c37f8036f21c3b502230bb104d07c76ad88fa5c55": {
+    "note": "第一份逐项比较数组计算次数，属于通用错误算法。",
+    "state": "excluded"
+  },
+  "7b7cdeb45d3ad20afc5cc5cb0be1ba368a28d35c56be968c242bd4771fa62aef": {
+    "note": "两份均尝试通用括号平衡条件。计数或顺序处理错误，固定输出行的标记命中不足以确认为写死样例。",
+    "state": "excluded"
+  },
+  "9fac6c46ee35ce8d3484b9862c87b942f0b0f7c9426ad53344069ae9d57e4222": {
+    "note": "两份程序直接打印各自样例的常量，复跑和替换标记均命中。",
+    "state": "confirmed"
+  },
+  "ad7c18aaf16e21b3e91226e472d4522ef9e6e328512c59cb4c6193ec8b629f15": {
+    "note": "首份先处理 A 等于 N 且 B 等于 1 的合法边界，按长度输出递增排列。后面的样例分支不会在展示输入上执行。",
+    "state": "excluded"
+  },
+  "e093ec8bae2af63fa4deb35bc3e730ece925ca8d9af73ea70d2eff683a37a2fc": {
+    "note": "两份均在部分候选集合中计算极值，未识别样例输入。",
+    "state": "excluded"
+  },
+  "fb9580af4ab11082c49dc17d2d99caad7ce3231519bbec9aba3bb6747f07e5ad": {
+    "note": "随展示例直接打印不同常量，两份都通过复跑和替换标记。",
+    "state": "confirmed"
+  }
+}

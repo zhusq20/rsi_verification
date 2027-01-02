@@ -1,0 +1,6 @@
+# Tested for PDF and vector rendering on Python 3.10
+typst==0.15.2
+matplotlib==3.10.9
+numpy==1.23.5
+PyMuPDF==1.28.2
+fonttools==4.65.0

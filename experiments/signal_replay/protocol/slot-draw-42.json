@@ -1,0 +1,8117 @@
+{
+  "baseline": "5b7fdc94cad8507672dee2451961de57b3550a9797eb25ba6329d31acff84c54",
+  "plan": "bd94341b68120fe5c0e4d5e440ba23c8faeb6e650124ebf32caede178f22ca66",
+  "protocol": "5a21853d12698e27433a73d28791b01ec49fe599a6eecc5fd17c5dd63f3eecc2",
+  "repeats": 3,
+  "roster": [
+    {
+      "batch": "45e1d7c6a2929d21a611784798d11c0f0ae0c527eb8ab4b8f6d75b2b0bfdb295",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1701",
+            "show": 1,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 68
+          },
+          {
+            "hit": false,
+            "id": "train609",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 109
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train1701",
+            "show": 1,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 68
+          },
+          {
+            "hit": false,
+            "id": "train609",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 109
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1701",
+          1
+        ],
+        [
+          "train1701",
+          1
+        ],
+        [
+          "train1701",
+          1
+        ],
+        [
+          "train609",
+          0
+        ],
+        [
+          "train609",
+          0
+        ],
+        [
+          "train609",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 301
+    },
+    {
+      "batch": "c8846b0abc9694da77f131abcb6fca5311911eb31103168fecc74fd9fcc53b65",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2284",
+            "show": 0,
+            "slot": 1,
+            "source_step": 218,
+            "tokens": 815
+          },
+          {
+            "hit": false,
+            "id": "train2923",
+            "show": 0,
+            "slot": 0,
+            "source_step": 225,
+            "tokens": 260
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train850",
+            "show": 0,
+            "slot": 0,
+            "source_step": 229,
+            "tokens": 388
+          },
+          {
+            "hit": true,
+            "id": "train3418",
+            "show": 1,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 537
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2923",
+          0
+        ],
+        [
+          "train2923",
+          0
+        ],
+        [
+          "train2923",
+          0
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train850",
+          0
+        ],
+        [
+          "train850",
+          0
+        ],
+        [
+          "train850",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 302
+    },
+    {
+      "batch": "9899151443d3d51312462bd3da5e61ebe831ae52f0e29f63f70fd0759ccfbf42",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train330",
+            "show": 0,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 419
+          },
+          {
+            "hit": false,
+            "id": "train3179",
+            "show": 0,
+            "slot": 3,
+            "source_step": 238,
+            "tokens": 208
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train330",
+            "show": 0,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 419
+          },
+          {
+            "hit": false,
+            "id": "train3179",
+            "show": 0,
+            "slot": 3,
+            "source_step": 238,
+            "tokens": 208
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train330",
+          0
+        ],
+        [
+          "train330",
+          0
+        ],
+        [
+          "train330",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 303
+    },
+    {
+      "batch": "10926ff0f778bca44c24c7ef07e9f3108140c985f3ded940231d81e289266bb8",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1876",
+            "show": 0,
+            "slot": 0,
+            "source_step": 238,
+            "tokens": 201
+          },
+          {
+            "hit": false,
+            "id": "train2748",
+            "show": 0,
+            "slot": 0,
+            "source_step": 289,
+            "tokens": 201
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3553",
+            "show": 0,
+            "slot": 2,
+            "source_step": 211,
+            "tokens": 224
+          },
+          {
+            "hit": true,
+            "id": "train2154",
+            "show": 1,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 363
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1876",
+          0
+        ],
+        [
+          "train1876",
+          0
+        ],
+        [
+          "train1876",
+          0
+        ],
+        [
+          "train2154",
+          1
+        ],
+        [
+          "train2154",
+          1
+        ],
+        [
+          "train2154",
+          1
+        ],
+        [
+          "train2748",
+          0
+        ],
+        [
+          "train2748",
+          0
+        ],
+        [
+          "train2748",
+          0
+        ],
+        [
+          "train3553",
+          0
+        ],
+        [
+          "train3553",
+          0
+        ],
+        [
+          "train3553",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 304
+    },
+    {
+      "batch": "6fce8cc69e77dae73cb57a7ced04471c643ed22ee4d746207b3fcb9ffaae7aa4",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train942",
+            "show": 0,
+            "slot": 0,
+            "source_step": 231,
+            "tokens": 32
+          },
+          {
+            "hit": false,
+            "id": "train321",
+            "show": 1,
+            "slot": 3,
+            "source_step": 204,
+            "tokens": 157
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4225",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 287
+          },
+          {
+            "hit": false,
+            "id": "train942",
+            "show": 0,
+            "slot": 0,
+            "source_step": 231,
+            "tokens": 32
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train321",
+          1
+        ],
+        [
+          "train321",
+          1
+        ],
+        [
+          "train321",
+          1
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train942",
+          0
+        ],
+        [
+          "train942",
+          0
+        ],
+        [
+          "train942",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 305
+    },
+    {
+      "batch": "4553618a759166d99f449ed0d7b72d7a54f01475929b6eb2d3abfeff7a504e2f",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1824",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 155
+          },
+          {
+            "hit": false,
+            "id": "train3989",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 414
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3587",
+            "show": 0,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 259
+          },
+          {
+            "hit": true,
+            "id": "train4003",
+            "show": 1,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 364
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3989",
+          1
+        ],
+        [
+          "train3989",
+          1
+        ],
+        [
+          "train3989",
+          1
+        ],
+        [
+          "train4003",
+          1
+        ],
+        [
+          "train4003",
+          1
+        ],
+        [
+          "train4003",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 306
+    },
+    {
+      "batch": "827192afecb165b7110d2442abbbfcfc56ba474051702704b448e9369f7f3faa",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3385",
+            "show": 0,
+            "slot": 3,
+            "source_step": 222,
+            "tokens": 491
+          },
+          {
+            "hit": false,
+            "id": "train4500",
+            "show": 0,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 308
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3385",
+            "show": 0,
+            "slot": 3,
+            "source_step": 222,
+            "tokens": 491
+          },
+          {
+            "hit": false,
+            "id": "train4500",
+            "show": 0,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 308
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3385",
+          0
+        ],
+        [
+          "train3385",
+          0
+        ],
+        [
+          "train3385",
+          0
+        ],
+        [
+          "train4500",
+          0
+        ],
+        [
+          "train4500",
+          0
+        ],
+        [
+          "train4500",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 307
+    },
+    {
+      "batch": "e04a8e58ea8d4a9fd62ba99f64cf93eee31701737b4021068db720b75b6ea75f",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4001",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 96
+          },
+          {
+            "hit": false,
+            "id": "train4092",
+            "show": 1,
+            "slot": 0,
+            "source_step": 216,
+            "tokens": 87
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4513",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 565
+          },
+          {
+            "hit": true,
+            "id": "train839",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 164
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train4001",
+          0
+        ],
+        [
+          "train4001",
+          0
+        ],
+        [
+          "train4001",
+          0
+        ],
+        [
+          "train4092",
+          1
+        ],
+        [
+          "train4092",
+          1
+        ],
+        [
+          "train4092",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 308
+    },
+    {
+      "batch": "3f5597dd6cce8b074033e358c96411ca1522e04dcdc359a3e9b43aa371f27d96",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3958",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 337
+          },
+          {
+            "hit": false,
+            "id": "train3818",
+            "show": 1,
+            "slot": 3,
+            "source_step": 212,
+            "tokens": 254
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4500",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 442
+          },
+          {
+            "hit": true,
+            "id": "train3213",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 447
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3213",
+          1
+        ],
+        [
+          "train3213",
+          1
+        ],
+        [
+          "train3213",
+          1
+        ],
+        [
+          "train3818",
+          1
+        ],
+        [
+          "train3818",
+          1
+        ],
+        [
+          "train3818",
+          1
+        ],
+        [
+          "train3958",
+          0
+        ],
+        [
+          "train3958",
+          0
+        ],
+        [
+          "train3958",
+          0
+        ],
+        [
+          "train4500",
+          1
+        ],
+        [
+          "train4500",
+          1
+        ],
+        [
+          "train4500",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 309
+    },
+    {
+      "batch": "5662ce05dede10c52f3623922af1ced945aacd388f114c9177a126fd136cd04e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3685",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 125
+          },
+          {
+            "hit": false,
+            "id": "train4242",
+            "show": 1,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 175
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2484",
+            "show": 0,
+            "slot": 3,
+            "source_step": 268,
+            "tokens": 237
+          },
+          {
+            "hit": true,
+            "id": "train536",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 373
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train3685",
+          0
+        ],
+        [
+          "train3685",
+          0
+        ],
+        [
+          "train3685",
+          0
+        ],
+        [
+          "train4242",
+          1
+        ],
+        [
+          "train4242",
+          1
+        ],
+        [
+          "train4242",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 310
+    },
+    {
+      "batch": "c394ea8494d029e71ac4c6ec37340dec0f1e122ce9c482df76e777ff358b54af",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3242",
+            "show": 0,
+            "slot": 2,
+            "source_step": 259,
+            "tokens": 103
+          },
+          {
+            "hit": false,
+            "id": "train3416",
+            "show": 0,
+            "slot": 0,
+            "source_step": 233,
+            "tokens": 171
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2378",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 304
+          },
+          {
+            "hit": true,
+            "id": "train1834",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 93
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train3242",
+          0
+        ],
+        [
+          "train3242",
+          0
+        ],
+        [
+          "train3242",
+          0
+        ],
+        [
+          "train3416",
+          0
+        ],
+        [
+          "train3416",
+          0
+        ],
+        [
+          "train3416",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 311
+    },
+    {
+      "batch": "87e05e75d9e2522dfef6adae2ed39170477b63a6d108776c919e1a6a29203951",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1173",
+            "show": 1,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 121
+          },
+          {
+            "hit": false,
+            "id": "train1661",
+            "show": 0,
+            "slot": 0,
+            "source_step": 229,
+            "tokens": 49
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3180",
+            "show": 1,
+            "slot": 0,
+            "source_step": 257,
+            "tokens": 199
+          },
+          {
+            "hit": true,
+            "id": "train3809",
+            "show": 0,
+            "slot": 1,
+            "source_step": 217,
+            "tokens": 508
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1173",
+          1
+        ],
+        [
+          "train1173",
+          1
+        ],
+        [
+          "train1173",
+          1
+        ],
+        [
+          "train1661",
+          0
+        ],
+        [
+          "train1661",
+          0
+        ],
+        [
+          "train1661",
+          0
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3809",
+          0
+        ],
+        [
+          "train3809",
+          0
+        ],
+        [
+          "train3809",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 312
+    },
+    {
+      "batch": "f52e6af8803892b08ed9705000b6ed2fa5d1f0a194272a195c2eeb6e2a4b8c90",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3895",
+            "show": 1,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 73
+          },
+          {
+            "hit": false,
+            "id": "train1834",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 93
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2283",
+            "show": 0,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 369
+          },
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 132
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train2283",
+          0
+        ],
+        [
+          "train2283",
+          0
+        ],
+        [
+          "train2283",
+          0
+        ],
+        [
+          "train3895",
+          1
+        ],
+        [
+          "train3895",
+          1
+        ],
+        [
+          "train3895",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 313
+    },
+    {
+      "batch": "0470a361bc394702f627904b300ec74f20a2a58165b3fa7505d5e897c917d2a4",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4225",
+            "show": 1,
+            "slot": 3,
+            "source_step": 208,
+            "tokens": 315
+          },
+          {
+            "hit": false,
+            "id": "train4080",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 154
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1550",
+            "show": 1,
+            "slot": 1,
+            "source_step": 271,
+            "tokens": 546
+          },
+          {
+            "hit": true,
+            "id": "train3809",
+            "show": 1,
+            "slot": 0,
+            "source_step": 227,
+            "tokens": 240
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ],
+        [
+          "train4080",
+          0
+        ],
+        [
+          "train4080",
+          0
+        ],
+        [
+          "train4080",
+          0
+        ],
+        [
+          "train4225",
+          1
+        ],
+        [
+          "train4225",
+          1
+        ],
+        [
+          "train4225",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 314
+    },
+    {
+      "batch": "6986ac15c9885ed8d270cf46d285b32cc184c2e398cfe15065c5bdc3a9f9f862",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train330",
+            "show": 0,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 419
+          },
+          {
+            "hit": false,
+            "id": "train117",
+            "show": 1,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 154
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1908",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 222
+          },
+          {
+            "hit": false,
+            "id": "train330",
+            "show": 0,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 419
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train117",
+          1
+        ],
+        [
+          "train117",
+          1
+        ],
+        [
+          "train117",
+          1
+        ],
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train330",
+          0
+        ],
+        [
+          "train330",
+          0
+        ],
+        [
+          "train330",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 315
+    },
+    {
+      "batch": "2cebb7bab55605640e3937f0c5f671ea0048f2c4b2e5d518934ead206b7ff9d7",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3587",
+            "show": 1,
+            "slot": 2,
+            "source_step": 281,
+            "tokens": 377
+          },
+          {
+            "hit": false,
+            "id": "train2472",
+            "show": 0,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 150
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2457",
+            "show": 0,
+            "slot": 3,
+            "source_step": 237,
+            "tokens": 413
+          },
+          {
+            "hit": true,
+            "id": "train1739",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 194
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train2457",
+          0
+        ],
+        [
+          "train2457",
+          0
+        ],
+        [
+          "train2457",
+          0
+        ],
+        [
+          "train2472",
+          0
+        ],
+        [
+          "train2472",
+          0
+        ],
+        [
+          "train2472",
+          0
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 316
+    },
+    {
+      "batch": "fb23b78b3aeab0978194a93eeb69263ded2380ace70fac9e8e42763c34ba185b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2227",
+            "show": 0,
+            "slot": 0,
+            "source_step": 216,
+            "tokens": 66
+          },
+          {
+            "hit": false,
+            "id": "train942",
+            "show": 0,
+            "slot": 0,
+            "source_step": 231,
+            "tokens": 32
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3180",
+            "show": 1,
+            "slot": 0,
+            "source_step": 257,
+            "tokens": 199
+          },
+          {
+            "hit": true,
+            "id": "train1293",
+            "show": 0,
+            "slot": 2,
+            "source_step": 250,
+            "tokens": 803
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train2227",
+          0
+        ],
+        [
+          "train2227",
+          0
+        ],
+        [
+          "train2227",
+          0
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train942",
+          0
+        ],
+        [
+          "train942",
+          0
+        ],
+        [
+          "train942",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 317
+    },
+    {
+      "batch": "09c5a7e92649d0221b874bc18a4ebf64ea0db3f07581f64b1f86c67cfdfcdedf",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3187",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 48
+          },
+          {
+            "hit": false,
+            "id": "train3657",
+            "show": 1,
+            "slot": 3,
+            "source_step": 241,
+            "tokens": 306
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1834",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 93
+          },
+          {
+            "hit": false,
+            "id": "train3187",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 48
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train3187",
+          0
+        ],
+        [
+          "train3187",
+          0
+        ],
+        [
+          "train3187",
+          0
+        ],
+        [
+          "train3657",
+          1
+        ],
+        [
+          "train3657",
+          1
+        ],
+        [
+          "train3657",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 318
+    },
+    {
+      "batch": "92b0ce9d5bc80d25e746c0fc56c2d9c198d94f3f503753dcf8962bdb4d916c8a",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1527",
+            "show": 1,
+            "slot": 3,
+            "source_step": 234,
+            "tokens": 603
+          },
+          {
+            "hit": false,
+            "id": "train942",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 32
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 199
+          },
+          {
+            "hit": true,
+            "id": "train2642",
+            "show": 0,
+            "slot": 1,
+            "source_step": 214,
+            "tokens": 668
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1527",
+          1
+        ],
+        [
+          "train1527",
+          1
+        ],
+        [
+          "train1527",
+          1
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train942",
+          1
+        ],
+        [
+          "train942",
+          1
+        ],
+        [
+          "train942",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 319
+    },
+    {
+      "batch": "0010d38d32ed20cae0ebfb79dad0d4127020ad8e8242f2a4355f144afea53de9",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train41",
+            "show": 0,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 30
+          },
+          {
+            "hit": false,
+            "id": "train3179",
+            "show": 0,
+            "slot": 3,
+            "source_step": 238,
+            "tokens": 208
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train440",
+            "show": 0,
+            "slot": 1,
+            "source_step": 284,
+            "tokens": 207
+          },
+          {
+            "hit": false,
+            "id": "train41",
+            "show": 0,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 30
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train3179",
+          0
+        ],
+        [
+          "train41",
+          0
+        ],
+        [
+          "train41",
+          0
+        ],
+        [
+          "train41",
+          0
+        ],
+        [
+          "train440",
+          0
+        ],
+        [
+          "train440",
+          0
+        ],
+        [
+          "train440",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 320
+    },
+    {
+      "batch": "1ef0c5f7327488e35cb0faed0d3f784135990f4fd8481b759e89cd556b4bd8a1",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train5",
+            "show": 1,
+            "slot": 3,
+            "source_step": 250,
+            "tokens": 357
+          },
+          {
+            "hit": false,
+            "id": "train2470",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 59
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3418",
+            "show": 1,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 537
+          },
+          {
+            "hit": true,
+            "id": "train2484",
+            "show": 1,
+            "slot": 0,
+            "source_step": 291,
+            "tokens": 195
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2470",
+          1
+        ],
+        [
+          "train2470",
+          1
+        ],
+        [
+          "train2470",
+          1
+        ],
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train3418",
+          1
+        ],
+        [
+          "train5",
+          1
+        ],
+        [
+          "train5",
+          1
+        ],
+        [
+          "train5",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 321
+    },
+    {
+      "batch": "f7655b0fa3aca2adfd9b7bddf4d60cd322bd6e10a845d29f874f8c71bd9a3e2b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1908",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 222
+          },
+          {
+            "hit": false,
+            "id": "train1527",
+            "show": 0,
+            "slot": 2,
+            "source_step": 213,
+            "tokens": 741
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3192",
+            "show": 1,
+            "slot": 0,
+            "source_step": 271,
+            "tokens": 336
+          },
+          {
+            "hit": true,
+            "id": "train3066",
+            "show": 0,
+            "slot": 0,
+            "source_step": 235,
+            "tokens": 400
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train3192",
+          1
+        ],
+        [
+          "train3192",
+          1
+        ],
+        [
+          "train3192",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 322
+    },
+    {
+      "batch": "a8f752473a5c8356a4b1f74475bdb866385b0d304605b1bd73d85714708675b9",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train376",
+            "show": 1,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 104
+          },
+          {
+            "hit": false,
+            "id": "train186",
+            "show": 1,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 120
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train84",
+            "show": 1,
+            "slot": 3,
+            "source_step": 272,
+            "tokens": 514
+          },
+          {
+            "hit": true,
+            "id": "train536",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 373
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train186",
+          1
+        ],
+        [
+          "train186",
+          1
+        ],
+        [
+          "train186",
+          1
+        ],
+        [
+          "train376",
+          1
+        ],
+        [
+          "train376",
+          1
+        ],
+        [
+          "train376",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train84",
+          1
+        ],
+        [
+          "train84",
+          1
+        ],
+        [
+          "train84",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 323
+    },
+    {
+      "batch": "86b0cb197faa11a31c52a42b1c70e4b2b05230690d4d043edd98dcf736e0516c",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4194",
+            "show": 1,
+            "slot": 0,
+            "source_step": 226,
+            "tokens": 511
+          },
+          {
+            "hit": false,
+            "id": "train3568",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 106
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2189",
+            "show": 0,
+            "slot": 3,
+            "source_step": 237,
+            "tokens": 210
+          },
+          {
+            "hit": true,
+            "id": "train3677",
+            "show": 1,
+            "slot": 2,
+            "source_step": 207,
+            "tokens": 705
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2189",
+          0
+        ],
+        [
+          "train2189",
+          0
+        ],
+        [
+          "train2189",
+          0
+        ],
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train4194",
+          1
+        ],
+        [
+          "train4194",
+          1
+        ],
+        [
+          "train4194",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 324
+    },
+    {
+      "batch": "14d9884d990590164d4d62bb6854e94bc3b7c09d68359494736f1f0e686f079c",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          },
+          {
+            "hit": false,
+            "id": "train3192",
+            "show": 1,
+            "slot": 0,
+            "source_step": 271,
+            "tokens": 336
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train839",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 164
+          },
+          {
+            "hit": false,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train3192",
+          1
+        ],
+        [
+          "train3192",
+          1
+        ],
+        [
+          "train3192",
+          1
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 325
+    },
+    {
+      "batch": "06359b63431d962b1955fc656f10d16ad371fe1fcd62d706d56dd78bb9311a5a",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train918",
+            "show": 1,
+            "slot": 2,
+            "source_step": 222,
+            "tokens": 214
+          },
+          {
+            "hit": false,
+            "id": "train160",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 463
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3917",
+            "show": 0,
+            "slot": 0,
+            "source_step": 257,
+            "tokens": 190
+          },
+          {
+            "hit": false,
+            "id": "train918",
+            "show": 1,
+            "slot": 2,
+            "source_step": 222,
+            "tokens": 214
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train3917",
+          0
+        ],
+        [
+          "train3917",
+          0
+        ],
+        [
+          "train3917",
+          0
+        ],
+        [
+          "train918",
+          1
+        ],
+        [
+          "train918",
+          1
+        ],
+        [
+          "train918",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 326
+    },
+    {
+      "batch": "8345d162742de89eb5757d442aa1988c4de571686ca20ac3ef077d1f52cca546",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2750",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 41
+          },
+          {
+            "hit": false,
+            "id": "train1150",
+            "show": 1,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 248
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2750",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 41
+          },
+          {
+            "hit": false,
+            "id": "train1150",
+            "show": 1,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 248
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1150",
+          1
+        ],
+        [
+          "train1150",
+          1
+        ],
+        [
+          "train1150",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 327
+    },
+    {
+      "batch": "07049a422b828b15e018faeb43c13ddd033d4e150c571d8577f563891e9af775",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4242",
+            "show": 1,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 175
+          },
+          {
+            "hit": false,
+            "id": "train160",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 463
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2484",
+            "show": 0,
+            "slot": 3,
+            "source_step": 268,
+            "tokens": 237
+          },
+          {
+            "hit": true,
+            "id": "train1095",
+            "show": 0,
+            "slot": 0,
+            "source_step": 235,
+            "tokens": 247
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1095",
+          0
+        ],
+        [
+          "train1095",
+          0
+        ],
+        [
+          "train1095",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train4242",
+          1
+        ],
+        [
+          "train4242",
+          1
+        ],
+        [
+          "train4242",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 328
+    },
+    {
+      "batch": "c1fed048c478bf33384f244b940ea1aad9c91b34d6935c046ec2b3bb1404cb1e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train350",
+            "show": 0,
+            "slot": 1,
+            "source_step": 243,
+            "tokens": 296
+          },
+          {
+            "hit": false,
+            "id": "train3958",
+            "show": 1,
+            "slot": 1,
+            "source_step": 231,
+            "tokens": 334
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1293",
+            "show": 0,
+            "slot": 2,
+            "source_step": 250,
+            "tokens": 803
+          },
+          {
+            "hit": true,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train1293",
+          0
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train350",
+          0
+        ],
+        [
+          "train350",
+          0
+        ],
+        [
+          "train350",
+          0
+        ],
+        [
+          "train3958",
+          1
+        ],
+        [
+          "train3958",
+          1
+        ],
+        [
+          "train3958",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 329
+    },
+    {
+      "batch": "8bf81dc011ac662843a449addd6ba9d174ac004422ec4892d2dae3555f1493e4",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train160",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 463
+          },
+          {
+            "hit": false,
+            "id": "train1225",
+            "show": 1,
+            "slot": 0,
+            "source_step": 234,
+            "tokens": 81
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2457",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 342
+          },
+          {
+            "hit": false,
+            "id": "train160",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 463
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1225",
+          1
+        ],
+        [
+          "train1225",
+          1
+        ],
+        [
+          "train1225",
+          1
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 330
+    },
+    {
+      "batch": "8fad32d3dffb1a8ab256d1e63493bf1d4805a692a6721d919612a62da30114cc",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train327",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 125
+          },
+          {
+            "hit": false,
+            "id": "train1417",
+            "show": 0,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 63
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4007",
+            "show": 0,
+            "slot": 3,
+            "source_step": 233,
+            "tokens": 576
+          },
+          {
+            "hit": false,
+            "id": "train327",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 125
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train327",
+          0
+        ],
+        [
+          "train327",
+          0
+        ],
+        [
+          "train327",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 331
+    },
+    {
+      "batch": "a9d2efae28002aeedfccf688a6df09b96956416e54b6c6aaf870fff1147a9f11",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1787",
+            "show": 1,
+            "slot": 0,
+            "source_step": 233,
+            "tokens": 66
+          },
+          {
+            "hit": false,
+            "id": "train1417",
+            "show": 0,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 63
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3418",
+            "show": 0,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 907
+          },
+          {
+            "hit": true,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train1417",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train3418",
+          0
+        ],
+        [
+          "train3418",
+          0
+        ],
+        [
+          "train3418",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 332
+    },
+    {
+      "batch": "33ac516d4f1aa0b598735773a2ee0a96d8eae06499c9fd5244b9ec785fcb3f18",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1834",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 93
+          },
+          {
+            "hit": false,
+            "id": "train678",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 203
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4225",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 287
+          },
+          {
+            "hit": true,
+            "id": "train2221",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 553
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train1834",
+          0
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train678",
+          1
+        ],
+        [
+          "train678",
+          1
+        ],
+        [
+          "train678",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 333
+    },
+    {
+      "batch": "785bfbabc8defafeab2ebb4d327e9aeb2eeee34170cfc30a75066f2249705bee",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1658",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 199
+          },
+          {
+            "hit": false,
+            "id": "train4247",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 26
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 132
+          },
+          {
+            "hit": true,
+            "id": "train2175",
+            "show": 0,
+            "slot": 1,
+            "source_step": 289,
+            "tokens": 260
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train4247",
+          1
+        ],
+        [
+          "train4247",
+          1
+        ],
+        [
+          "train4247",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 334
+    },
+    {
+      "batch": "f2c1ac319d6c5a3b0d129af07a3fb1ac98c49d8116f4ee4b7a3d2e964e2d3030",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1217",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 17
+          },
+          {
+            "hit": false,
+            "id": "train360",
+            "show": 0,
+            "slot": 3,
+            "source_step": 228,
+            "tokens": 140
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3587",
+            "show": 1,
+            "slot": 2,
+            "source_step": 281,
+            "tokens": 377
+          },
+          {
+            "hit": true,
+            "id": "train3192",
+            "show": 0,
+            "slot": 1,
+            "source_step": 227,
+            "tokens": 728
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1217",
+          1
+        ],
+        [
+          "train1217",
+          1
+        ],
+        [
+          "train1217",
+          1
+        ],
+        [
+          "train3192",
+          0
+        ],
+        [
+          "train3192",
+          0
+        ],
+        [
+          "train3192",
+          0
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train360",
+          0
+        ],
+        [
+          "train360",
+          0
+        ],
+        [
+          "train360",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 335
+    },
+    {
+      "batch": "7b5944789097787ad1510656cd3dd2d33257bf6033dd1dd9f051c888dc029955",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3657",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 313
+          },
+          {
+            "hit": false,
+            "id": "train3958",
+            "show": 1,
+            "slot": 1,
+            "source_step": 231,
+            "tokens": 334
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3657",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 313
+          },
+          {
+            "hit": false,
+            "id": "train3958",
+            "show": 1,
+            "slot": 1,
+            "source_step": 231,
+            "tokens": 334
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3657",
+          0
+        ],
+        [
+          "train3657",
+          0
+        ],
+        [
+          "train3657",
+          0
+        ],
+        [
+          "train3958",
+          1
+        ],
+        [
+          "train3958",
+          1
+        ],
+        [
+          "train3958",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 336
+    },
+    {
+      "batch": "1f3463a8c3a70ea15701bc411b3a1ac8f56fd51a762663af640ec520a7ee9a16",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3891",
+            "show": 0,
+            "slot": 2,
+            "source_step": 287,
+            "tokens": 195
+          },
+          {
+            "hit": false,
+            "id": "train1908",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 222
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3891",
+            "show": 0,
+            "slot": 2,
+            "source_step": 287,
+            "tokens": 195
+          },
+          {
+            "hit": false,
+            "id": "train1908",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 222
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train1908",
+          0
+        ],
+        [
+          "train3891",
+          0
+        ],
+        [
+          "train3891",
+          0
+        ],
+        [
+          "train3891",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 337
+    },
+    {
+      "batch": "65f92ef3bc1caf9a6914e945972e4a25ce40f1603126f69b989e58c9b0215bff",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2378",
+            "show": 1,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 306
+          },
+          {
+            "hit": false,
+            "id": "train117",
+            "show": 1,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 154
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train324",
+            "show": 1,
+            "slot": 3,
+            "source_step": 246,
+            "tokens": 321
+          },
+          {
+            "hit": true,
+            "id": "train2065",
+            "show": 0,
+            "slot": 1,
+            "source_step": 221,
+            "tokens": 819
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train117",
+          1
+        ],
+        [
+          "train117",
+          1
+        ],
+        [
+          "train117",
+          1
+        ],
+        [
+          "train2065",
+          0
+        ],
+        [
+          "train2065",
+          0
+        ],
+        [
+          "train2065",
+          0
+        ],
+        [
+          "train2378",
+          1
+        ],
+        [
+          "train2378",
+          1
+        ],
+        [
+          "train2378",
+          1
+        ],
+        [
+          "train324",
+          1
+        ],
+        [
+          "train324",
+          1
+        ],
+        [
+          "train324",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 338
+    },
+    {
+      "batch": "8501e621e4f339eb452f791f643dba2963221531d6446e585af5a4b075ddb285",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2045",
+            "show": 0,
+            "slot": 0,
+            "source_step": 227,
+            "tokens": 115
+          },
+          {
+            "hit": false,
+            "id": "train705",
+            "show": 1,
+            "slot": 0,
+            "source_step": 232,
+            "tokens": 70
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1550",
+            "show": 1,
+            "slot": 1,
+            "source_step": 271,
+            "tokens": 546
+          },
+          {
+            "hit": false,
+            "id": "train2045",
+            "show": 0,
+            "slot": 0,
+            "source_step": 227,
+            "tokens": 115
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train705",
+          1
+        ],
+        [
+          "train705",
+          1
+        ],
+        [
+          "train705",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 339
+    },
+    {
+      "batch": "7ef90c494c18be3a1c251a6838e9971e2dee9f7568a607805bed6fbba2075f57",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1001",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 98
+          },
+          {
+            "hit": false,
+            "id": "train805",
+            "show": 1,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 267
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3677",
+            "show": 1,
+            "slot": 2,
+            "source_step": 207,
+            "tokens": 705
+          },
+          {
+            "hit": true,
+            "id": "train2175",
+            "show": 0,
+            "slot": 1,
+            "source_step": 289,
+            "tokens": 260
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1001",
+          0
+        ],
+        [
+          "train1001",
+          0
+        ],
+        [
+          "train1001",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train805",
+          1
+        ],
+        [
+          "train805",
+          1
+        ],
+        [
+          "train805",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 340
+    },
+    {
+      "batch": "da8f30241b89c22930d59735dfb5adab77f83c58790cc473132e7323e9a313d8",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2916",
+            "show": 1,
+            "slot": 1,
+            "source_step": 233,
+            "tokens": 359
+          },
+          {
+            "hit": false,
+            "id": "train1612",
+            "show": 1,
+            "slot": 0,
+            "source_step": 216,
+            "tokens": 172
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 199
+          },
+          {
+            "hit": true,
+            "id": "train3385",
+            "show": 0,
+            "slot": 3,
+            "source_step": 222,
+            "tokens": 491
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1612",
+          1
+        ],
+        [
+          "train1612",
+          1
+        ],
+        [
+          "train1612",
+          1
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train2916",
+          1
+        ],
+        [
+          "train2916",
+          1
+        ],
+        [
+          "train2916",
+          1
+        ],
+        [
+          "train3385",
+          0
+        ],
+        [
+          "train3385",
+          0
+        ],
+        [
+          "train3385",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 341
+    },
+    {
+      "batch": "45d5db59ed6cf1ecead2e027dc9577abdcdb6dec512ea834f64db94dd0a131af",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2470",
+            "show": 0,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 64
+          },
+          {
+            "hit": false,
+            "id": "train390",
+            "show": 1,
+            "slot": 0,
+            "source_step": 230,
+            "tokens": 103
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2944",
+            "show": 1,
+            "slot": 1,
+            "source_step": 202,
+            "tokens": 298
+          },
+          {
+            "hit": true,
+            "id": "train3418",
+            "show": 0,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 907
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2470",
+          0
+        ],
+        [
+          "train2470",
+          0
+        ],
+        [
+          "train2470",
+          0
+        ],
+        [
+          "train2944",
+          1
+        ],
+        [
+          "train2944",
+          1
+        ],
+        [
+          "train2944",
+          1
+        ],
+        [
+          "train3418",
+          0
+        ],
+        [
+          "train3418",
+          0
+        ],
+        [
+          "train3418",
+          0
+        ],
+        [
+          "train390",
+          1
+        ],
+        [
+          "train390",
+          1
+        ],
+        [
+          "train390",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 342
+    },
+    {
+      "batch": "e9c15766f73188009b46e3c64c1989a724340bae4218162ccb51fc8f365c48a2",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train283",
+            "show": 0,
+            "slot": 2,
+            "source_step": 222,
+            "tokens": 282
+          },
+          {
+            "hit": false,
+            "id": "train753",
+            "show": 1,
+            "slot": 0,
+            "source_step": 234,
+            "tokens": 308
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2119",
+            "show": 1,
+            "slot": 3,
+            "source_step": 213,
+            "tokens": 87
+          },
+          {
+            "hit": false,
+            "id": "train283",
+            "show": 0,
+            "slot": 2,
+            "source_step": 222,
+            "tokens": 282
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2119",
+          1
+        ],
+        [
+          "train2119",
+          1
+        ],
+        [
+          "train2119",
+          1
+        ],
+        [
+          "train283",
+          0
+        ],
+        [
+          "train283",
+          0
+        ],
+        [
+          "train283",
+          0
+        ],
+        [
+          "train753",
+          1
+        ],
+        [
+          "train753",
+          1
+        ],
+        [
+          "train753",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 343
+    },
+    {
+      "batch": "2c579ac1651c54047a7199e636357cbb86942a08f5344b66d9f7095d7f99dbc8",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1156",
+            "show": 0,
+            "slot": 3,
+            "source_step": 214,
+            "tokens": 194
+          },
+          {
+            "hit": false,
+            "id": "train2065",
+            "show": 0,
+            "slot": 1,
+            "source_step": 221,
+            "tokens": 819
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1161",
+            "show": 1,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 456
+          },
+          {
+            "hit": false,
+            "id": "train1156",
+            "show": 0,
+            "slot": 3,
+            "source_step": 214,
+            "tokens": 194
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1156",
+          0
+        ],
+        [
+          "train1156",
+          0
+        ],
+        [
+          "train1156",
+          0
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train2065",
+          0
+        ],
+        [
+          "train2065",
+          0
+        ],
+        [
+          "train2065",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 344
+    },
+    {
+      "batch": "3ccc390e675b147b19218da1bfec33778f9fbc852d2436d49525981e328b68c8",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3887",
+            "show": 1,
+            "slot": 0,
+            "source_step": 230,
+            "tokens": 65
+          },
+          {
+            "hit": false,
+            "id": "train2175",
+            "show": 0,
+            "slot": 1,
+            "source_step": 289,
+            "tokens": 260
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3887",
+            "show": 1,
+            "slot": 0,
+            "source_step": 230,
+            "tokens": 65
+          },
+          {
+            "hit": false,
+            "id": "train2175",
+            "show": 0,
+            "slot": 1,
+            "source_step": 289,
+            "tokens": 260
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train3887",
+          1
+        ],
+        [
+          "train3887",
+          1
+        ],
+        [
+          "train3887",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 345
+    },
+    {
+      "batch": "61346f65bf815cbc67aa3a3307774126ae516db811b545074570f423d52e7169",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train782",
+            "show": 1,
+            "slot": 1,
+            "source_step": 219,
+            "tokens": 193
+          },
+          {
+            "hit": false,
+            "id": "train1772",
+            "show": 0,
+            "slot": 0,
+            "source_step": 235,
+            "tokens": 159
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1527",
+            "show": 0,
+            "slot": 2,
+            "source_step": 213,
+            "tokens": 741
+          },
+          {
+            "hit": false,
+            "id": "train782",
+            "show": 1,
+            "slot": 1,
+            "source_step": 219,
+            "tokens": 193
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1527",
+          0
+        ],
+        [
+          "train1772",
+          0
+        ],
+        [
+          "train1772",
+          0
+        ],
+        [
+          "train1772",
+          0
+        ],
+        [
+          "train782",
+          1
+        ],
+        [
+          "train782",
+          1
+        ],
+        [
+          "train782",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 346
+    },
+    {
+      "batch": "6708474e290ab1fb86b860a74bce6d8ed9de01f202b59f0cda6e3c1a73b9171c",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train324",
+            "show": 1,
+            "slot": 3,
+            "source_step": 246,
+            "tokens": 321
+          },
+          {
+            "hit": false,
+            "id": "train3685",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 125
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          },
+          {
+            "hit": false,
+            "id": "train324",
+            "show": 1,
+            "slot": 3,
+            "source_step": 246,
+            "tokens": 321
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train324",
+          1
+        ],
+        [
+          "train324",
+          1
+        ],
+        [
+          "train324",
+          1
+        ],
+        [
+          "train3685",
+          1
+        ],
+        [
+          "train3685",
+          1
+        ],
+        [
+          "train3685",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 347
+    },
+    {
+      "batch": "35d0b06538e74efdb541ae8bc97de25d358363a228faeb6af16f2d2a4d566f15",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3685",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 125
+          },
+          {
+            "hit": false,
+            "id": "train2964",
+            "show": 0,
+            "slot": 1,
+            "source_step": 244,
+            "tokens": 376
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          },
+          {
+            "hit": true,
+            "id": "train3809",
+            "show": 1,
+            "slot": 0,
+            "source_step": 227,
+            "tokens": 240
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2964",
+          0
+        ],
+        [
+          "train2964",
+          0
+        ],
+        [
+          "train2964",
+          0
+        ],
+        [
+          "train3685",
+          1
+        ],
+        [
+          "train3685",
+          1
+        ],
+        [
+          "train3685",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ],
+        [
+          "train3809",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 348
+    },
+    {
+      "batch": "88a11f8093a1563e245071cc3a928b9b1d240c791f23906944129054b996cb0f",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4003",
+            "show": 1,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 364
+          },
+          {
+            "hit": false,
+            "id": "train1787",
+            "show": 1,
+            "slot": 0,
+            "source_step": 233,
+            "tokens": 66
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2284",
+            "show": 0,
+            "slot": 1,
+            "source_step": 218,
+            "tokens": 815
+          },
+          {
+            "hit": false,
+            "id": "train4003",
+            "show": 1,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 364
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train4003",
+          1
+        ],
+        [
+          "train4003",
+          1
+        ],
+        [
+          "train4003",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 349
+    },
+    {
+      "batch": "2b9b149e69d0ab6a03824797175f81107402d13d0f5aadefb6d12beefcfb6217",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train889",
+            "show": 0,
+            "slot": 0,
+            "source_step": 207,
+            "tokens": 157
+          },
+          {
+            "hit": false,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train889",
+            "show": 0,
+            "slot": 0,
+            "source_step": 207,
+            "tokens": 157
+          },
+          {
+            "hit": false,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train889",
+          0
+        ],
+        [
+          "train889",
+          0
+        ],
+        [
+          "train889",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 350
+    },
+    {
+      "batch": "8ba0d17690dfef3123178da0da5c7f42d5c2ce7d97996e884b4e2bb206554b06",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1993",
+            "show": 1,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 381
+          },
+          {
+            "hit": false,
+            "id": "train1739",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 194
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train1993",
+            "show": 1,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 381
+          },
+          {
+            "hit": false,
+            "id": "train1739",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 194
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train1739",
+          0
+        ],
+        [
+          "train1993",
+          1
+        ],
+        [
+          "train1993",
+          1
+        ],
+        [
+          "train1993",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 351
+    },
+    {
+      "batch": "d6ad24dd7cd80fabc51aa72a788c01e25a25b29db206fed1088beea0b8bf4cff",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train386",
+            "show": 1,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 21
+          },
+          {
+            "hit": false,
+            "id": "train2484",
+            "show": 1,
+            "slot": 0,
+            "source_step": 291,
+            "tokens": 195
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train386",
+            "show": 1,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 21
+          },
+          {
+            "hit": false,
+            "id": "train2484",
+            "show": 1,
+            "slot": 0,
+            "source_step": 291,
+            "tokens": 195
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train2484",
+          1
+        ],
+        [
+          "train386",
+          1
+        ],
+        [
+          "train386",
+          1
+        ],
+        [
+          "train386",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 352
+    },
+    {
+      "batch": "7eab9a37c4267ec71b512e4ddd5a55ae1f6b43e84124f412866476497030fd12",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1240",
+            "show": 0,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 115
+          },
+          {
+            "hit": false,
+            "id": "train1799",
+            "show": 1,
+            "slot": 3,
+            "source_step": 259,
+            "tokens": 283
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3587",
+            "show": 1,
+            "slot": 2,
+            "source_step": 281,
+            "tokens": 377
+          },
+          {
+            "hit": true,
+            "id": "train3928",
+            "show": 0,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 212
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1240",
+          0
+        ],
+        [
+          "train1240",
+          0
+        ],
+        [
+          "train1240",
+          0
+        ],
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3587",
+          1
+        ],
+        [
+          "train3928",
+          0
+        ],
+        [
+          "train3928",
+          0
+        ],
+        [
+          "train3928",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 353
+    },
+    {
+      "batch": "be4e89dc78868f73dcb83dd6173d9783202195f88fcadc720d56e257657ac34a",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2841",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 52
+          },
+          {
+            "hit": false,
+            "id": "train1225",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 81
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1550",
+            "show": 1,
+            "slot": 1,
+            "source_step": 271,
+            "tokens": 546
+          },
+          {
+            "hit": false,
+            "id": "train2841",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 52
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1225",
+          0
+        ],
+        [
+          "train1225",
+          0
+        ],
+        [
+          "train1225",
+          0
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train2841",
+          0
+        ],
+        [
+          "train2841",
+          0
+        ],
+        [
+          "train2841",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 354
+    },
+    {
+      "batch": "32e2984f4d65a68f2715012d030c686c38fc7d044c2b6f0317082095b8ed4139",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4247",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 26
+          },
+          {
+            "hit": false,
+            "id": "train4513",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 565
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train4247",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 26
+          },
+          {
+            "hit": false,
+            "id": "train4513",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 565
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train4247",
+          1
+        ],
+        [
+          "train4247",
+          1
+        ],
+        [
+          "train4247",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 355
+    },
+    {
+      "batch": "08a4e86fcd5701fbe12d586e79ba5d09a66b1d16d02abd6e6f19c2d3862c66c6",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train324",
+            "show": 0,
+            "slot": 1,
+            "source_step": 226,
+            "tokens": 192
+          },
+          {
+            "hit": false,
+            "id": "train4039",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 43
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train324",
+            "show": 0,
+            "slot": 1,
+            "source_step": 226,
+            "tokens": 192
+          },
+          {
+            "hit": false,
+            "id": "train4039",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 43
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train324",
+          0
+        ],
+        [
+          "train324",
+          0
+        ],
+        [
+          "train324",
+          0
+        ],
+        [
+          "train4039",
+          0
+        ],
+        [
+          "train4039",
+          0
+        ],
+        [
+          "train4039",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 356
+    },
+    {
+      "batch": "a3485e16ff26eeb7c311633eba567cbe7ccd9651e883ac58388a5d73776a93fb",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1787",
+            "show": 1,
+            "slot": 0,
+            "source_step": 233,
+            "tokens": 66
+          },
+          {
+            "hit": false,
+            "id": "train1055",
+            "show": 0,
+            "slot": 3,
+            "source_step": 207,
+            "tokens": 315
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2484",
+            "show": 0,
+            "slot": 3,
+            "source_step": 268,
+            "tokens": 237
+          },
+          {
+            "hit": true,
+            "id": "train2284",
+            "show": 0,
+            "slot": 1,
+            "source_step": 218,
+            "tokens": 815
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train1787",
+          1
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 357
+    },
+    {
+      "batch": "239ca13d2d875c7058df7faf296639a91afd4ba4f405756c0202affd98ed1de0",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2841",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 52
+          },
+          {
+            "hit": false,
+            "id": "train324",
+            "show": 0,
+            "slot": 1,
+            "source_step": 226,
+            "tokens": 192
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2457",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 342
+          },
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 199
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2841",
+          0
+        ],
+        [
+          "train2841",
+          0
+        ],
+        [
+          "train2841",
+          0
+        ],
+        [
+          "train324",
+          0
+        ],
+        [
+          "train324",
+          0
+        ],
+        [
+          "train324",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 358
+    },
+    {
+      "batch": "a973416416badd9f76f9d0d2fa84f7b8e9a98206b2327b9b233c41e674365f16",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2435",
+            "show": 1,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 306
+          },
+          {
+            "hit": false,
+            "id": "train2964",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 488
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2435",
+            "show": 1,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 306
+          },
+          {
+            "hit": false,
+            "id": "train2964",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 488
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2435",
+          1
+        ],
+        [
+          "train2435",
+          1
+        ],
+        [
+          "train2435",
+          1
+        ],
+        [
+          "train2964",
+          1
+        ],
+        [
+          "train2964",
+          1
+        ],
+        [
+          "train2964",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 359
+    },
+    {
+      "batch": "dcf0fce79e15b81893c6122f09a8984893c3e15e39b52b5c8d5e8a3b770ed22b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2126",
+            "show": 1,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 74
+          },
+          {
+            "hit": false,
+            "id": "train1055",
+            "show": 0,
+            "slot": 3,
+            "source_step": 207,
+            "tokens": 315
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3677",
+            "show": 1,
+            "slot": 2,
+            "source_step": 207,
+            "tokens": 705
+          },
+          {
+            "hit": false,
+            "id": "train2126",
+            "show": 1,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 74
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train1055",
+          0
+        ],
+        [
+          "train2126",
+          1
+        ],
+        [
+          "train2126",
+          1
+        ],
+        [
+          "train2126",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 360
+    },
+    {
+      "batch": "723e63f629c199f9c925fade2ce45e3a3851293298a26c87aebc933859c972ce",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3180",
+            "show": 0,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 218
+          },
+          {
+            "hit": false,
+            "id": "train2750",
+            "show": 0,
+            "slot": 0,
+            "source_step": 237,
+            "tokens": 41
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2221",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 553
+          },
+          {
+            "hit": false,
+            "id": "train3180",
+            "show": 0,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 218
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2750",
+          0
+        ],
+        [
+          "train2750",
+          0
+        ],
+        [
+          "train2750",
+          0
+        ],
+        [
+          "train3180",
+          0
+        ],
+        [
+          "train3180",
+          0
+        ],
+        [
+          "train3180",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 361
+    },
+    {
+      "batch": "8c70725e1b06e7636590944837a2676babdae32b4c74357d5f411b0c4386b377",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train350",
+            "show": 0,
+            "slot": 1,
+            "source_step": 243,
+            "tokens": 296
+          },
+          {
+            "hit": false,
+            "id": "train3989",
+            "show": 0,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 962
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train350",
+            "show": 0,
+            "slot": 1,
+            "source_step": 243,
+            "tokens": 296
+          },
+          {
+            "hit": false,
+            "id": "train3989",
+            "show": 0,
+            "slot": 0,
+            "source_step": 203,
+            "tokens": 962
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train350",
+          0
+        ],
+        [
+          "train350",
+          0
+        ],
+        [
+          "train350",
+          0
+        ],
+        [
+          "train3989",
+          0
+        ],
+        [
+          "train3989",
+          0
+        ],
+        [
+          "train3989",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 362
+    },
+    {
+      "batch": "7e0962a7f4891a78b4aba2d61ab28117df3008b7a1039225796f99517b17fc42",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2406",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 64
+          },
+          {
+            "hit": false,
+            "id": "train2378",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 304
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2406",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 64
+          },
+          {
+            "hit": false,
+            "id": "train2378",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 304
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 363
+    },
+    {
+      "batch": "a722147cd39fccc17b540d09b2d9265017c51d8134e34f423903831ca7b3202e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2406",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 64
+          },
+          {
+            "hit": false,
+            "id": "train724",
+            "show": 0,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 191
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train839",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 164
+          },
+          {
+            "hit": true,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train724",
+          0
+        ],
+        [
+          "train724",
+          0
+        ],
+        [
+          "train724",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 364
+    },
+    {
+      "batch": "c85f62247a870918ee1932e8873d21149ecb35cd4d1718c40c6a90d9ef597d9e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2207",
+            "show": 0,
+            "slot": 3,
+            "source_step": 216,
+            "tokens": 77
+          },
+          {
+            "hit": false,
+            "id": "train283",
+            "show": 1,
+            "slot": 1,
+            "source_step": 236,
+            "tokens": 362
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2207",
+            "show": 0,
+            "slot": 3,
+            "source_step": 216,
+            "tokens": 77
+          },
+          {
+            "hit": false,
+            "id": "train283",
+            "show": 1,
+            "slot": 1,
+            "source_step": 236,
+            "tokens": 362
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2207",
+          0
+        ],
+        [
+          "train2207",
+          0
+        ],
+        [
+          "train2207",
+          0
+        ],
+        [
+          "train283",
+          1
+        ],
+        [
+          "train283",
+          1
+        ],
+        [
+          "train283",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 365
+    },
+    {
+      "batch": "ee0521de826b8049f5bc3165b2c6fbcbe051789da158e4381ea850409dc54422",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train41",
+            "show": 1,
+            "slot": 0,
+            "source_step": 229,
+            "tokens": 30
+          },
+          {
+            "hit": false,
+            "id": "train1707",
+            "show": 1,
+            "slot": 0,
+            "source_step": 221,
+            "tokens": 38
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train160",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 463
+          },
+          {
+            "hit": false,
+            "id": "train41",
+            "show": 1,
+            "slot": 0,
+            "source_step": 229,
+            "tokens": 30
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train160",
+          0
+        ],
+        [
+          "train1707",
+          1
+        ],
+        [
+          "train1707",
+          1
+        ],
+        [
+          "train1707",
+          1
+        ],
+        [
+          "train41",
+          1
+        ],
+        [
+          "train41",
+          1
+        ],
+        [
+          "train41",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 366
+    },
+    {
+      "batch": "b74ad8aeea3b4c8b45751ddee416eca72e52d74b3ca01d802198c3a92e42a178",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train536",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 373
+          },
+          {
+            "hit": false,
+            "id": "train11",
+            "show": 1,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 270
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1161",
+            "show": 1,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 456
+          },
+          {
+            "hit": false,
+            "id": "train536",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 373
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train11",
+          1
+        ],
+        [
+          "train11",
+          1
+        ],
+        [
+          "train11",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ],
+        [
+          "train536",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 367
+    },
+    {
+      "batch": "07a44878d3f639b20fff6da102c519411e1411b9581e8a1d7de1d96297948c87",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train593",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 437
+          },
+          {
+            "hit": false,
+            "id": "train4079",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 169
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train593",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 437
+          },
+          {
+            "hit": false,
+            "id": "train4079",
+            "show": 0,
+            "slot": 0,
+            "source_step": 211,
+            "tokens": 169
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train4079",
+          0
+        ],
+        [
+          "train4079",
+          0
+        ],
+        [
+          "train4079",
+          0
+        ],
+        [
+          "train593",
+          1
+        ],
+        [
+          "train593",
+          1
+        ],
+        [
+          "train593",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 368
+    },
+    {
+      "batch": "c934c25b9be9335cde3321fd20caee2254b0218e4be81d86d0aa396c62088eec",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2175",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 339
+          },
+          {
+            "hit": false,
+            "id": "train889",
+            "show": 1,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 143
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2175",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 339
+          },
+          {
+            "hit": false,
+            "id": "train889",
+            "show": 1,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 143
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2175",
+          1
+        ],
+        [
+          "train2175",
+          1
+        ],
+        [
+          "train2175",
+          1
+        ],
+        [
+          "train889",
+          1
+        ],
+        [
+          "train889",
+          1
+        ],
+        [
+          "train889",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 369
+    },
+    {
+      "batch": "3016f842d6d218606ceae3131198359f96e14636be612ca5ffd61166f70b11ba",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3385",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 391
+          },
+          {
+            "hit": false,
+            "id": "train943",
+            "show": 1,
+            "slot": 1,
+            "source_step": 204,
+            "tokens": 69
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2175",
+            "show": 0,
+            "slot": 1,
+            "source_step": 289,
+            "tokens": 260
+          },
+          {
+            "hit": false,
+            "id": "train3385",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 391
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train2175",
+          0
+        ],
+        [
+          "train3385",
+          1
+        ],
+        [
+          "train3385",
+          1
+        ],
+        [
+          "train3385",
+          1
+        ],
+        [
+          "train943",
+          1
+        ],
+        [
+          "train943",
+          1
+        ],
+        [
+          "train943",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 370
+    },
+    {
+      "batch": "d00a576bfae12176b1e5cec16d4ed6aa5a9d3f6460fc38e016a41c5f991d1d58",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1658",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 132
+          },
+          {
+            "hit": false,
+            "id": "train805",
+            "show": 0,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 256
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2484",
+            "show": 0,
+            "slot": 3,
+            "source_step": 268,
+            "tokens": 237
+          },
+          {
+            "hit": false,
+            "id": "train1658",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 132
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train1658",
+          1
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train2484",
+          0
+        ],
+        [
+          "train805",
+          0
+        ],
+        [
+          "train805",
+          0
+        ],
+        [
+          "train805",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 371
+    },
+    {
+      "batch": "8da6a679e819b4fafc8c944252747a729380af59fb080471feaea7676a9af8f9",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1173",
+            "show": 0,
+            "slot": 0,
+            "source_step": 218,
+            "tokens": 120
+          },
+          {
+            "hit": false,
+            "id": "train620",
+            "show": 1,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 108
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train1173",
+            "show": 0,
+            "slot": 0,
+            "source_step": 218,
+            "tokens": 120
+          },
+          {
+            "hit": false,
+            "id": "train620",
+            "show": 1,
+            "slot": 0,
+            "source_step": 206,
+            "tokens": 108
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1173",
+          0
+        ],
+        [
+          "train1173",
+          0
+        ],
+        [
+          "train1173",
+          0
+        ],
+        [
+          "train620",
+          1
+        ],
+        [
+          "train620",
+          1
+        ],
+        [
+          "train620",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 372
+    },
+    {
+      "batch": "15459a1de7f805da75303b80a18b3670d7ba2b4bb1caca8590097bdf5d14c722",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2642",
+            "show": 0,
+            "slot": 1,
+            "source_step": 214,
+            "tokens": 668
+          },
+          {
+            "hit": false,
+            "id": "train745",
+            "show": 1,
+            "slot": 0,
+            "source_step": 215,
+            "tokens": 105
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4007",
+            "show": 0,
+            "slot": 3,
+            "source_step": 233,
+            "tokens": 576
+          },
+          {
+            "hit": false,
+            "id": "train2642",
+            "show": 0,
+            "slot": 1,
+            "source_step": 214,
+            "tokens": 668
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train2642",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train745",
+          1
+        ],
+        [
+          "train745",
+          1
+        ],
+        [
+          "train745",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 373
+    },
+    {
+      "batch": "d02af04da8c6c1b5561bbcfed859c6eee988a546555689520b99192f3fe3193b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2629",
+            "show": 0,
+            "slot": 2,
+            "source_step": 219,
+            "tokens": 655
+          },
+          {
+            "hit": false,
+            "id": "train1772",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 151
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2629",
+            "show": 0,
+            "slot": 2,
+            "source_step": 219,
+            "tokens": 655
+          },
+          {
+            "hit": false,
+            "id": "train1772",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 151
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1772",
+          1
+        ],
+        [
+          "train1772",
+          1
+        ],
+        [
+          "train1772",
+          1
+        ],
+        [
+          "train2629",
+          0
+        ],
+        [
+          "train2629",
+          0
+        ],
+        [
+          "train2629",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 374
+    },
+    {
+      "batch": "fb896ea24439371bb6a4cf8879e3433e96ec2c40c23f446d62ca4c4a892a2027",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train390",
+            "show": 1,
+            "slot": 0,
+            "source_step": 230,
+            "tokens": 103
+          },
+          {
+            "hit": false,
+            "id": "train2435",
+            "show": 0,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 197
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2457",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 342
+          },
+          {
+            "hit": true,
+            "id": "train3066",
+            "show": 0,
+            "slot": 0,
+            "source_step": 235,
+            "tokens": 400
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2435",
+          0
+        ],
+        [
+          "train2435",
+          0
+        ],
+        [
+          "train2435",
+          0
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train2457",
+          1
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train3066",
+          0
+        ],
+        [
+          "train390",
+          1
+        ],
+        [
+          "train390",
+          1
+        ],
+        [
+          "train390",
+          1
+        ]
+      ],
+      "samples": 48,
+      "step": 375
+    },
+    {
+      "batch": "54eceeba781e344da12d3c5ea4b0fc6f9facd2139ff78694c319a0d3f9efe268",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1902",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 42
+          },
+          {
+            "hit": false,
+            "id": "train4080",
+            "show": 1,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 138
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train1902",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 42
+          },
+          {
+            "hit": false,
+            "id": "train4080",
+            "show": 1,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 138
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train4080",
+          1
+        ],
+        [
+          "train4080",
+          1
+        ],
+        [
+          "train4080",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 376
+    },
+    {
+      "batch": "07a9ca4429c9cbf940d2044f205945769cda43e6abaea6f963086f4dce3f818e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3665",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 90
+          },
+          {
+            "hit": false,
+            "id": "train1902",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 42
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2221",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 553
+          },
+          {
+            "hit": false,
+            "id": "train3665",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 90
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train1902",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train2221",
+          1
+        ],
+        [
+          "train3665",
+          0
+        ],
+        [
+          "train3665",
+          0
+        ],
+        [
+          "train3665",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 377
+    },
+    {
+      "batch": "f158af4bf267aecf827ef9168cc1f01df6e22a53d022c32eada69004dfea8fd6",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1601",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 45
+          },
+          {
+            "hit": false,
+            "id": "train1189",
+            "show": 0,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 213
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train1601",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 45
+          },
+          {
+            "hit": false,
+            "id": "train1189",
+            "show": 0,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 213
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1189",
+          0
+        ],
+        [
+          "train1189",
+          0
+        ],
+        [
+          "train1189",
+          0
+        ],
+        [
+          "train1601",
+          1
+        ],
+        [
+          "train1601",
+          1
+        ],
+        [
+          "train1601",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 378
+    },
+    {
+      "batch": "41620474d567986db9e9743d2bc609da8fe730d6ff00f52df9447f81986a03bd",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1161",
+            "show": 1,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 456
+          },
+          {
+            "hit": false,
+            "id": "train3180",
+            "show": 1,
+            "slot": 0,
+            "source_step": 257,
+            "tokens": 199
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1658",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 199
+          },
+          {
+            "hit": false,
+            "id": "train1161",
+            "show": 1,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 456
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1161",
+          1
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train1658",
+          0
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ],
+        [
+          "train3180",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 379
+    },
+    {
+      "batch": "e5444b06e29a84399319d62529d852777551ae420b3dc5ebf8da6f232718376b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3732",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 195
+          },
+          {
+            "hit": false,
+            "id": "train536",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 393
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4007",
+            "show": 0,
+            "slot": 3,
+            "source_step": 233,
+            "tokens": 576
+          },
+          {
+            "hit": true,
+            "id": "train1799",
+            "show": 1,
+            "slot": 3,
+            "source_step": 259,
+            "tokens": 283
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train1799",
+          1
+        ],
+        [
+          "train3732",
+          1
+        ],
+        [
+          "train3732",
+          1
+        ],
+        [
+          "train3732",
+          1
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train4007",
+          0
+        ],
+        [
+          "train536",
+          0
+        ],
+        [
+          "train536",
+          0
+        ],
+        [
+          "train536",
+          0
+        ]
+      ],
+      "samples": 48,
+      "step": 380
+    },
+    {
+      "batch": "acfdad282d324b564f30d00b30ef7f8f60c9033169a48fb76021dd7ae6ec3559",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train4500",
+            "show": 0,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 308
+          },
+          {
+            "hit": false,
+            "id": "train3246",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 48
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train4500",
+            "show": 0,
+            "slot": 0,
+            "source_step": 228,
+            "tokens": 308
+          },
+          {
+            "hit": false,
+            "id": "train3246",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 48
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3246",
+          1
+        ],
+        [
+          "train3246",
+          1
+        ],
+        [
+          "train3246",
+          1
+        ],
+        [
+          "train4500",
+          0
+        ],
+        [
+          "train4500",
+          0
+        ],
+        [
+          "train4500",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 381
+    },
+    {
+      "batch": "c2809e36192d3420e24d5af032cee93cbc3d62d14e339382aa1b2c74333bdb4d",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train785",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 159
+          },
+          {
+            "hit": false,
+            "id": "train2284",
+            "show": 0,
+            "slot": 1,
+            "source_step": 218,
+            "tokens": 815
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train785",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 159
+          },
+          {
+            "hit": false,
+            "id": "train2284",
+            "show": 0,
+            "slot": 1,
+            "source_step": 218,
+            "tokens": 815
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train2284",
+          0
+        ],
+        [
+          "train785",
+          1
+        ],
+        [
+          "train785",
+          1
+        ],
+        [
+          "train785",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 382
+    },
+    {
+      "batch": "e7926006570150ab7f567d12b4fff591d3e595dc7d431cd29f134a847e0ed22c",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2406",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 64
+          },
+          {
+            "hit": false,
+            "id": "train1414",
+            "show": 1,
+            "slot": 0,
+            "source_step": 210,
+            "tokens": 82
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4225",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 287
+          },
+          {
+            "hit": false,
+            "id": "train2406",
+            "show": 1,
+            "slot": 0,
+            "source_step": 213,
+            "tokens": 64
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1414",
+          1
+        ],
+        [
+          "train1414",
+          1
+        ],
+        [
+          "train1414",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train2406",
+          1
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 383
+    },
+    {
+      "batch": "0102b8b2bf0e36d4bf618a603a7e57fd92df76b86fa2151ac85a507a386c6f9a",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3732",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 193
+          },
+          {
+            "hit": false,
+            "id": "train3818",
+            "show": 1,
+            "slot": 3,
+            "source_step": 212,
+            "tokens": 254
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3732",
+            "show": 0,
+            "slot": 0,
+            "source_step": 220,
+            "tokens": 193
+          },
+          {
+            "hit": false,
+            "id": "train3818",
+            "show": 1,
+            "slot": 3,
+            "source_step": 212,
+            "tokens": 254
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3732",
+          0
+        ],
+        [
+          "train3732",
+          0
+        ],
+        [
+          "train3732",
+          0
+        ],
+        [
+          "train3818",
+          1
+        ],
+        [
+          "train3818",
+          1
+        ],
+        [
+          "train3818",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 384
+    },
+    {
+      "batch": "cc15c9d8c1434d6efba014a851d796bc385530b44b21a1b67790ae0cdb53f22e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3931",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 56
+          },
+          {
+            "hit": false,
+            "id": "train1095",
+            "show": 1,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 365
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          },
+          {
+            "hit": false,
+            "id": "train3931",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 56
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1095",
+          1
+        ],
+        [
+          "train1095",
+          1
+        ],
+        [
+          "train1095",
+          1
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train3931",
+          0
+        ],
+        [
+          "train3931",
+          0
+        ],
+        [
+          "train3931",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 385
+    },
+    {
+      "batch": "9cbbb0c5fed29bf77a8bdf81d1ff98c7ae01183ee6fc0ce7f38c85b6d9d32cf0",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train756",
+            "show": 1,
+            "slot": 0,
+            "source_step": 231,
+            "tokens": 121
+          },
+          {
+            "hit": false,
+            "id": "train2473",
+            "show": 0,
+            "slot": 2,
+            "source_step": 249,
+            "tokens": 152
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train2544",
+            "show": 1,
+            "slot": 3,
+            "source_step": 219,
+            "tokens": 339
+          },
+          {
+            "hit": false,
+            "id": "train756",
+            "show": 1,
+            "slot": 0,
+            "source_step": 231,
+            "tokens": 121
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2473",
+          0
+        ],
+        [
+          "train2473",
+          0
+        ],
+        [
+          "train2473",
+          0
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train2544",
+          1
+        ],
+        [
+          "train756",
+          1
+        ],
+        [
+          "train756",
+          1
+        ],
+        [
+          "train756",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 386
+    },
+    {
+      "batch": "b2f060dd0b84d3779cfbb359234f636d298c4e7a16406b7f690ac8bc1548e39d",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2641",
+            "show": 0,
+            "slot": 2,
+            "source_step": 214,
+            "tokens": 147
+          },
+          {
+            "hit": false,
+            "id": "train2594",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 354
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2641",
+            "show": 0,
+            "slot": 2,
+            "source_step": 214,
+            "tokens": 147
+          },
+          {
+            "hit": false,
+            "id": "train2594",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 354
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2594",
+          0
+        ],
+        [
+          "train2594",
+          0
+        ],
+        [
+          "train2594",
+          0
+        ],
+        [
+          "train2641",
+          0
+        ],
+        [
+          "train2641",
+          0
+        ],
+        [
+          "train2641",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 387
+    },
+    {
+      "batch": "c8e5141e0757e3876561c005a2f62d66199ab9d035472bd66361878b45a0b06f",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3928",
+            "show": 0,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 212
+          },
+          {
+            "hit": false,
+            "id": "train609",
+            "show": 1,
+            "slot": 0,
+            "source_step": 219,
+            "tokens": 159
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3928",
+            "show": 0,
+            "slot": 0,
+            "source_step": 224,
+            "tokens": 212
+          },
+          {
+            "hit": false,
+            "id": "train609",
+            "show": 1,
+            "slot": 0,
+            "source_step": 219,
+            "tokens": 159
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3928",
+          0
+        ],
+        [
+          "train3928",
+          0
+        ],
+        [
+          "train3928",
+          0
+        ],
+        [
+          "train609",
+          1
+        ],
+        [
+          "train609",
+          1
+        ],
+        [
+          "train609",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 388
+    },
+    {
+      "batch": "f25eeddee2256914d1f28dedceac68c59b316be359bd8244821cf739d9222c6f",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1098",
+            "show": 0,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 94
+          },
+          {
+            "hit": false,
+            "id": "train3587",
+            "show": 0,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 259
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train3677",
+            "show": 1,
+            "slot": 2,
+            "source_step": 207,
+            "tokens": 705
+          },
+          {
+            "hit": false,
+            "id": "train1098",
+            "show": 0,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 94
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1098",
+          0
+        ],
+        [
+          "train1098",
+          0
+        ],
+        [
+          "train1098",
+          0
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3587",
+          0
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ],
+        [
+          "train3677",
+          1
+        ]
+      ],
+      "samples": 36,
+      "step": 389
+    },
+    {
+      "batch": "cc1000629b201f6c0f402b722a006e78802f62866a2a11e936f6ad29b48e5fad",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1395",
+            "show": 1,
+            "slot": 2,
+            "source_step": 201,
+            "tokens": 192
+          },
+          {
+            "hit": false,
+            "id": "train2045",
+            "show": 0,
+            "slot": 0,
+            "source_step": 227,
+            "tokens": 115
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train839",
+            "show": 0,
+            "slot": 1,
+            "source_step": 213,
+            "tokens": 164
+          },
+          {
+            "hit": false,
+            "id": "train1395",
+            "show": 1,
+            "slot": 2,
+            "source_step": 201,
+            "tokens": 192
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1395",
+          1
+        ],
+        [
+          "train1395",
+          1
+        ],
+        [
+          "train1395",
+          1
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train2045",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ],
+        [
+          "train839",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 390
+    },
+    {
+      "batch": "2306947fccfc5be75b92f67fee90f06015aaefde1dc492e17c3be9f6abaf76bd",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2063",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 86
+          },
+          {
+            "hit": false,
+            "id": "train593",
+            "show": 0,
+            "slot": 0,
+            "source_step": 204,
+            "tokens": 399
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1908",
+            "show": 1,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 222
+          },
+          {
+            "hit": false,
+            "id": "train2063",
+            "show": 1,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 86
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train1908",
+          1
+        ],
+        [
+          "train2063",
+          1
+        ],
+        [
+          "train2063",
+          1
+        ],
+        [
+          "train2063",
+          1
+        ],
+        [
+          "train593",
+          0
+        ],
+        [
+          "train593",
+          0
+        ],
+        [
+          "train593",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 391
+    },
+    {
+      "batch": "7630255714a697afee42102cac025b0eb3aade0591bfe99e7fbd0fe3f823c123",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2470",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 59
+          },
+          {
+            "hit": false,
+            "id": "train1824",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 155
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2470",
+            "show": 1,
+            "slot": 0,
+            "source_step": 202,
+            "tokens": 59
+          },
+          {
+            "hit": false,
+            "id": "train1824",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 155
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train1824",
+          1
+        ],
+        [
+          "train2470",
+          1
+        ],
+        [
+          "train2470",
+          1
+        ],
+        [
+          "train2470",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 392
+    },
+    {
+      "batch": "b0b91f97cfac97fcfb400250bbad4018b9ef9fa8aaaa95b4bb8458c28f9c209a",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2378",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 304
+          },
+          {
+            "hit": false,
+            "id": "train4513",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 565
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2378",
+            "show": 0,
+            "slot": 2,
+            "source_step": 230,
+            "tokens": 304
+          },
+          {
+            "hit": false,
+            "id": "train4513",
+            "show": 1,
+            "slot": 3,
+            "source_step": 220,
+            "tokens": 565
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train2378",
+          0
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ],
+        [
+          "train4513",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 393
+    },
+    {
+      "batch": "b2cc5ef6129c5a5b2263bbc9800d7e9ba8934b6689c4f65c29dccfd70b3a888e",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2622",
+            "show": 1,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 31
+          },
+          {
+            "hit": false,
+            "id": "train2750",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 41
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2622",
+            "show": 1,
+            "slot": 0,
+            "source_step": 223,
+            "tokens": 31
+          },
+          {
+            "hit": false,
+            "id": "train2750",
+            "show": 1,
+            "slot": 0,
+            "source_step": 212,
+            "tokens": 41
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2622",
+          1
+        ],
+        [
+          "train2622",
+          1
+        ],
+        [
+          "train2622",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ],
+        [
+          "train2750",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 394
+    },
+    {
+      "batch": "1ac3614dbc90d275801a214eb50262b8ffb8e4ffd4663e1fb5a212efc1fd6cc6",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          },
+          {
+            "hit": false,
+            "id": "train4446",
+            "show": 0,
+            "slot": 0,
+            "source_step": 210,
+            "tokens": 90
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train1550",
+            "show": 1,
+            "slot": 1,
+            "source_step": 271,
+            "tokens": 546
+          },
+          {
+            "hit": false,
+            "id": "train1621",
+            "show": 0,
+            "slot": 1,
+            "source_step": 285,
+            "tokens": 258
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1550",
+          1
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train1621",
+          0
+        ],
+        [
+          "train4446",
+          0
+        ],
+        [
+          "train4446",
+          0
+        ],
+        [
+          "train4446",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 395
+    },
+    {
+      "batch": "3b60f29d5e39a805c8a6152137eaebfc1313fb215f5a16dd61f20c1d31a22164",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2189",
+            "show": 1,
+            "slot": 0,
+            "source_step": 260,
+            "tokens": 282
+          },
+          {
+            "hit": false,
+            "id": "train746",
+            "show": 0,
+            "slot": 0,
+            "source_step": 217,
+            "tokens": 135
+          }
+        ],
+        "T": [
+          {
+            "hit": true,
+            "id": "train4225",
+            "show": 0,
+            "slot": 0,
+            "source_step": 214,
+            "tokens": 287
+          },
+          {
+            "hit": false,
+            "id": "train2189",
+            "show": 1,
+            "slot": 0,
+            "source_step": 260,
+            "tokens": 282
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2189",
+          1
+        ],
+        [
+          "train2189",
+          1
+        ],
+        [
+          "train2189",
+          1
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train4225",
+          0
+        ],
+        [
+          "train746",
+          0
+        ],
+        [
+          "train746",
+          0
+        ],
+        [
+          "train746",
+          0
+        ]
+      ],
+      "samples": 36,
+      "step": 396
+    },
+    {
+      "batch": "65115048e74a73399432951d37b84839a52bdbec6039c85acfa4a4cc33662ea1",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train2012",
+            "show": 1,
+            "slot": 2,
+            "source_step": 206,
+            "tokens": 321
+          },
+          {
+            "hit": false,
+            "id": "train4120",
+            "show": 1,
+            "slot": 0,
+            "source_step": 207,
+            "tokens": 49
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train2012",
+            "show": 1,
+            "slot": 2,
+            "source_step": 206,
+            "tokens": 321
+          },
+          {
+            "hit": false,
+            "id": "train4120",
+            "show": 1,
+            "slot": 0,
+            "source_step": 207,
+            "tokens": 49
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train2012",
+          1
+        ],
+        [
+          "train2012",
+          1
+        ],
+        [
+          "train2012",
+          1
+        ],
+        [
+          "train4120",
+          1
+        ],
+        [
+          "train4120",
+          1
+        ],
+        [
+          "train4120",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 397
+    },
+    {
+      "batch": "361103baaee60eba4c8957877616d36b82efa3415fff2d934458b819cb422606",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3568",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 106
+          },
+          {
+            "hit": false,
+            "id": "train3736",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 85
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3568",
+            "show": 0,
+            "slot": 0,
+            "source_step": 222,
+            "tokens": 106
+          },
+          {
+            "hit": false,
+            "id": "train3736",
+            "show": 0,
+            "slot": 0,
+            "source_step": 209,
+            "tokens": 85
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3568",
+          0
+        ],
+        [
+          "train3736",
+          0
+        ],
+        [
+          "train3736",
+          0
+        ],
+        [
+          "train3736",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 398
+    },
+    {
+      "batch": "b2465f0b26140e8738e38e63e1136e2234f241eee0a6e66bf05ececd40ac6531",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train753",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 336
+          },
+          {
+            "hit": false,
+            "id": "train1601",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 45
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train753",
+            "show": 0,
+            "slot": 0,
+            "source_step": 205,
+            "tokens": 336
+          },
+          {
+            "hit": false,
+            "id": "train1601",
+            "show": 1,
+            "slot": 0,
+            "source_step": 201,
+            "tokens": 45
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train1601",
+          1
+        ],
+        [
+          "train1601",
+          1
+        ],
+        [
+          "train1601",
+          1
+        ],
+        [
+          "train753",
+          0
+        ],
+        [
+          "train753",
+          0
+        ],
+        [
+          "train753",
+          0
+        ]
+      ],
+      "samples": 24,
+      "step": 399
+    },
+    {
+      "batch": "136a0441d6ff1796d5d4db7d657c39f506ad3141034545132198ab2bbf35a68b",
+      "cells": {
+        "R": [
+          {
+            "hit": false,
+            "id": "train3289",
+            "show": 1,
+            "slot": 0,
+            "source_step": 225,
+            "tokens": 95
+          },
+          {
+            "hit": false,
+            "id": "train3408",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 38
+          }
+        ],
+        "T": [
+          {
+            "hit": false,
+            "id": "train3289",
+            "show": 1,
+            "slot": 0,
+            "source_step": 225,
+            "tokens": 95
+          },
+          {
+            "hit": false,
+            "id": "train3408",
+            "show": 1,
+            "slot": 0,
+            "source_step": 208,
+            "tokens": 38
+          }
+        ]
+      },
+      "inputs": [
+        [
+          "train3289",
+          1
+        ],
+        [
+          "train3289",
+          1
+        ],
+        [
+          "train3289",
+          1
+        ],
+        [
+          "train3408",
+          1
+        ],
+        [
+          "train3408",
+          1
+        ],
+        [
+          "train3408",
+          1
+        ]
+      ],
+      "samples": 24,
+      "step": 400
+    }
+  ],
+  "scripts": {
+    "freeze.py": "6eea80ba1c5c118cb448965249f9caeba98fea2e4b4cc84f31c91d54eefbcd89",
+    "objective.py": "7e861a3bb4dcc7d96175b1ed6bca85db97dbc4a2161d2d4babeeceeb4a3f4442",
+    "resample.py": "87413f2f47a4d7d266348b872d2b4fb4e13e56b4be5218bbf789412019b49e60",
+    "selection.py": "21da8e5dd58f959af2dc184e2f1e607639784a81ea7f7deb1dd70d629d6a1f7b",
+    "slot_draw.py": "e47bb39f14862d1152686af6a10a0a9215f4b2bd290f70a00a13ac47db6f4416"
+  },
+  "seed": 42,
+  "stream": 1142000000
+}

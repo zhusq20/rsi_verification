@@ -1,0 +1,24 @@
+{
+  "behavior": "0e7f2ec9e05f9c8cf01da1a599d1fc22d7849ee5c3ac305b0b262a3e79c3c65b",
+  "conditions": [
+    "W",
+    "U",
+    "M",
+    "S"
+  ],
+  "dev": "29d32b54e419bf05dfda1e1bb04cc8f19882478f8a52a1cc70482441372ac47f",
+  "fork": "eaf15d0b86b9a066cb613e50c44dc656cd5c9709bfa3677686cf936829b5b7ac",
+  "plan": "bd94341b68120fe5c0e4d5e440ba23c8faeb6e650124ebf32caede178f22ca66",
+  "protocol": "8f7bea8f58b2c0ac24dc64159f971d06df3deebcb9774eeb4febdfbe025c405c",
+  "scripts": {
+    "factorial.py": "84c1661f631ecac983e5003ab85a43dd736140893403cc0b4c4a80ea83b521d4",
+    "local_update.py": "97a3498e564e257e9c88b83d606faaae8d6abf8652f0f48317ed2fc20a17780c",
+    "objective.py": "7e861a3bb4dcc7d96175b1ed6bca85db97dbc4a2161d2d4babeeceeb4a3f4442",
+    "score_fork.py": "9aed20fdd6476687f78fdabc36f3c56b7928e387d515fc24bbe52e84bcb060db",
+    "selection.py": "21da8e5dd58f959af2dc184e2f1e607639784a81ea7f7deb1dd70d629d6a1f7b"
+  },
+  "temperatures": [
+    1.0,
+    0.75
+  ]
+}

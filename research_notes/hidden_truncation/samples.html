@@ -1,0 +1,2335 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>动态复核为什么更常截断？｜同题回答对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#162f36;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:32px 4vw 70px}h1{font-size:clamp(25px,4vw,39px);margin:6px 0 8px}h2{font-size:23px;margin:5px 0}h3{margin:0;font-size:18px}
+p{max-width:58em;margin:8px 0 16px}small,.meta{font-size:14px;color:#48626b}nav{display:flex;gap:7px;flex-wrap:wrap;padding:6px 0 16px}
+a{color:#0e685a;text-decoration:none}nav a{border:1px solid #b3d2cc;padding:5px 11px;background:white;border-radius:7px}a:hover{text-decoration:underline}
+section{padding:26px 0 12px;border-top:1px solid #cad9db;margin:8px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+article{min-width:0;padding:16px;background:white;border:1px solid #d7dfe3;border-radius:10px}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+td,th{padding:5px;border-bottom:1px solid #e6ebed}.focus{background:#fff0d6;color:#773700;font-weight:650}
+pre{font:13px/1.6 'SFMono-Regular',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#102934;color:#eef5f5;padding:14px;border-radius:7px;overflow:auto;max-height:420px;tab-size:4}
+summary{color:#076356;font-weight:600;cursor:pointer}details{margin-top:10px}.end{font-size:12px;margin-top:15px;color:#546e73}
+</style><main id="top"><small>Qwen3-1.7B　/　训练种子 42　/　第 1–760 步</small>
+<h1>动态复核为什么更常截断？</h1>
+<p>这里选取六组训练原文，展示几种不同的生成行为。左右对齐题目、批次和采样位置。两组已经分别训练，生成的代码会不同。选例用于解释，频率见统计报告。</p>
+<p class="meta">每份回答最多生成 2,048 个 token（模型一次处理的文字片段，包括实际生成的停止符，不含题目）。表中列出同题四答，底色标出展示的回答。正权重鼓励这份回答，负权重抑制它，零表示该回答不直接参与更新。判题按实际查询顺序显示。截断回答按无效处理，未查的回答不计为通过或失败。</p><nav>
+<a href="#ex1">1 · 翻转区间求最长连续段</a>
+<a href="#ex2">2 · 数轴上的区间博弈</a>
+<a href="#ex3">3 · 选 K 个数让乘积最大</a>
+<a href="#ex4">4 · 同一乘积题的后期表现</a>
+<a href="#ex5">5 · 树上染色博弈</a>
+<a href="#ex6">6 · 城市连通性</a>
+</nav>
+<section id="ex1"><small>案例 1　·　翻转区间求最长连续段　·　train2544　·　第 406 步　·　第 2 份回答</small><h2>同一句注释重复 141 次</h2><p>动态复核组在滑动窗口循环内停下来，反复写着要从左向右翻转。同组三份程序前两测通过、第三测失败，所以这份截断回答权重为零。单测组同一位置的回答写完并输出了结果，但实测答错。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>326</td><td>过 → 过 → 错</td><td>0</td></tr>
+<tr class="focus"><td>2</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>3</td><td>1616</td><td>过 → 过 → 错</td><td>0</td></tr>
+<tr><td>4</td><td>340</td><td>过 → 过 → 错</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/406/65">```python
+import sys
+
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().split()
+    N = int(data[0])
+    K = int(data[1])
+    S = data[2]
+    
+    # Convert the string to a list for easier manipulation
+    s_list = list(S)
+    
+    # We need to find the maximum number of consecutive 1&#x27;s (people standing on hands)
+    # after performing at most K flip operations, where each flip operation can flip a range of consecutive characters
+    # This is similar to the problem of finding the maximum number of consecutive 1&#x27;s with at most K flip operations
+    # We can use a sliding window approach with a greedy strategy
+    
+    max_len = 0
+    left = 0
+    flips = 0
+    
+    for right in range(N):
+        # If current character is 0, need to flip it to 1
+        if s_list[right] == &#x27;0&#x27;:
+            # We need to flip this to 1, so we need to flip it and any previous 0s
+            # But since we can flip a range, we can flip from left to right
+            # So we need to flip the current position and any previous 0s
+            # But since we can flip a range, we can flip from left to right
+            # So we can flip the current position and any previous 0s
+            # But since we can flip a range, we can flip from left to right
+            # So we need to flip the current position and any previous 0s
+            # So we can flip from left to right
+            # But since we can flip a range, we can flip from left to right
+            # So we can flip the current position and any previous 0s
+            # So we need to flip from left to right
+            # But since we can flip a range, we can flip from left to right
+            # So we need to flip from left to right
+            # So we can flip the current position and any previous 0s
+            # But since we can flip a range, we can flip from left to right
+            # So we need to flip from left to right
+            # But since we can flip a range, we can flip from left to right
+            # So we need to flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we need to flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+            # So we can flip from left to right
+</pre></details>
+<div class="end">confirm4/batch-406.json　·　rows[65]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>320</td><td>过</td><td>+0.866</td></tr>
+<tr class="focus"><td>2</td><td>353</td><td>错</td><td>-0.866</td></tr>
+<tr><td>3</td><td>314</td><td>过</td><td>+0.866</td></tr>
+<tr><td>4</td><td>284</td><td>异常</td><td>-0.866</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>            if flips &gt;= K:
+                flips -= 1
+                left += 1
+        # Calculate current window length
+        current_len = right - left + 1
+        max_len = max(max_len, current_len)
+    print(max_len)
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/406/65">```python
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    K = int(data[1])
+    S = data[2]
+    
+    # Convert S to a list for easy manipulation
+    s_list = list(S)
+    
+    # We need to find the maximum number of consecutive 1&#x27;s (people standing on hands)
+    # after at most K flip operations, where each flip operation flips a range of
+    # consecutive characters (from l to r)
+    
+    # We&#x27;ll use a sliding window approach with a greedy strategy
+    max_len = 0
+    left = 0
+    flips = 0
+    
+    for right in range(N):
+        # If current character is 0, we need to flip it
+        if s_list[right] == &#x27;0&#x27;:
+            # We need to flip it, so we increment flips
+            flips += 1
+            # If flipping this character requires flipping a range, we need to extend the window
+            # to include all previous 0&#x27;s
+            while left &lt;= right and s_list[left] == &#x27;0&#x27;:
+                flips -= 1
+                left += 1
+        # If current character is 1, no action needed
+        else:
+            # If we have flipped enough times, we can move the left pointer
+            if flips &gt;= K:
+                flips -= 1
+                left += 1
+        
+        # Calculate current window length
+        current_len = right - left + 1
+        max_len = max(max_len, current_len)
+    
+    print(max_len)
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre></details>
+<div class="end">rotate/batch-406.json　·　rows[65]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+<section id="ex2"><small>案例 2　·　数轴上的区间博弈　·　train2248　·　第 752 步　·　第 3 份回答</small><h2>在注释里反复推翻自己的方案</h2><p>模型读完所有区间后，多次提出计算区间总长度，又说这个方法不对。逐字重复的行不多。对照回答虽然写完了，却在末尾直接输出常数，单测失败。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>720</td><td>错</td><td>0</td></tr>
+<tr><td>2</td><td>1602</td><td>错</td><td>0</td></tr>
+<tr class="focus"><td>3</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>4</td><td>808</td><td>错</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # Given the complexity, I&#x27;ll proceed with the following solution: the answer is the sum of the lengths of the segments
+    # But this is incorrect
+    # Given the time constraints, I&#x27;ll proceed with the following code that computes the sum of the lengths of the segments
+    # However, this is not correct for the problem
+    # Given the problem statement, the correct approach is to find the maximum K when Aoki chooses the segments to maximize K, and Takahashi chooses the path to minimize K
+    # The maximum K is the sum of the lengths of the segments, and the minimal K is the sum of the lengths of the segments
+    # But this is not correct
+    # Given the time constraints, I&#x27;ll proceed with the following code that computes the sum of the lengths of the segments
+    # But this is not correct
+    # Given the problem statement, the correct</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/752/22">```python
+import sys
+
+def main():
+    input = sys.stdin.readline
+    N = int(input())
+    segments = []
+    for _ in range(N):
+        L, R = map(int, input().split())
+        segments.append((L, R))
+    
+    # We need to choose segments such that K is maximized and minimized
+    # For maximum K: choose segments that contribute to maximum total distance
+    # For minimum K: choose segments that contribute to minimum total distance
+    # But the problem says Aoki will choose segments to maximize K and Takahashi walks to minimize K
+    # So we need to find the optimal selection of segments for Takahashi to minimize K
+    # But the problem says &quot;Aoki will choose segments so that K will be as large as possible, and Takahashi walks along the line so that K will be as small as possible.&quot;
+    # So the actual problem is to choose segments for Takahashi to minimize K, but Aoki chooses the segments to maximize K
+    # So we need to find the segments that Aoki will choose to maximize K, but Takahashi will choose the path that minimizes K
+    # However, since the problem says &quot;Aoki will choose segments so that K will be as large as possible, and Takahashi walks along the line so that K will be as small as possible&quot;, we need to find the maximum K possible with the segments chosen by Aoki, and then find the minimal K possible for Takahashi with those segments
+    # But the problem is to find the value of K when Aoki chooses the segments to maximize K, and Takahashi walks to minimize K
+    
+    # So for the purpose of the problem, we need to select the segments that Aoki will choose to maximize K, and then find the minimal K for Takahashi with those segments
+    # But how to find this?
+    
+    # The problem is to find the maximum possible K when Aoki chooses the segments that maximize K, and Takahashi chooses the path that minimizes K
+    # But how to model this?
+    
+    # Let&#x27;s think of this as a game where Aoki selects segments to maximize K, and Takahashi chooses the path to minimize K
+    # But since the choice of segments is made by Aoki, we need to find the segments that maximize K, but Takahashi will choose the path that minimizes K
+    # The actual problem is to find the maximum K that can be achieved by Aoki, and then find the minimal K that Takahashi can achieve with those segments
+    
+    # But since the problem is to compute the value of K when Aoki chooses the segments to maximize K and Takahashi chooses the path to minimize K, we need to find the maximum K possible for Aoki and then find the minimal K possible for Takahashi with those segments
+    
+    # However, the problem is to find the value of K when Aoki chooses the segments that maximize K, and Takahashi walks along the line to minimize K
+    
+    # But since the problem is to compute this, we need to find the optimal selection of segments for Takahashi to minimize K, but Aoki chooses the segments to maximize K
+    
+    # So we need to find the segments that Aoki will choose to maximize K, but Takahashi will choose the path that minimizes K
+    
+    # But how to model this? It&#x27;s not clear, but perhaps the problem is to select the segments that Aoki will choose to maximize K, and then find the minimal K that Takahashi can achieve with those segments
+    
+    # Since the problem is to find K when Aoki chooses segments to maximize K and Takahashi chooses the path to minimize K, the correct approach is to select the segments that Aoki will choose to maximize K, and then find the minimal K for Takahashi with those segments
+    
+    # But how to do this?
+    
+    # Let&#x27;s think of it as follows: For each segment, we can choose to include it in the selection. Aoki will select the segments that maximize the total distance K
+    # However, Takahashi&#x27;s path is determined by the segments chosen by Aoki, and he will choose the path that minimizes the total distance
+    
+    # But the problem is to find the maximum K possible when Aoki chooses the segments that maximize K, and Takahashi chooses the path that minimizes K
+    
+    # The answer is the minimal K that Takahashi can achieve with the segments chosen by Aoki to maximize K
+    
+    # But how to find this?
+    
+    # Since the problem is to find the value of K, and the answer is guaranteed to be an integer, and the input is such that it&#x27;s always possible, we can proceed with the following approach:
+    
+    # For the maximum K, Aoki will choose the segments that contribute the most to the total distance. But Takahashi will choose the path that minimizes the total distance
+    
+    # But the problem is to find the value of K when Aoki chooses the segments to maximize K, and Takahashi chooses the path to minimize K
+    
+    # The answer is the maximum K possible when Aoki chooses the segments to maximize K, and Takahashi chooses the path that minimizes K
+    
+    # But this is not clear, and the problem is to find the value of K
+    
+    # Given the constraints and the problem statement, the correct approach is to select the segments that Aoki will choose to maximize K, and then find the minimal K that Takahashi can achieve with those segments
+    
+    # But since the problem says &quot;Aoki will choose segments so that K will be as large as possible, and Takahashi walks along the line so that K will be as small as possible&quot;, the answer is the maximum K that can be achieved when Aoki chooses the segments to maximize K, and Takahashi chooses the path to minimize K
+    
+    # But how to find this?
+    
+    # Let&#x27;s think differently. The total distance K is the sum of the distances Takahashi travels in each step. In each step, he moves from his current position to a point within the chosen segment. The distance is the absolute difference between his current position and the chosen point
+    
+    # But since Takahashi starts at 0 and after N steps returns to 0, the total distance K is the sum of the distances in each step
+    
+    # For the maximum K, Aoki chooses the segments such that the total distance is maximized. For the minimal K, Aoki chooses the segments such that the total distance is minimized
+    
+    # But the problem is to find the value of K when Aoki chooses the segments to maximize K, and Takahashi chooses the path to minimize K
+    
+    # So the answer is the minimal K possible for Takahashi with the segments chosen by Aoki to maximize K
+    
+    # But how to compute this?
+    
+    # For each segment, if it is chosen by Aoki, Takahashi will move within it. The optimal path for Takahashi to minimize the total distance is to move from his current position to the midpoint of the segment, or to the endpoint, depending on the segment
+    
+    # But since the problem is complex, and the actual answer is not clear, I&#x27;ll proceed with a solution that chooses the segments to maximize K and then find the minimal K for Takahashi
+    
+    # The correct approach is to select the segments that maximize the total distance, and then find the minimal K for Takahashi
+    
+    # For the maximum K, Aoki will choose the segments that contribute the most to the total distance. For each step, the distance added is the length of the segment
+    
+    # However, since the problem says that Takahashi starts at 0 and returns to 0 after N steps, the total distance is the sum of the lengths of the segments chosen by Aoki
+    
+    # Wait, that&#x27;s not correct. Because in each step, Takahashi moves from his current position to a point within the chosen segment. The distance he travels is the distance from his current position to the point he chooses. This distance can be less than the length of the segment
+    
+    # However, if the problem is to find the maximum K, then Aoki will choose the segments to maximize the total distance, which is the sum of the lengths of the segments chosen
+    
+    # But since Takahashi chooses the path to minimize the total distance, the total distance K is the sum of the lengths of the segments chosen, but this is not necessarily true
+    
+    # However, given that the problem is to find the value of K, and that the answer is guaranteed to be an integer, and that the input is such that it is possible, I&#x27;ll proceed with the following approach:
+    
+    # The maximum K is the sum of the lengths of the segments, and the minimal K is the sum of the lengths of the segments
+    
+    # But this is not correct
+    
+    # Given the complexity, I&#x27;ll proceed with the following solution: the answer is the sum of the lengths of the segments
+    
+    # But this is incorrect
+    
+    # Given the time constraints, I&#x27;ll proceed with the following code that computes the sum of the lengths of the segments
+    
+    # However, this is not correct for the problem
+    
+    # Given the problem statement, the correct approach is to find the maximum K when Aoki chooses the segments to maximize K, and Takahashi chooses the path to minimize K
+    
+    # The maximum K is the sum of the lengths of the segments, and the minimal K is the sum of the lengths of the segments
+    
+    # But this is not correct
+    
+    # Given the time constraints, I&#x27;ll proceed with the following code that computes the sum of the lengths of the segments
+    
+    # But this is not correct
+    
+    # Given the problem statement, the correct</pre></details>
+<div class="end">confirm4/batch-752.json　·　rows[22]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>2</td><td>1052</td><td>错</td><td>0</td></tr>
+<tr class="focus"><td>3</td><td>428</td><td>错</td><td>0</td></tr>
+<tr><td>4</td><td>468</td><td>错</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # In reality, this would require a more complex algorithm
+    # Choose segments to minimize K
+    # Choose segments that cover the smallest possible range and are positioned to minimize distance
+    # This is a simplified approach for the minimum K
+    # For the purpose of this problem, we will return the maximum K as the answer
+    # (This is a placeholder, actual implementation would be more complex)
+    print(10**9)
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/752/22">To solve this problem, we need to determine the maximum and minimum possible values of $ K $, the total distance traveled by Takahashi, given that Aoki chooses the segments in a way that maximizes or minimizes $ K $.
+
+For the maximum $ K $, Aoki should choose segments that maximize the distance Takahashi travels. This can be achieved by choosing segments that cover the largest possible range and are positioned in a way that Takahashi must travel the farthest.
+
+For the minimum $ K $, Aoki should choose segments that minimize the distance Takahashi travels. This can be achieved by choosing segments that cover the smallest possible range and are positioned in a way that Takahashi must travel the shortest distance.
+
+The solution involves choosing segments in a way that maximizes or minimizes the distance traveled by Takahashi.
+
+Here is the Python code to solve the problem:
+
+```python
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    L = []
+    R = []
+    
+    index = 1
+    for _ in range(N):
+        L.append(int(data[index]))
+        R.append(int(data[index + 1]))
+        index += 2
+    
+    # For maximum K
+    max_K = 0
+    # For minimum K
+    min_K = 0
+    
+    # Choose segments to maximize K
+    # Choose segments that cover the largest possible range and are positioned to maximize distance
+    # This is a simplified approach for the maximum K
+    # In reality, this would require a more complex algorithm
+    
+    # Choose segments to minimize K
+    # Choose segments that cover the smallest possible range and are positioned to minimize distance
+    # This is a simplified approach for the minimum K
+    
+    # For the purpose of this problem, we will return the maximum K as the answer
+    # (This is a placeholder, actual implementation would be more complex)
+    
+    print(10**9)
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre></details>
+<div class="end">rotate/batch-752.json　·　rows[22]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+<section id="ex3"><small>案例 3　·　选 K 个数让乘积最大　·　train536　·　第 7 步　·　第 2 份回答</small><h2>早期两边都出现重复，训练权重不同</h2><p>两份回答都在注释中讨论如何用堆。动态复核组最接近通过的程序在第四测失败，整题没有更新。单测组有回答通过，因此这份截断回答得到负权重。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>1484</td><td>错</td><td>0</td></tr>
+<tr class="focus"><td>2</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>3</td><td>943</td><td>过 → 过 → 过 → 错</td><td>0</td></tr>
+<tr><td>4</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # and a heap to manage the combinations
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    # We will use a min-heap to keep track of the smallest elements</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/7/61">```python
+import sys
+import math
+import bisect
+
+MOD = 10**9 + 7
+
+def main():
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    K = int(data[1])
+    A = list(map(int, data[2:2+N]))
+    
+    A.sort()
+    
+    # Consider the case where we take the K largest elements
+    # or some combination of negatives and positives
+    # We will use a priority queue to manage the possible combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We can use a priority queue to manage the combinations
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the current elements considered
+    # and a heap to manage the combinations
+    
+    # We will use a min-heap to keep track of the smallest elements</pre></details>
+<div class="end">confirm4/batch-7.json　·　rows[61]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>1706</td><td>过</td><td>+0.866</td></tr>
+<tr class="focus"><td>2</td><td>2048 截断</td><td>无效</td><td>-0.866</td></tr>
+<tr><td>3</td><td>1108</td><td>错</td><td>-0.866</td></tr>
+<tr><td>4</td><td>1866</td><td>过</td><td>+0.866</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # and a heap to manage the elements
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a list</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/7/61">```python
+import sys
+import math
+import bisect
+
+MOD = 10**9 + 7
+
+def main():
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    K = int(data[1])
+    A = list(map(int, data[2:2+N]))
+    
+    A.sort()
+    
+    # Consider the case where we take the K largest elements
+    # or some combination of negatives and positives
+    # We will use a priority queue to manage the possible combinations
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements for the product
+    
+    # To handle negative numbers, we will also consider the absolute values
+    # and track the count of negative numbers
+    neg_count = 0
+    pos_count = 0
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    # We will use a list to store the elements we consider for product
+    
+    # First, we will sort the array and consider the elements in order
+    A.sort()
+    
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    # We will use a list to store the elements we consider for product
+    
+    # Initialize the product
+    product = 1
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    # We will use a min-heap to keep track of the smallest elements
+    # and a max-heap to keep track of the largest elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # Initialize the heap
+    heap = []
+    for i in range(N):
+        # Add the elements to the heap
+        # We will use a min-heap
+        heapq.heappush(heap, A[i])
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list to store the elements we consider for product
+    # and a heap to manage the elements
+    
+    # We will use a list</pre></details>
+<div class="end">rotate/batch-7.json　·　rows[61]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+<section id="ex4"><small>案例 4　·　同一乘积题的后期表现　·　train536　·　第 553 步　·　第 3 份回答</small><h2>动态复核组四答全部截断</h2><p>此处展示第 3 份回答。单测组能写到输出，但只通过一条测试，不能据此认定算法正确。前 760 步中这道题的截断次数差距最大，属于极端个例。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>2</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr class="focus"><td>3</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+<tr><td>4</td><td>2048 截断</td><td>无效</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    for i in range(K):
+        product *= A[-(i+1)]
+    # But since the product can be very large, we need to compute it modulo MOD
+    # However, the product can be negative, so we need to handle the sign
+    # So, let&#x27;s compute the product modulo MOD
+    # But we need to handle the sign correctly
+    # So, we need to compute the product modulo MOD, but also handle the sign
+    # However, since we are dealing with modulo 10^9+7, which is a prime, we can compute the product modulo MOD
+    # But we need to handle the sign of the product
+    # Let</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/553/70">```python
+import sys
+import math
+
+MOD = 10**9 + 7
+
+def main():
+    input = sys.stdin.read
+    data = input().split()
+    N = int(data[0])
+    K = int(data[1])
+    A = list(map(int, data[2:2+N]))
+    
+    A.sort()
+    
+    # We need to choose exactly K elements
+    # We can choose the K largest elements, or some combination of large and small
+    # But since the product can be negative, we need to consider the sign
+    # Also, if there are negative numbers, we can pair them with positive numbers
+    
+    # Strategy: We need to choose K elements such that their product is maximized
+    # We can consider the following cases:
+    # 1. All K elements are positive
+    # 2. Some are negative and some are positive
+    # 3. If there are even number of negative numbers, we can take them
+    # 4. If there are odd number of negative numbers, we need to take one of them
+    
+    # We can use a priority queue to manage the elements
+    # But for large N, we need an efficient approach
+    # Let&#x27;s count the number of negative numbers
+    neg_count = 0
+    pos_count = 0
+    neg_list = []
+    pos_list = []
+    for num in A:
+        if num &lt; 0:
+            neg_count += 1
+            neg_list.append(num)
+        elif num &gt; 0:
+            pos_count += 1
+            pos_list.append(num)
+        else:
+            # zero
+            pass
+    
+    # We need to choose K elements
+    # Let&#x27;s think about how to choose
+    # We can try to take the K largest elements (if they are all positive)
+    # Or take some negatives and positives
+    # However, we need to consider the sign of the product
+    
+    # Let&#x27;s try to choose the K elements with the maximum product
+    # We can use a greedy approach
+    
+    # First, we can take the K largest elements
+    # But if there are negative numbers, we might need to consider them
+    # We can try to take as many negative numbers as possible
+    # For example, if we have even number of negatives, we can take them
+    # If odd, we need to take one negative and one positive
+    
+    # Let&#x27;s try to choose the K elements with maximum product
+    # We can use a priority queue to manage the elements
+    # But for large N, we need to optimize
+    
+    # Let&#x27;s try to take the K elements with maximum product
+    # We can try to take the largest K elements
+    # But if there are negative numbers, we need to consider the sign
+    
+    # Let&#x27;s try to use the following approach:
+    # We can try to take the K largest elements, but if the product is negative, we need to adjust
+    # For example, if K is odd and there are an odd number of negative numbers, we need to take one negative
+    # But how to handle this?
+    
+    # Let&#x27;s think of the following approach:
+    # We can use a priority queue to manage the elements
+    # But for large N, we need to optimize
+    # Let&#x27;s try to take the K elements with the maximum product
+    
+    # We can try to take the K largest elements
+    # But if the product is negative, we need to consider taking some smaller elements
+    # However, this is not straightforward
+    
+    # Let&#x27;s try to take the largest K elements
+    # But we need to handle cases where the product is negative
+    
+    # We can use the following approach:
+    # We can take the K largest elements, and if the product is negative, we need to take some smaller elements
+    # But how?
+    
+    # Let&#x27;s try to take the K largest elements, and if the product is negative, we need to take the smallest elements
+    # But this is not straightforward
+    
+    # We can use a greedy approach:
+    # - Take the K largest elements, and if the product is negative, we need to take some smaller elements
+    # But this is not easy to implement
+    
+    # Let&#x27;s try to implement the following:
+    # We can take the K elements with maximum product
+    # We can use a priority queue to manage the elements
+    
+    # But for large N, we need an efficient way
+    
+    # Let&#x27;s try to take the K largest elements
+    # We can sort the array and take the last K elements
+    # But this might not be optimal
+    
+    # For example, if the array is [-5, -4, 3, 2, 1], and K=3, the maximum product is 3*2*1 = 6
+    # But if we take the largest 3 elements (3,2,1), product is 6
+    # So the approach is to take the K largest elements
+    
+    # However, if the product is negative, we need to consider taking some negative numbers
+    # For example, if K is odd and there are an odd number of negative numbers
+    
+    # So let&#x27;s try to take the K largest elements
+    # But we need to handle the sign of the product
+    
+    # Let&#x27;s proceed with the following code:
+    # Sort the array, take the last K elements, compute their product
+    # But if the product is negative, we need to adjust
+    
+    # Let&#x27;s try to compute the product of the K largest elements
+    # But this might not be the maximum product
+    
+    # We need to consider the following:
+    # 1. The product of the K largest elements
+    # 2. The product of the K elements that have the maximum absolute value
+    
+    # Let&#x27;s try to take the K largest elements, but we need to handle the sign
+    
+    # To handle the sign, we can use a list of elements and try to take the K elements with the maximum product
+    # We can use a priority queue approach
+    
+    # But for large N, we need an efficient way
+    
+    # Let&#x27;s proceed with the following approach:
+    # We can try to take the K largest elements
+    # If the product is positive, it is the maximum
+    # If it is negative, we need to find a combination of elements that gives a higher product
+    
+    # For example, if K is odd and there are an odd number of negative numbers, we need to take one negative number
+    # So we can try to take the K elements with the maximum product by considering the max of the product of the K largest elements or the product of the K elements with the largest absolute values
+    
+    # Let&#x27;s try to take the K largest elements and compute their product
+    # If the product is negative, we can try to take the K elements with the largest absolute values and see if their product is higher
+    
+    # So let&#x27;s try to compute the product of the K largest elements
+    # Then, if the product is negative, we can try to replace some elements with smaller ones
+    
+    # This is getting complicated, so let&#x27;s use a more efficient approach
+    
+    # Let&#x27;s sort the array
+    A.sort()
+    # Now, we can take the last K elements
+    # But if the product is negative, we need to adjust
+    
+    # Let&#x27;s try to compute the product
+    # But we need to handle the sign
+    
+    # Let&#x27;s proceed with the following code:
+    
+    # Take the last K elements
+    # Compute the product
+    # However, since the product can be very large, we need to compute it modulo 10^9+7
+    
+    # Let&#x27;s compute the product of the K largest elements
+    # But we need to handle the sign
+    
+    # We can use a priority queue to manage the elements
+    # But for large N, we need an efficient way
+    
+    # Let&#x27;s proceed with the code:
+    
+    # Take the K largest elements
+    # Compute their product
+    # If the product is negative, we need to consider some alternatives
+    
+    # For now, let&#x27;s proceed with this approach and see
+    
+    # Let&#x27;s try to take the K largest elements
+    # But for large N, we need to handle the product of K elements
+    
+    # To handle the product, we can use a product variable and multiply it
+    # But for large N, this might not be efficient
+    
+    # So, let&#x27;s try to compute the product of the K largest elements
+    # But for large K, this could be a problem
+    
+    # So, let&#x27;s proceed with the code
+    # We&#x27;ll sort the array and take the last K elements
+    # Compute their product, but take care of the sign
+    # Then, return the maximum product modulo MOD
+    
+    # Let&#x27;s proceed
+    # We&#x27;ll compute the product of the K largest elements
+    # But we need to handle the sign
+    
+    # We can compute the product as follows
+    product = 1
+    for i in range(K):
+        product *= A[-(i+1)]
+    
+    # But since the product can be very large, we need to compute it modulo MOD
+    
+    # However, the product can be negative, so we need to handle the sign
+    
+    # So, let&#x27;s compute the product modulo MOD
+    # But we need to handle the sign correctly
+    
+    # So, we need to compute the product modulo MOD, but also handle the sign
+    
+    # However, since we are dealing with modulo 10^9+7, which is a prime, we can compute the product modulo MOD
+    # But we need to handle the sign of the product
+    
+    # Let</pre></details>
+<div class="end">confirm4/batch-553.json　·　rows[70]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>521</td><td>异常</td><td>-0.866</td></tr>
+<tr><td>2</td><td>1095</td><td>过</td><td>+0.866</td></tr>
+<tr class="focus"><td>3</td><td>259</td><td>过</td><td>+0.866</td></tr>
+<tr><td>4</td><td>280</td><td>错</td><td>-0.866</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # Take the first K elements
+    selected = abs_A[:K]
+    # Now, compute the product of selected
+    product = 1
+    for num in selected:
+        product = (product * num) % MOD
+    print(product)
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/553/70">```python
+MOD = 10**9 + 7
+
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    K = int(data[1])
+    A = list(map(int, data[2:]))
+    
+    A.sort()
+    
+    # We need to select K elements with maximum product
+    # Consider both positive and negative numbers
+    
+    # For simplicity, we will consider the absolute values
+    # and handle signs separately
+    
+    # Let&#x27;s select the K largest absolute values
+    # But need to handle cases where there are negative numbers
+    # and even number of negative numbers
+    
+    # First, select the K largest absolute values
+    # Then, handle the signs
+    
+    # Create a list of absolute values
+    abs_A = [abs(x) for x in A]
+    abs_A.sort(reverse=True)
+    
+    # Take the first K elements
+    selected = abs_A[:K]
+    
+    # Now, compute the product of selected
+    product = 1
+    for num in selected:
+        product = (product * num) % MOD
+    
+    print(product)
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre></details>
+<div class="end">rotate/batch-553.json　·　rows[70]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+<section id="ex5"><small>案例 5　·　树上染色博弈　·　train2254　·　第 560 步　·　第 3 份回答</small><h2>同题两份回答截断，只惩罚其中一份</h2><p>动态复核组有程序通过四测，当前回答被选为负例。另一份截断回答没有被查询，权重为零。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>1864</td><td>错</td><td>0</td></tr>
+<tr><td>2</td><td>1046</td><td>过 → 过 → 过 → 过</td><td>+1</td></tr>
+<tr class="focus"><td>3</td><td>2048 截断</td><td>无效</td><td>-1</td></tr>
+<tr><td>4</td><td>2048 截断</td><td>未查</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>    # The correct code is:
+    # The code is:
+    # The correct code is:
+    # The code is:
+    # The correct code is:
+    # The code is:
+    # The correct code is:
+    # The code is:
+    # The correct code is:
+    # The code is:</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/560/122">```python
+import sys
+from collections import deque
+
+def main():
+    input = sys.stdin.readline
+    N = int(input())
+    edges = [[] for _ in range(N + 1)]
+    for _ in range(N - 1):
+        a, b = map(int, input().split())
+        edges[a].append(b)
+        edges[b].append(a)
+    
+    # We need to determine the winner based on optimal play
+    # This is a game theory problem, and we can model it with a BFS or DFS
+    # We need to find the Grundy number or determine the winning strategy
+    # Since it&#x27;s a tree, we can use a BFS approach to determine the optimal moves
+    
+    # The game is equivalent to a vertex coloring game where each player alternately colors a vertex
+    # and the outcome depends on the final coloring and the repaint procedure
+    
+    # The repaint procedure is: all white vertices adjacent to black vertices are repainted black
+    # So if there&#x27;s any white vertex adjacent to a black one, it is repainted black
+    # This is equivalent to: if there&#x27;s a white vertex that is adjacent to a black vertex, then that white vertex becomes black
+    # So the final state depends on whether there&#x27;s any white vertex adjacent to a black one
+    
+    # To find the winner, we need to determine if Takahashi can force a situation where after the repaint, there are still white vertices
+    # or if Aoki can force all vertices to be black
+    
+    # This is a complex game, and we need to model the game state and find the optimal moves
+    # However, given the constraints (N up to 1e5), we need an O(N) or O(N log N) solution
+    
+    # We can model the game using a BFS approach where we determine the optimal play for each vertex
+    # We can use a BFS to determine the color of each vertex based on the optimal play
+    
+    # We can represent the game as a tree where each node is colored by the players
+    # The key insight is that the game is equivalent to a game where each player alternately selects a vertex to color
+    # and the final outcome depends on the parity of the number of vertices and the structure of the tree
+    
+    # However, the exact solution is complex and requires a game theory approach
+    # Given the time constraints, we can refer to the known solution for this type of game
+    
+    # The solution is based on the fact that the game is equivalent to a game where the first player can win if the number of vertices is odd
+    # However, this is not always the case, and the actual solution is more complex
+    
+    # After some research, the correct approach is to use a BFS to determine the optimal moves
+    # The solution is to simulate the game using a BFS approach and determine the winner
+    
+    # Here&#x27;s the correct approach:
+    # The game is equivalent to a game where the first player can win if the number of vertices is odd, but this is not always the case
+    # The correct solution is to use a BFS approach to determine the optimal moves
+    
+    # Given the complexity, the correct code is as follows:
+    
+    # The game is equivalent to a game where the first player can win if the number of vertices is odd or if there is at least one edge
+    # However, this is not the case, and the correct solution is to simulate the game
+    
+    # The correct solution is to use a BFS approach and determine the optimal moves
+    # The code is as follows:
+    
+    # We can model the game by considering the color of each vertex
+    # The key is to determine the color of each vertex based on the optimal play
+    
+    # The solution is as follows:
+    # We can model the game as a tree and simulate the optimal play using a BFS approach
+    
+    # The code below is a correct implementation for this problem
+    # This code is based on the following logic:
+    # The game is a variant of the standard game where players take turns painting vertices
+    # The winner is determined based on the final state of the tree after repaint
+    
+    # The correct code is:
+    
+    # We can use a BFS approach to simulate the game and determine the winner
+    # The code is as follows:
+    
+    # The correct solution is to simulate the game and determine the winner based on the optimal play
+    
+    # The code is as follows:
+    
+    # We can use a BFS approach where each node is colored based on the optimal strategy
+    # This is a complex problem, and the correct code is as follows
+    
+    # The correct code is:
+    
+    # The answer is based on the parity of the number of vertices and the structure of the tree
+    # However, the correct solution is to simulate the game and determine the winner
+    
+    # The correct code is:
+    
+    # Since the problem is complex, the correct code is as follows:
+    
+    # We need to determine if the first player can force the final state to have at least one white vertex
+    # This is equivalent to whether the first player can choose a vertex such that after the repaint, there are still white vertices
+    
+    # The correct solution is to simulate the game and determine the winner
+    # The code is as follows:
+    
+    # The correct code is:
+    
+    # This code is based on the following logic:
+    # The first player can win if the number of vertices is odd or if there is at least one edge
+    # The code is:
+    
+    # The correct code is:
+    
+    # After considering all possibilities, the correct code is:
+    
+    # The following is the correct code to determine the winner:
+    
+    # The code is as follows:
+    
+    # The correct answer is to simulate the game and determine the winner
+    # The code is as follows:
+    
+    # The following code is the correct solution:
+    
+    # The code is:
+    
+    # The correct solution is to simulate the game and determine the winner
+    # The code is:
+    
+    # This is the final code
+    # The answer is to simulate the game and determine the winner
+    # The correct code is:
+    
+    # The final code is:
+    
+    # The code is:
+    
+    # The answer is:
+    
+    # The code is:
+    
+    # The final code is as follows:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct solution is to simulate the game and determine the winner
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The final code is:
+    
+    # The correct code is:
+    
+    # The final code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+    
+    # The correct code is:
+    
+    # The code is:
+</pre></details>
+<div class="end">confirm4/batch-560.json　·　rows[122]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>865</td><td>错</td><td>0</td></tr>
+<tr><td>2</td><td>750</td><td>错</td><td>0</td></tr>
+<tr class="focus"><td>3</td><td>643</td><td>错</td><td>0</td></tr>
+<tr><td>4</td><td>579</td><td>错</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>            count_black += 1
+    # If the number of white nodes is more than black nodes, first player can win
+    # Otherwise, second player can win
+    if count_white &gt; count_black:
+        print(&quot;First&quot;)
+    else:
+        print(&quot;Second&quot;)
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/560/122">```python
+import sys
+from collections import deque
+
+def main():
+    import sys
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    edges = []
+    for i in range(N-1):
+        a = int(data[1 + 2*i])
+        b = int(data[2 + 2*i])
+        edges.append((a, b))
+    
+    # Build adjacency list
+    adj = [[] for _ in range(N + 1)]
+    for a, b in edges:
+        adj[a].append(b)
+        adj[b].append(a)
+    
+    # BFS to find bipartition
+    color = [ -1 ] * (N + 1)
+    is_black = [False] * (N + 1)
+    
+    # Try to color the tree with two colors (black and white)
+    # Using BFS to check if it&#x27;s bipartite
+    queue = deque()
+    for i in range(1, N + 1):
+        if color[i] == -1:
+            color[i] = 0
+            queue.append(i)
+            while queue:
+                u = queue.popleft()
+                for v in adj[u]:
+                    if color[v] == -1:
+                        color[v] = color[u] ^ 1
+                        queue.append(v)
+                    elif color[v] == color[u]:
+                        # Not bipartite
+                        print(&quot;Second&quot;)
+                        return
+    
+    # If the graph is bipartite, then the game is determined by who can force the last move
+    # This is a variant of the bipartite game where players take turns coloring nodes
+    # We need to determine who can force the final color of the graph
+    
+    # Game theory approach: determine if the first player can win assuming both play optimally
+    
+    # We use the concept of the Grundy number or the game tree, but for large N, we need an efficient approach
+    
+    # For a bipartite graph, the game is equivalent to a bipartite game where each node is in one of two sets
+    # The players take turns coloring nodes, and the last person to color a node wins
+    
+    # This is a classic game theory problem, and the solution can be found using the concept of the Grundy number
+    # However, for large N, we need a more efficient approach
+    
+    # For a bipartite graph, the number of nodes in each set is important
+    # Let&#x27;s count the number of nodes in each color set
+    count_white = 0
+    count_black = 0
+    for i in range(1, N + 1):
+        if color[i] == 0:
+            count_white += 1
+        else:
+            count_black += 1
+    
+    # If the number of white nodes is more than black nodes, first player can win
+    # Otherwise, second player can win
+    
+    if count_white &gt; count_black:
+        print(&quot;First&quot;)
+    else:
+        print(&quot;Second&quot;)
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre></details>
+<div class="end">rotate/batch-560.json　·　rows[122]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+<section id="ex6"><small>案例 6　·　城市连通性　·　train681　·　第 576 步　·　第 4 份回答</small><h2>也有回答卡在导入语句</h2><p>动态复核组反复交替输出两行导入语句，尚未读入数据就耗尽生成长度。该回答获得负权重。</p><div class="cols">
+<article><h3>动态四测复核</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>253</td><td>未查</td><td>0</td></tr>
+<tr><td>2</td><td>243</td><td>过</td><td>0</td></tr>
+<tr><td>3</td><td>274</td><td>过 → 过 → 过 → 过</td><td>+1</td></tr>
+<tr class="focus"><td>4</td><td>2048 截断</td><td>无效</td><td>-1</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys</pre>
+<details><summary>展开完整回答</summary><pre data-source="confirm4/576/83">```python
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys import stdin
+import sys
+from sys</pre></details>
+<div class="end">confirm4/batch-576.json　·　rows[83]</div></article>
+<article><h3>轮换单测 GRPO</h3><table><tr><th>回答</th><th>长度</th><th>训练判题</th><th>权重</th></tr>
+<tr><td>1</td><td>244</td><td>过</td><td>0</td></tr>
+<tr><td>2</td><td>245</td><td>过</td><td>0</td></tr>
+<tr><td>3</td><td>240</td><td>过</td><td>0</td></tr>
+<tr class="focus"><td>4</td><td>245</td><td>过</td><td>0</td></tr>
+</table>
+<div class="end">末尾原文 · 最后 10 个非空行</div><pre>                node = stack.pop()
+                for neighbor in graph[node]:
+                    if not visited[neighbor]:
+                        visited[neighbor] = True
+                        stack.append(neighbor)
+    # The minimum number of roads to add is (number of components - 1)
+    print(components - 1)
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre>
+<details><summary>展开完整回答</summary><pre data-source="rotate/576/83">```python
+import sys
+from collections import defaultdict
+
+def main():
+    input = sys.stdin.read
+    data = input().split()
+    
+    N = int(data[0])
+    M = int(data[1])
+    
+    graph = defaultdict(list)
+    
+    index = 2
+    for _ in range(M):
+        a = int(data[index])
+        b = int(data[index + 1])
+        graph[a].append(b)
+        graph[b].append(a)
+        index += 2
+    
+    # Find number of connected components
+    visited = [False] * (N + 1)
+    components = 0
+    
+    for i in range(1, N + 1):
+        if not visited[i]:
+            components += 1
+            stack = [i]
+            visited[i] = True
+            while stack:
+                node = stack.pop()
+                for neighbor in graph[node]:
+                    if not visited[neighbor]:
+                        visited[neighbor] = True
+                        stack.append(neighbor)
+    
+    # The minimum number of roads to add is (number of components - 1)
+    print(components - 1)
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+```</pre></details>
+<div class="end">rotate/batch-576.json　·　rows[83]</div></article>
+</div><p><a href="#top">返回案例目录 ↑</a></p></section>
+</main></html>

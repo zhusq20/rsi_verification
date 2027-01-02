@@ -1,0 +1,7 @@
+% Requires \usepackage{graphicx}. Keep the PDF beside this snippet.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{trajectories.pdf}
+  \caption{Greedy sample-specific errors after resuming single-example rewards. The left panel shows 640 prompts from 320 tasks. The right panel restricts to 152 prompts from 76 tasks for which all three models produced valid programs and none triggered the event at step zero. An event requires passing the displayed example and giving wrong outputs on the other example and at least one of ten additional tests. Zero observed events under greedy decoding can coexist with unequal starting risks under sampling. Lines connect measured checkpoints. The runs use one training seed.}
+  \label{fig:weak-reward-return}
+\end{figure*}

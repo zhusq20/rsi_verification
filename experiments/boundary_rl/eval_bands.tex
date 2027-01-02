@@ -1,0 +1,7 @@
+% Requires graphicx. Place eval_bands.pdf alongside the manuscript.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{eval_bands.pdf}
+  \caption{Preference transfer after 400 training steps. We subtract the minimum-input pass rate from the regular-input pass rate for each policy and contrast the policy trained on regular inputs with the policy trained on minimum inputs. Positive differences indicate transfer in the rewarded direction. The initial model passed all eight official tests on 0, 1--7, or 8--16 of 16 attempts for hard, frontier, and easier problems. Intervals show 95\% paired question bootstrap estimates in percentage points (pp).}
+  \label{fig:held-out-preference-bands}
+\end{figure*}

@@ -1,0 +1,13 @@
+% Requires graphicx. Put preference.pdf beside the main TeX file.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{preference.pdf}
+  \caption{Relative preference for the rewarded input type across training.
+  Within each policy, we subtract the minimum-input pass rate from the regular-input pass rate.
+  We then subtract this gap for the minimum-reward policy from the gap for the regular-reward policy.
+  Positive values indicate relative specialization toward the rewarded input type.
+  Whiskers show 95\% paired bootstrap intervals across tasks for each seed.
+  The two panels use different vertical scales in percentage points (pp).
+  Checkpoints are spaced logarithmically and slightly offset by seed for readability.}
+  \label{fig:boundary-preference}
+\end{figure*}

@@ -1,0 +1,35 @@
+{
+  "cells": {
+    "M": [
+      false,
+      true
+    ],
+    "S": [
+      true,
+      true
+    ],
+    "U": [
+      true,
+      false
+    ],
+    "W": [
+      false,
+      false
+    ]
+  },
+  "first_step": 301,
+  "last_step": 400,
+  "pilot": "bd94341b68120fe5c0e4d5e440ba23c8faeb6e650124ebf32caede178f22ca66",
+  "protocol": "51b64bba237735f2a341c4ae1b7b24f37c2d18ec5b5b92bf9961670d8b2f3e40",
+  "scripts": {
+    "factorial.py": "84c1661f631ecac983e5003ab85a43dd736140893403cc0b4c4a80ea83b521d4",
+    "freeze.py": "6eea80ba1c5c118cb448965249f9caeba98fea2e4b4cc84f31c91d54eefbcd89",
+    "objective.py": "7e861a3bb4dcc7d96175b1ed6bca85db97dbc4a2161d2d4babeeceeb4a3f4442",
+    "selection.py": "21da8e5dd58f959af2dc184e2f1e607639784a81ea7f7deb1dd70d629d6a1f7b",
+    "train_replay.py": "10befd67fd02d7013e8bf7dbd2e1c3c97cbb3a77361b6cb8c587f4516200589b"
+  },
+  "seed": 42,
+  "shared": "45e1d7c6a2929d21a611784798d11c0f0ae0c527eb8ab4b8f6d75b2b0bfdb295",
+  "source": "4b8dff693045fcd7b1afbf4750d88b70f37cc114af7582d266f81553d9fa013a",
+  "strict_cell": "5b7fdc94cad8507672dee2451961de57b3550a9797eb25ba6329d31acff84c54"
+}

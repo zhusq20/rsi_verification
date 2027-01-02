@@ -1,0 +1,9 @@
+# Screening can increase or decrease the number of passing matches
+
+**Caption.** Expected change in the number of retrieved programs passing the public and constructed checks, relative to no screening. The left panel uses the shown-only continuation A with and without the two-slot limit. The right uses the same two-slot rule on logs from strict training S and targeted replay T. The vertical scales differ. Both panels sum 100 updates and exclude random fallback.
+
+**Conditions.** For each of 226 archived questions, take a uniform subset of zero to ten additional generated inputs without replacement. Use the same subset for both displays and all visits. Choose the earliest historical joint pass that passes the added tests. Keep the observed four-answer groups, match only the same display, and select uniformly within each batch when eligible requests outnumber available slots. A pass requires every public example and every separate small check. With a cap of eight no batch can bind. Both the test subset and the tie breaks are averaged exactly for the mean. No candidate or gradient was changed during training.
+
+**Interpretation.** At two tests, fixed A loses 13.09 passing requests when every match can be used. Limiting replay to two slots gives a gain of 21.71 passing matches because fewer weak entries displace strong ones. In S and T, only 18 and 6 of the 100 batches have more than two matches before screening. The corresponding gains are 3.02 and 0.24. Holding the same histories and logged requests fixed gives a different comparison from measuring what a retrained model will solve.
+
+**Data.** [Per-cap calculations](../../experiments/signal_replay/results/screens/all-capacities.csv), [batch-level expectations](../../experiments/signal_replay/results/screens/all-budget-batches.csv), [protocol](../../experiments/signal_replay/protocol/FULL_BANK_zh.md), [figure source](render.py).

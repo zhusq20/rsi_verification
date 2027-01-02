@@ -1,0 +1,9 @@
+# Stronger scores remove many comparisons and improve the remaining rankings
+
+**Caption.** The left panel counts groups with unequal scores under either rule on the strict-only trajectory. A comparison is aligned when a larger fraction of the positive-advantage responses pass the ten extra tests than of the negative-advantage responses. Equal and reversed use the same comparison. The right panel shows contributions to the change in average alignment. Points and 95% intervals use two separate audits.
+
+**Conditions.** Four responses per prompt, 32 prompts per update, steps 301–400 of S, continuation seed 42, both sets of labels applied to exactly the same candidates. Ten extra tests cover 3,200 groups on 400 tasks. The 5,813 small inputs cover 3,192 groups on 399 tasks. Neither audit includes the two reward inputs. Invalid and truncated responses fail. Training stops at 2,048 response tokens or a stop token. A token is a unit of model text. The right axis multiplies changes in mean advantage times binary pass status by 1,000. Each contribution uses the full audit denominator. Percentile intervals group by task across 20,000 paired bootstrap draws, seed 42200.
+
+**Interpretation.** The active group count falls from 785 to 493. Aligned groups rise from 130 to 210, equal groups fall from 648 to 283, and reversed groups fall from 7 to zero. Most of the gain in alignment comes from previously tied groups. This score describes four fixed programs. It does not estimate the effect of a neural update.
+
+**Reproduction.** Run `python paper/figures/render.py` from the repository root. The figure reads `summary.csv` and `contrasts.csv` in [comparisons/AS](../../experiments/signal_replay/results/comparisons/AS/) and [train-small/comparisons/AS](../../experiments/signal_replay/results/train-small/comparisons/AS/).

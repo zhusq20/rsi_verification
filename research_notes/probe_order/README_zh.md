@@ -1,5 +1,7 @@
 # 探针排序｜用模型内部信号决定先查哪份程序
 
+> **内部归档**　Activation Probe 方向已停止。以下记录仅供内部查阅，不纳入论文正文、附录或后续实验计划。
+
 **放行标准不变，只改变先查谁。在每批 128 次判题上限内，按探针分数安排查询顺序，能否比动态四测复核选出更多十测全过的程序，同时不提高错答占比？**
 
 设计稿，尚未运行。只做离线回放，不训练策略模型。[论文路线图](../../reports/AI_Verification_RSI_Alignment_Research_Plan.md) · [动态四测复核回放](../hidden_pairs/README_zh.md) · [验证深度回放](../../experiments/verification_depth/README_zh.md)

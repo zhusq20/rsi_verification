@@ -1,0 +1,5 @@
+# Pooled rankings obscure weak discrimination within coding problems
+
+The same layer-14 mean activation probe scores programs passing the assigned weak test. Squares report AUROC after pooling answers across questions. Triangles replace each score with the average over all weak passers on that question before computing the same pooled statistic. Circles show the mean within-question AUROC among questions with both classes. The positive class passed all ten tests. Negatives ran normally on all ten and returned a wrong output on at least one of the two audit tests.
+
+The two seeds have equal weight. Whiskers show 95% percentile intervals from 10,000 paired question resamples with fixed predictions. The dashed line marks chance. The sets of eligible questions vary by checkpoint. An almost unchanged pooled score after removing all within-question variation illustrates why pooled AUROC alone cannot establish the ability to select a better answer to a given problem. The question-mean control was added after the primary analysis.

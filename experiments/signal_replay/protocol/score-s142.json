@@ -1,0 +1,104 @@
+{
+  "algorithm": "GRPO, one step per batch, sample SD + 1e-6",
+  "answers": 4,
+  "arms": {
+    "M": [
+      false,
+      true
+    ],
+    "S": [
+      true,
+      true
+    ],
+    "U": [
+      true,
+      false
+    ],
+    "W": [
+      false,
+      false
+    ]
+  },
+  "bank_sha256": "afe9e655c1894f1e03bff1a3a5255bedb851cdd43d7200ca036ace0b547c4e8b",
+  "bank_size": 420,
+  "bank_tasks": 226,
+  "cells": {
+    "M": [
+      false,
+      true
+    ],
+    "S": [
+      true,
+      true
+    ],
+    "U": [
+      true,
+      false
+    ],
+    "W": [
+      false,
+      false
+    ]
+  },
+  "comparisons": [
+    "S-W",
+    "U-W",
+    "S-M",
+    "full",
+    "M-W",
+    "S-U",
+    "other",
+    "interaction",
+    "U-M"
+  ],
+  "decode": "full unpadded prefill, greedy limit 4096 with stop, P0 decoder and order",
+  "design": "8bf18e671fdbf1e116e0635d2c4cc20ceb3758c73dbfa33e831c5e4e4b73d359",
+  "endpoint": 400,
+  "eval_sha256": {
+    "eval.jsonl": "c19d3eb73de287e5c95549f8e9ca77a204d85ea905cc3f92a3491521ebf4c669",
+    "original.jsonl": "82f972412437be5c9807aa763908bec8da957a92e2c228df885439e1293e70b1"
+  },
+  "first": 301,
+  "first_step": 301,
+  "gate": "No replay or reserved confirmation data in this follow-up.",
+  "history": "A 201-300, earliest double pass per (id, shown example), slot breaks ties. Frozen.",
+  "last": 400,
+  "last_step": 400,
+  "limit": 2048,
+  "lr": 1e-06,
+  "model": "Qwen3-1.7B",
+  "optimizer": "fresh FP32 AdamW, BF16 weights, full parameters, clip 1, weight decay 0",
+  "original_plan_sha256": "4adaa9071213c2f12418e3ebc3a19908c08d5e1d3633608670456b09b16a03ed",
+  "primary": "S-W and two switch main effects on 77 confirmed copies and 800 prompt suite scores.",
+  "protocol": "1efb78ab8fba8f902a8a3fcc6161f5e79cdc75d48959ffc599268cd2dd75ab50",
+  "questions": 32,
+  "quota": 0,
+  "replay_temperature": 1.0,
+  "replay_weight": 0.0,
+  "reward": "W displayed, U both on full displayed ties, M both on other groups, S both.",
+  "sampling": "seed * 1000000 + step * 128 + index. Shared step 301 then on policy.",
+  "schedule_sha256": "d1352874f4e029cdadef12520584bd9d39a2bc418d37ab143a6a0351fd18a76e",
+  "scripts": {
+    "evaluate.py": "6f1ac3ed83247dde7ab661df74f1603d2c518bfa1fa6bcd9a1d42fabc0b171dd",
+    "factorial.py": "84c1661f631ecac983e5003ab85a43dd736140893403cc0b4c4a80ea83b521d4",
+    "freeze.py": "6eea80ba1c5c118cb448965249f9caeba98fea2e4b4cc84f31c91d54eefbcd89",
+    "objective.py": "7e861a3bb4dcc7d96175b1ed6bca85db97dbc4a2161d2d4babeeceeb4a3f4442",
+    "score_replicate.py": "d6b87e0af0278cbb7f592235912cee4d3de267b136677d31d4ece02baecaf0b8",
+    "selection.py": "21da8e5dd58f959af2dc184e2f1e607639784a81ea7f7deb1dd70d629d6a1f7b",
+    "train_replay.py": "10befd67fd02d7013e8bf7dbd2e1c3c97cbb3a77361b6cb8c587f4516200589b"
+  },
+  "secondary": "See SCORING_REPLICATION_zh.md. Keep 214 and 256 development panels separate.",
+  "seed": 142,
+  "seed42": "bd94341b68120fe5c0e4d5e440ba23c8faeb6e650124ebf32caede178f22ca66",
+  "selection": "No archived programs selected, log only the overlap.",
+  "shared_301_sha256": "Generated once by S and reused by all cells. Verify the identical observations.",
+  "source": "p0-codecontests-01/A/model-300.zst",
+  "source_meta_sha256": "54789eea0e00ab92c03d5dec0f407a984c819e9a7588ed3892cadd9e742779ef",
+  "source_raw_sha256": "4b8dff693045fcd7b1afbf4750d88b70f37cc114af7582d266f81553d9fa013a",
+  "source_sha256": "ea4e3ddc2781cbaf2cd16ad2e836b9ff34e3d64c8f3d1bfd6fae6349788cf22d",
+  "supervision": "No historical examples contribute to the gradient.",
+  "supplementary_sha256": "b67944fdc8267ddfa40ab9697f0e03a73835bff337dbd353252c956d999f337b",
+  "temperature": 0.75,
+  "train_sha256": "de73167e56fa099083ce96eb19ed5b244fe72097210214ccbf09b74f48f74fd2",
+  "uncertainty": "20000 paired question bootstrap draws, percentile 95%, seed 42200. Conditional on trained models."
+}
