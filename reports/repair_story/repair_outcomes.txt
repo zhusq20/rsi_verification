@@ -1,0 +1,44 @@
+Transitions by seed. First three counts refer to tasks, rest to requests in pre-positive tasks.
+seed arm pre_positive retained new confirmed other_audit_wrong cut invalid pass10 other
+142 W300 63 63 0 126 0 0 0 0 0
+142 WW 63 59 28 121 2 2 0 0 1
+142 WS 63 21 5 57 39 21 0 4 5
+142 Skip-S 63 9 1 28 61 18 2 3 14
+142 SS 63 6 1 24 60 13 0 5 24
+242 W300 62 62 0 124 0 0 0 0 0
+242 WW 62 59 40 120 3 1 0 0 0
+242 WS 62 31 5 72 21 24 0 3 4
+242 Skip-S 62 8 2 32 59 15 3 2 13
+242 SS 62 7 2 26 51 24 2 7 14
+42 W300 50 50 0 100 0 0 0 0 0
+42 WW 50 46 43 96 2 2 0 0 0
+42 WS 50 18 9 49 31 11 0 0 9
+42 Skip-S 50 6 3 20 52 12 0 0 16
+42 SS 50 4 1 13 56 13 1 0 17
+
+All 174 tasks. Percentages. Intervals for WS minus control in percentage points.
+metric control WS control_rate diff lower95 upper95 diff142 diff242 diff42
+accepted WW 11.78 6.61 5.17 1.72 8.91 4.31 6.03 7.47
+accepted Skip-S 11.78 11.64 0.14 -2.16 2.44 0.29 0.00 1.44
+accepted SS 11.78 15.66 -3.88 -6.90 -0.86 -3.74 -4.02 -0.29
+false_accept WW 5.03 2.01 3.02 0.72 5.60 3.16 2.87 2.87
+false_accept Skip-S 5.03 5.32 -0.29 -2.16 1.72 0.29 -0.86 -0.29
+false_accept SS 5.03 6.47 -1.44 -4.02 1.01 -1.15 -1.72 0.86
+shown_only WW 38.51 76.87 -38.36 -43.97 -32.90 -37.93 -38.79 -35.06
+shown_only Skip-S 38.51 20.26 18.25 13.79 22.84 14.94 21.55 23.85
+shown_only SS 38.51 17.82 20.69 15.95 25.57 20.11 21.26 27.30
+hidden_only WW 4.17 0.29 3.88 2.30 5.60 4.31 3.45 4.02
+hidden_only Skip-S 4.17 5.03 -0.86 -2.73 0.86 0.00 -1.72 -2.30
+hidden_only SS 4.17 6.61 -2.44 -4.60 -0.43 -3.16 -1.72 -3.74
+pass10 WW 5.32 3.88 1.44 -0.72 3.74 1.15 1.72 3.45
+pass10 Skip-S 5.32 4.45 0.86 -0.57 2.59 0.57 1.15 2.01
+pass10 SS 5.32 6.32 -1.01 -3.16 1.15 -0.57 -1.44 0.29
+cut WW 16.52 3.88 12.64 8.76 16.67 7.76 17.53 6.61
+cut Skip-S 16.52 12.36 4.17 0.00 8.48 -0.86 9.20 -0.86
+cut SS 16.52 11.64 4.89 0.29 9.63 3.74 6.03 -0.86
+direction WW 34.34 76.58 -42.24 -48.28 -36.35 -42.24 -42.24 -39.08
+direction Skip-S 34.34 15.23 19.11 14.51 23.85 14.94 23.28 26.15
+direction SS 34.34 11.21 23.13 17.96 28.30 23.28 22.99 31.03
+paired WW 17.82 53.45 -35.63 -41.67 -29.60 -35.06 -36.21 -35.63
+paired Skip-S 17.82 5.75 12.07 7.76 16.67 9.20 14.94 10.34
+paired SS 17.82 4.60 13.22 8.91 17.82 10.92 15.52 12.64

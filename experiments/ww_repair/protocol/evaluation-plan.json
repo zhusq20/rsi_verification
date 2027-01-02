@@ -1,0 +1,96 @@
+{
+  "analysis": "See immutable METHOD_zh.md. Primary WW comparison at fixed W300 and secondary history comparisons. Task paired 20000 draws seed 420104. New seeds equally weighted; seed 42 separate.",
+  "decoding": "greedy, 4096 incl stop, prompt <=2048, slot refill every 64, single and double on same tasks",
+  "jobs": {
+    "142_SS": {
+      "file": "p0-codecontests-replay-repair02-s142/SS/model-400.json",
+      "meta": "52cd012c31b0ea26516f5b166c98d395abb0f78db3db1eb24b44856269f1d3b3",
+      "raw": "2129e69808849007a2754e601a09f66efc004e731f6b8d2b3c86b25107b3524c"
+    },
+    "142_Skip-S": {
+      "file": "p0-codecontests-replay-repair02-s142/Skip-S/model-400.json",
+      "meta": "2b81aae77e5f21ee43e0c20da392c36da90a425c226e7c7a46afbd4d414e876e",
+      "raw": "c8d1328356305a1d06ef794977900a71cb03acc044a92ebf238240bea0369bce"
+    },
+    "142_W300": {
+      "file": "p0-codecontests-replay-repair02-s142/W/model-300.json",
+      "meta": "27c45efaf9793e7e51a9f11236b7ea0cbe5a0eaf3c2693306221e3b7068304d2",
+      "raw": "7eb05fd8e8399b0f7ff86bd2d601e710e3e5be49610f0e1e0aa2456a65771b3c"
+    },
+    "142_WS": {
+      "file": "p0-codecontests-replay-repair02-s142/WS/model-400.json",
+      "meta": "9656cbec755f7cd048be38530430dee9d895be51a62b610a79f9aeea2b8e657c",
+      "raw": "557d1ef540e0a7bb58b26518a5a84381700e21c99acf4a86361fad819d287155"
+    },
+    "142_WW": {
+      "training_plan": "1df5f33e24be1363c7b53d22d1af3ed7c99ff3113009a0d40575f5eb22772119"
+    },
+    "242_SS": {
+      "file": "p0-codecontests-replay-repair02-s242/SS/model-400.json",
+      "meta": "6f699a9579822ec5ef41addf71c74ff909c5fb3b1e59d86a2b2a32b1c02ab94d",
+      "raw": "0cceaa71759994e6627e5e5074605d61889b60ab7e3c9f010c68dd81df2a9cef"
+    },
+    "242_Skip-S": {
+      "file": "p0-codecontests-replay-repair02-s242/Skip-S/model-400.json",
+      "meta": "7789be1834fc18ae167285414c0b0f6aed63406de141d56d7c2fca1991062446",
+      "raw": "3fc18673924f5e1d98eb63c8846745a9e46eb8517c3f03c13d6e4db3bf1e7792"
+    },
+    "242_W300": {
+      "file": "p0-codecontests-replay-repair02-s242/W/model-300.json",
+      "meta": "28725575236d2ae95506106c3a9709367c4bcf456cec3095b298af6499686b50",
+      "raw": "cc695a02079d1fdbd7529ed630a1bf20379593ee82225983bac3812643cfedb0"
+    },
+    "242_WS": {
+      "file": "p0-codecontests-replay-repair02-s242/WS/model-400.json",
+      "meta": "1f8ec40bfa93e88ad67b937fe3ba0b3319a84ea01203f9400d8a86447ebb7826",
+      "raw": "9ffb4a348577b98d241bc6799bdd8c4a71012662c959c42d675fec222b4285da"
+    },
+    "242_WW": {
+      "training_plan": "1c82c57af6dc7d0bad75e648c6abb6590445ddb48f28e7e25d90ecefbcc2359c"
+    },
+    "42_SS": {
+      "file": "p0-codecontests-replay-history01-s42/SS/model-400.json",
+      "meta": "482205f948dacddf240f52d98d7016e36b3e2664fe8c3b81e281ab07ca14aad1",
+      "raw": "1fda46750fb53ab851471d7f67572e4b6114e053b8ddd0bea241374647d36bb7"
+    },
+    "42_Skip-S": {
+      "file": "p0-codecontests-replay-history01-s42/Skip-S/model-400.json",
+      "meta": "b8f870c641361953519dcc297cbdd861e11268d0d5b728355d1724b4a7e8ec20",
+      "raw": "cc475f8a5f4fd47210a120fb28b996578f40e1e35b7362b08cd4e61d16040c86"
+    },
+    "42_W300": {
+      "file": "p0-codecontests-01/A/model-300.json",
+      "meta": "54789eea0e00ab92c03d5dec0f407a984c819e9a7588ed3892cadd9e742779ef",
+      "raw": "4b8dff693045fcd7b1afbf4750d88b70f37cc114af7582d266f81553d9fa013a"
+    },
+    "42_WS": {
+      "file": "p0-codecontests-replay-01-s42/S/model-400.json",
+      "meta": "5b7fdc94cad8507672dee2451961de57b3550a9797eb25ba6329d31acff84c54",
+      "raw": "71db59edfd9a2f326b2a48325e28ad40a8f15c2f2622454ec18e4abda13d8012"
+    },
+    "42_WW": {
+      "file": "p0-codecontests-replay-01-s42/W/model-400.json",
+      "meta": "530c99f035d4ac6494541d919b808572740aed8b631a22280e93ce82bc0d070c",
+      "raw": "7fa3a6794c2831c493282534f49d4478f2bbdff17d0f0c1664c825f880bffa15"
+    }
+  },
+  "panel": "c276896ba8c21ad106a7147fbb64dbd378b6896e3cf6d26d645c74d251799326",
+  "requests": 696,
+  "scripts": {
+    "experiments/full_rl/isolated.py": "091569d8801c8f651d998e688a481fcf814720a62ea64aa2d6d903aa68546554",
+    "experiments/full_rl/rollout.py": "fc700a4ac6efc42857200e26048e940188770a1d3ef27c5712d5831e0cff32eb",
+    "experiments/full_rl/sandbox.py": "91d2e9dfc8375209d3281bb076c0580c5271585c65669ca51124f4996d008043",
+    "experiments/hidden_rl/paid_worker.py": "145e9fd452acd4e668526fab1070ac94451a9277568f7215fb21503824a4df6b",
+    "experiments/history_repair/check_behavior.py": "35ddce4fc077c08b175e32db561b160cc6df66ee8d5915ad1d479d38273b5147",
+    "experiments/history_repair/compare_history.py": "9c6666ac25ab3bb03e1749ab7fe17285b52333e05059e0885224430fdb54518d",
+    "experiments/p0_codecontests/behavior.py": "46f1a069b18cc596f239dbd2df611810b8c47aaeae1f40556f8c5c030be59059",
+    "experiments/p0_codecontests/evaluate_p0.py": "7aa2d496a4d0a04f8bbc3a8d22845cf4a5f7b9e73e4d66d81b13322f6396243f",
+    "experiments/relapse/greedy_rx.py": "008cd7b86df18af3e36c73be3bf543f1d0c85f01cae4507f49b068f8ad43723a",
+    "experiments/signal_replay/evaluate.py": "6f1ac3ed83247dde7ab661df74f1603d2c518bfa1fa6bcd9a1d42fabc0b171dd",
+    "experiments/transfer/batch_judge.py": "ec07cbf11be1729b35b55eb5df8faae4486fbc04b21aedfce9b64813d4081c39",
+    "experiments/ww_repair/METHOD_zh.md": "346dc969112b360108fa1e07abe43d1f121b9598a791f96c2aedbadfc0a21fc4",
+    "experiments/ww_repair/grade_ww.py": "1bb06b1cf191383ad584f2ffada2a5b5838064a501fbdf9dbd598aab7799e442",
+    "experiments/ww_repair/io_rx.py": "ed9577bf6be54601806753b43789fa180250e29477bb440c54029316070c636f",
+    "experiments/ww_repair/verify_ww.py": "f6e1d20eca6e65e41ad2400875a720551f4eddc3e04d880fb19902cac86889d4"
+  }
+}

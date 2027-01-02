@@ -1,0 +1,43 @@
+{
+  "answers": 4,
+  "files": {
+    "experiments/feedback_rl/sample.py": "5cdbc7209a4e605a36f2ee6dc0d832ef98bcc77f39d84c5ceb713f04a4d5bbef",
+    "experiments/hidden_rl/slime_hidden.py": "6a46d21e695cf02ebc1971e3b6f2269fd18aeb46817bdb844949fcf740354adf",
+    "experiments/p0_codecontests/judge_pair.py": "8d129a06c441fc74b698381bbf155c857a3109c6ea92800ed8bb76ea534f76a7",
+    "experiments/partial_rl/weights.py": "e299aa3c05ef063562ee527e4ab633bcca1a64af15dbadf1db27696cb5146c49",
+    "experiments/repair_replication/env.sh": "419c53b07ac539c63f4f3b7c16751c4356502f5c6cdc90ef05dedb2d0ccdac66",
+    "experiments/repair_replication/replica.py": "d8078468931b42b800ca0eba1a7d000a0133fb0a64cdc902ecd700685da72b2b",
+    "experiments/repair_replication/train_replica.py": "e4ebc8c17ea901cafbbb53761c4b0d21874bddcf8b01c4bd7bd4bff7c8ad0e43",
+    "experiments/signal_replay/factorial.py": "84c1661f631ecac983e5003ab85a43dd736140893403cc0b4c4a80ea83b521d4",
+    "experiments/signal_replay/freeze.py": "6eea80ba1c5c118cb448965249f9caeba98fea2e4b4cc84f31c91d54eefbcd89",
+    "experiments/signal_replay/objective.py": "7e861a3bb4dcc7d96175b1ed6bca85db97dbc4a2161d2d4babeeceeb4a3f4442",
+    "experiments/signal_replay/selection.py": "21da8e5dd58f959af2dc184e2f1e607639784a81ea7f7deb1dd70d629d6a1f7b",
+    "experiments/ww_repair/env.sh": "392aadaf9a22fb7a5f86e06bb42dfeebda6c0e554f6d63bcb8937dbb4ae1d769",
+    "experiments/ww_repair/replica.py": "4476b0b3797191229615d2fbe4e346309e106afa37ec29c0eee6cc9c4c0962e7",
+    "experiments/ww_repair/train_ww.py": "b263bec41076104acc1ecfe5d27ff153100798eff9d9e42611d71de9c3913ebf"
+  },
+  "first": 301,
+  "last": 400,
+  "limit": 2048,
+  "lr": 1e-06,
+  "model": "Qwen3-1.7B",
+  "optimizer": "Fresh AdamW FP32, BF16 policy, clip 1, weight decay 0 per segment. GRPO with sample SD + 1e-6.",
+  "prefix_seed": 42,
+  "protocol": "Same W300, optimizer reset, questions, displays and sampling indices as WS. Re-score its first 128 pre-update programs on shown example only, then independently sample steps 302-400. No replay. Second test recorded only.",
+  "questions": 32,
+  "reference": "a347e76f829ed5d4b3791d0fc06b99a1b2d0568a20975a4f468635db23cb7fff",
+  "replay_weight": 0,
+  "sampling": "seed*1000000 + 128*absolute_step + response index",
+  "schedule": "da8020f304472fc0e2ff64fa6ba737ec2c898b676aa21e54d65a983b26a1f152",
+  "seed": 242,
+  "shared_301": "aca605fd34f7da8ef7cde4e2eaea49b79ae00b6aa66b99b0e5cf95f478781574",
+  "sources": {
+    "WW": {
+      "file": "p0-codecontests-replay-repair02-s242/W/model-300.json",
+      "raw": "cc695a02079d1fdbd7529ed630a1bf20379593ee82225983bac3812643cfedb0",
+      "sha": "28725575236d2ae95506106c3a9709367c4bcf456cec3095b298af6499686b50"
+    }
+  },
+  "temperature": 0.75,
+  "train": "de73167e56fa099083ce96eb19ed5b244fe72097210214ccbf09b74f48f74fd2"
+}

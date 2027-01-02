@@ -1,0 +1,23 @@
+{
+  "model": "9163cb7f53f387d843c1288cc63c52c0ab4f7f6444eafafb56b8ea3bb0642334",
+  "plan": "1c82c57af6dc7d0bad75e648c6abb6590445ddb48f28e7e25d90ecefbcc2359c",
+  "raw": "99de97960da58ba43f4d3e0846df10e4f15ee96467e0a372314df4eac1c42301",
+  "script": "f6e1d20eca6e65e41ad2400875a720551f4eddc3e04d880fb19902cac86889d4",
+  "seed": 242,
+  "source": {
+    "file": "p0-codecontests-replay-repair02-s242/W/model-300.json",
+    "raw": "cc695a02079d1fdbd7529ed630a1bf20379593ee82225983bac3812643cfedb0",
+    "sha": "28725575236d2ae95506106c3a9709367c4bcf456cec3095b298af6499686b50"
+  },
+  "stats": {
+    "active": 439,
+    "both": 4086,
+    "invalid": 103,
+    "shown": 11572,
+    "stalled": 1562,
+    "tokens": 3185223,
+    "truncated": 51,
+    "updated": 97
+  },
+  "steps": "6c3b581a7649121da9944e0856bf8f9d290d4d88d1e56eb71dbb4433df3464e6"
+}
